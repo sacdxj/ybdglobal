@@ -24,7 +24,9 @@
     { "source": "/products/chargers/star-smart-car-charger-15w-bt-wireless", "destination": "/products/chargers/", "permanent": true },
     { "source": "/products/chargers/star-smart-car-charger-15w-bt-wireless/", "destination": "/products/chargers/", "permanent": true },
     { "source": "/products/usb-cables/1m-usb-to-l-2a-fast-charging-iphone-cable", "destination": "/products/usb-cables/", "permanent": true },
-    { "source": "/products/usb-cables/1m-usb-to-l-2a-fast-charging-iphone-cable/", "destination": "/products/usb-cables/", "permanent": true }
+    { "source": "/products/usb-cables/1m-usb-to-l-2a-fast-charging-iphone-cable/", "destination": "/products/usb-cables/", "permanent": true },
+    { "source": "/products/usb-cables/usb4-40gbps-fpc-", "destination": "/products/usb-cables/usb4-40gbps-fpc-short-data-cable-13cm/", "permanent": true },
+    { "source": "/products/usb-cables/usb4-40gbps-fpc-/", "destination": "/products/usb-cables/usb4-40gbps-fpc-short-data-cable-13cm/", "permanent": true }
   ],
   "headers": [
     {
