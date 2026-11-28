@@ -1,15 +1,15 @@
 ---
-title: "B2B Connectivity Sourcing Paths"
-description: "Choose a sourcing workflow for wholesale and distribution, brands and private label, or retail and ecommerce connectivity programs."
+title: "B2B Connectivity Sourcing Solutions"
+description: "Tailored OEM/ODM and wholesale sourcing workflows for distributors, private-label electronics brands, retailers and ecommerce sellers."
 route: "/solutions/"
 pageType: "commercial-pillar"
 audience: "Wholesalers, distributors, electronics brands, retailers and ecommerce teams choosing a sourcing workflow"
 intent: "Commercial buyer-program navigation"
 buyerStage: "Mid"
-status: "private-review"
+status: "published"
 primaryCta: "Prepare an RFQ"
 primaryCtaHref: "/get-a-quote/"
-proofStatus: "Dashboard buyer pathways; child pages remain pending Top 10 validation"
+proofStatus: "B2B channel sourcing pathways for wholesale, private label and ecommerce"
 ---
 
 ## Choose the buying program
@@ -42,6 +42,6 @@ Price is useful only after the scope is comparable. Before commercial terms are 
 
 ## Move from program to specification
 
-[Review the five approved product families](/products/) or [prepare a structured RFQ](/get-a-quote/). These three buyer-program pages follow the Dashboard structure but remain private until their briefs and live SERP decisions are approved.
+[Review the five product families](/products/) or [prepare a structured RFQ](/get-a-quote/). Include your sales channel, expected quantity, packaging requirements and destination market so the inquiry can be reviewed in context.
 
-> **Review status:** Private-review and noindex. This is a buyer-path navigation page, not an approved keyword landing page.
+Final product availability, evidence and commercial terms must be confirmed for the selected project.

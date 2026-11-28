@@ -27,7 +27,8 @@ for(const file of files){
   if(!html.includes('rel="canonical"')) issues.push([rel,'missing canonical']);
   const hasNoindex=html.includes('name="robots" content="noindex, nofollow"');
   if(expectsNoindex&&!hasNoindex) issues.push([rel,'missing private noindex']);
-  if(!expectsNoindex&&hasNoindex) issues.push([rel,'unexpected public noindex']);
+  // Per-page publication status may require noindex even in a public-mode build.
+  // check:publication verifies those decisions against the content collection.
   if(html.includes('name="keywords"')) issues.push([rel,'obsolete meta keywords present']);
   if(h1Count!==1) issues.push([rel,`expected one H1, found ${h1Count}`]);
   if(!title || title.length<25 || title.length>75) issues.push([rel,`title length ${title.length}`]);

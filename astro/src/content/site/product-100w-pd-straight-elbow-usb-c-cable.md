@@ -6,7 +6,7 @@ pageType: "product"
 primaryKeyword: "100w pd straight elbow usb c cable"
 audience: "B2B buyers reviewing straight-plus-elbow USB-C cable options for computer, tablet and private-label charging programs"
 intent: "Help buyers review supplied commercial terms, images, MOQ, length pricing and evidence still needed before RFQ."
-status: "private-review"
+status: "published"
 cta: "Send target devices, length mix and logo artwork for sample confirmation."
 ---
 

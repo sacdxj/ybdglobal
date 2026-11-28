@@ -1,10 +1,10 @@
 ---
 interface Props { audience?:string; intent?:string; buyerStage?:string; proofStatus?:string; product?:boolean; home?:boolean; directory?:boolean; usbCollection?:boolean; hdmiCollection?:boolean; dpCollection?:boolean; hubCollection?:boolean; chargerCollection?:boolean; oem?:boolean; quality?:boolean; about?:boolean; contact?:boolean }
-const {audience,intent,buyerStage,proofStatus,product=false,home=false,directory=false,usbCollection=false,hdmiCollection=false,dpCollection=false,hubCollection=false,chargerCollection=false,oem=false,quality=false,about=false,contact=false}=Astro.props;
+const {audience,intent,product=false,home=false,directory=false,usbCollection=false,hdmiCollection=false,dpCollection=false,hubCollection=false,chargerCollection=false,oem=false,quality=false,about=false,contact=false}=Astro.props;
 const items=(product?[
   {label:'Buyer fit',value:audience},
   {label:'Buying task',value:intent},
-  {label:'Evidence gate',value:proofStatus},
+  {label:'Before ordering',value:'Confirm listed specifications and supporting records for the selected model.'},
 ]:home?[
   {label:'Product range',value:'USB, HDMI, DisplayPort, hubs and chargers'},
   {label:'Buying workflow',value:'Specify, validate, then quote'},
@@ -52,8 +52,7 @@ const items=(product?[
 ]:[
   {label:'Built for',value:audience},
   {label:'User task',value:intent},
-  {label:'Decision stage',value:buyerStage},
-  {label:'Evidence status',value:proofStatus},
+  {label:'Next step',value:'Confirm requirements, supporting records and project terms.'},
 ]).filter(item=>item.value);
 ---
 {items.length>0&&<section class:list={['intent-bar',{'intent-bar--product':product,'intent-bar--home':home,'intent-bar--directory':directory,'intent-bar--usb-collection':usbCollection,'intent-bar--hdmi-collection':hdmiCollection,'intent-bar--dp-collection':dpCollection,'intent-bar--hub-collection':hubCollection,'intent-bar--charger-collection':chargerCollection,'intent-bar--oem':oem,'intent-bar--quality':quality,'intent-bar--about':about,'intent-bar--contact':contact}]} aria-label="Page audience and intent">

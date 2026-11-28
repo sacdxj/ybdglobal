@@ -1,20 +1,20 @@
 ---
-title: "PD Charger Private-Label Packaging Case"
-description: "An anonymous charger packaging project example covering plug-market review, logo placement, box artwork and safety-claim evidence."
+title: "PD Charger Private-Label Packaging Workflow"
+description: "An illustrative charger packaging workflow covering plug-market requirements, logo placement, artwork and model-specific evidence review."
 route: "/case-studies/pd-charger-private-label-packaging/"
 pageType: "commercial-pillar"
 audience: "Charger importers, ecommerce teams and private-label power accessory buyers"
 intent: "Evaluate private-label charger packaging and evidence workflow"
 buyerStage: "Mid to Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Request Similar Charger Project"
 primaryCtaHref: "/get-a-quote/?program=Private-label%20PD%20charger"
-proofStatus: "Anonymous case pattern; charger configuration, safety records and packaging claims require project review"
+proofStatus: "Illustrative private-label PD charger packaging and compliance review workflow"
 ---
 
-## Buyer situation
+## Illustrative buying scenario
 
-A private-label buyer needed a charger SKU with brand packaging for a specific market. The project depended on more than box artwork: plug format, output behavior, safety markings, package claims and channel requirements all needed review.
+This is a planning example, not a record of a completed customer project. A private-label charger brief should identify the plug format, output requirements, safety markings, packaging text and sales-channel requirements for the intended market.
 
 ## Customization scope
 
@@ -33,4 +33,4 @@ Start with the electrical and market requirement, then review package artwork an
 
 Send target wattage, port mix, plug market, logo file, package reference, destination country, sales channel and required evidence list. If certificates or test reports are required, identify the exact market and claim scope.
 
-> **Review status:** Anonymous case pattern. Do not publish charger safety, certification, MOQ, lead time or channel compliance statements without approved evidence.
+Confirm safety records, certification scope and commercial terms for the selected model and market. This workflow does not establish compliance or production results.

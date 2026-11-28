@@ -6,7 +6,7 @@ pageType: "product"
 primaryKeyword: "4k hdmi v2.0 high speed cable"
 audience: "B2B buyers reviewing HDMI V2.0 cable options for laptop, projector, monitor, TV and display accessory programs"
 intent: "Help buyers review supplied images, MOQ, length-based pricing and evidence still needed before RFQ."
-status: "private-review"
+status: "published"
 cta: "Send target length mix, source device, display requirement, quantity and packaging requirements for sample confirmation."
 ---
 

@@ -1,15 +1,15 @@
 ---
-title: "Wholesale & Distribution Connectivity Programs"
-description: "Plan a cable, hub, docking, and charger range with market, quantity, packaging, evidence, logistics, and replenishment requirements."
+title: "Wholesale Cable & Charger Supply Programs"
+description: "Build a B2B wholesale cable, hub and charger assortment with tiered volume pricing, retail or bulk packaging and reliable replenishment planning."
 route: "/solutions/wholesalers-distributors/"
 pageType: "buyer-solution"
 audience: "Wholesale category managers, distributors, import teams and regional purchasing managers"
 intent: "Commercial wholesale and distribution program planning"
 buyerStage: "Mid to Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Prepare Program RFQ"
 primaryCtaHref: "/get-a-quote/?program=Wholesale%20assortment"
-proofStatus: "Dashboard buyer-program candidate; Top 10 validation remains pending"
+proofStatus: "Wholesale assortment, packaging and replenishment terms confirmed by quotation"
 ---
 
 ## Build the range before requesting price
@@ -34,4 +34,4 @@ Define the product families, range logic, target channels, destination markets, 
   </div>
 </section>
 
-> **Review status:** Private-review and noindex until the Dashboard brief and live SERP decision are approved.
+Confirm assortment, packaging, sample needs and replenishment quantities in the current quotation.

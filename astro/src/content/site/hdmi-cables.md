@@ -1,16 +1,16 @@
 ---
-title: "HDMI Cable Range for B2B Sourcing"
-description: "Compare HDMI cable configurations, define display and installation requirements, and request a quote or sample for a selected model."
+title: "HDMI 2.0 & 2.1 Cable Manufacturer | B2B OEM"
+description: "Wholesale & OEM/ODM HDMI 2.0 and 8K HDMI 2.1 cables for AV distributors and electronics brands. Compare specifications and request a factory quote."
 route: "/products/hdmi-cables/"
 pageType: "product-collection"
-primaryKeyword: "hdmi cable"
+primaryKeyword: "hdmi cable manufacturer"
 audience: "AV accessory buyers, display integrators, distributors and private-label product teams"
 intent: "Commercial category comparison and RFQ preparation"
 buyerStage: "Mid"
-status: "private-review"
+status: "published"
 primaryCta: "Request an HDMI Cable Quote"
 primaryCtaHref: "/get-a-quote/?family=HDMI%20Cable"
-proofStatus: "Display performance and compliance require SKU evidence"
+proofStatus: "OEM/ODM HDMI cable configurations confirmed per SKU quotation"
 ---
 
 <section class="hdmi-brief-visual" aria-labelledby="hdmi-brief-title">
@@ -37,9 +37,9 @@ proofStatus: "Display performance and compliance require SKU evidence"
     <h2 id="hdmi-next-title">Continue with a use case.</h2>
   </header>
   <div>
-    <a href="/get-a-quote/?program=Direct%20product%20sourcing&amp;family=HDMI%20Cable&amp;product=HDMI%20Cable%20Configuration&amp;source=%2Fproducts%2Fhdmi-cables%2F"><span>Configure</span><strong>Define the HDMI configuration</strong></a>
-    <a href="/request-sample/"><span>Evaluate</span><strong>Request an installation sample</strong></a>
-    <a href="/get-a-quote/?family=HDMI%20Cable"><span>Specify</span><strong>Prepare the HDMI cable RFQ</strong></a>
+    <a href="/oem/hdmi-cable-manufacturer/"><span>OEM Factory</span><strong>HDMI Cable Manufacturer (OEM/ODM)</strong></a>
+    <a href="/products/hdmi-cables/hdmi-2-1/"><span>8K 48Gbps</span><strong>8K HDMI 2.1 Cables Hub</strong></a>
+    <a href="/resources/hdmi-2-1-vs-2-0-b2b-sourcing-guide/"><span>Guide</span><strong>HDMI 2.1 vs 2.0 Sourcing Guide</strong></a>
   </div>
 </section>
 

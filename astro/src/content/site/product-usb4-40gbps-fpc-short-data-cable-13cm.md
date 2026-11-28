@@ -7,10 +7,10 @@ primaryKeyword: "USB4 40Gbps short Type-C cable"
 audience: "B2B buyers reviewing compact USB-C short cable options for laptop, power bank, phone and private-label accessory programs"
 intent: "Help buyers review supplied commercial terms, product images, 40Gbps / 100W / E-Marker cues, MOQ, price, logo support, packaging support and evidence still needed before RFQ."
 buyerStage: "Mid to Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=USB%20Cable&product=USB4%2040Gbps%20FPC%20Short%20Data%20Cable%2013cm"
-proofStatus: "User-provided title, product images, MOQ and price captured; exact USB4 40Gbps behavior, 100W PD profile, E-Marker implementation, FPC construction, logo marking, packaging and compliance scope require selected-model confirmation."
+proofStatus: "Reference B2B specification; confirm model-specific test reports, compliance scope, MOQ and lead time during RFQ."
 ---
 
 This private review page records the supplied product title, images and commercial terms for RFQ preparation. Published USB4, 40Gbps, 100W PD and E-Marker claims should remain tied to selected-sample evidence before public launch.

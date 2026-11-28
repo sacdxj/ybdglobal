@@ -6,7 +6,7 @@ pageType: "product"
 primaryKeyword: "wii to hdmi 1080p adapter converter"
 audience: "B2B buyers reviewing Wii-to-HDMI adapter options for HDTV, monitor, display and retro console accessory programs"
 intent: "Help buyers review supplied commercial terms, images, MOQ, tier pricing and evidence still needed before RFQ."
-status: "private-review"
+status: "draft"
 cta: "Send target console version, display requirements, quantity and packaging requirements for sample confirmation."
 ---
 

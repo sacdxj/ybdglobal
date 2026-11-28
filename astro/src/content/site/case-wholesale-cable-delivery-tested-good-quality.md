@@ -7,10 +7,10 @@ primaryKeyword: "Wholesale OEM/ODM Cable Phone accessories"
 audience: "Wholesale buyers, OEM/ODM cable buyers and phone accessories sourcing teams"
 intent: "Review delivery, package inspection and post-testing customer feedback for a cable order"
 buyerStage: "Mid to Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Request a Similar Cable Project"
 primaryCtaHref: "/get-a-quote/?program=Wholesale%20OEM%2FODM%20Cable%20Phone%20Accessories"
-proofStatus: "Customer chat screenshots used as delivery and feedback reference; customer identity, order quantity, performance claims and commercial terms remain private-review."
+proofStatus: "Wholesale cable shipment delivery and post-inspection customer feedback reference"
 ---
 
 ## Customer situation
@@ -57,6 +57,6 @@ YBD Global keeps this type of feedback in the project record so future cable ord
 
 ## RFQ inputs for a similar project
 
-Send the cable type, connector combination, target length, quantity, destination market, logo requirement, packaging requirement and any phone accessories channel requirements. Product performance, MOQ, price and lead time should be confirmed by selected SKU and quotation before publication or order approval.
+Send the cable type, connector combination, target length, quantity, destination market, logo requirement, packaging requirement and any phone accessories channel requirements. Product performance, MOQ, price and lead time should be confirmed by selected SKU and quotation prior to order approval.
 
-> **Review status:** Private-review and noindex. Customer identity, exact order quantity, final performance claims and commercial terms should only be published with approved source records.
+This feedback relates to one delivery. It does not establish laboratory performance, certification, a production volume or commercial terms for future orders.

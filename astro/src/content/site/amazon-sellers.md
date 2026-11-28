@@ -1,15 +1,15 @@
 ---
-title: "Brands & Private-Label Connectivity Programs"
-description: "Prepare product, identity, packaging, barcode, sample, evidence, and revision requirements for a branded connectivity launch."
+title: "Private-Label Cable & Charger OEM Programs"
+description: "Launch private-label USB-C cables, HDMI cables, hubs and GaN chargers with custom logo marking, retail packaging, barcodes and golden-sample approval."
 route: "/solutions/brands-private-label/"
 pageType: "buyer-solution"
 audience: "Consumer-electronics brands, private-label product managers, sourcing teams and packaging owners"
 intent: "Commercial brand and private-label program planning"
 buyerStage: "Mid to Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Prepare Private-Label RFQ"
 primaryCtaHref: "/get-a-quote/?program=Private%20label"
-proofStatus: "Dashboard buyer-program candidate; Top 10 validation remains pending"
+proofStatus: "Private-label artwork, compliance scope and sample approval confirmed by project"
 ---
 
 ## Treat every market-facing claim as part of the specification
@@ -33,4 +33,4 @@ Product titles, performance statements, package icons, manuals, and compatibilit
   </div>
 </section>
 
-> **Review status:** Private-review and noindex until the Dashboard brief and live SERP decision are approved.
+Confirm the selected model, artwork revision and supporting records before approving a branded product for your sales channel.

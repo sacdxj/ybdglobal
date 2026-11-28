@@ -7,10 +7,10 @@ primaryKeyword: "Thunderbolt 5 USB C cable"
 audience: "B2B buyers reviewing high-performance USB-C cables for laptop, monitor, PC, dock, storage and private-label accessory programs"
 intent: "Help buyers review supplied commercial terms, product images, listed 80Gbps / 240W / 8K120Hz cues, available lengths, logo support and evidence still needed before RFQ."
 buyerStage: "Mid to Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=USB%20Cable&product=Thunderbolt%205%20USB-C%2080Gbps%20240W%20Cable"
-proofStatus: "User-provided title, commercial terms and product images captured; exact Thunderbolt 5 compliance, 80Gbps data, 240W PD3.1 48V/5A power profile, 8K120Hz display behavior, 10,000 plug-cycle durability, twisted-pair construction, logo marking and packaging require selected-model confirmation."
+proofStatus: "Reference B2B specification; confirm model-specific test reports, compliance scope, MOQ and lead time during RFQ."
 ---
 
 This private review page records the supplied product title, images and commercial terms for RFQ preparation. Published Thunderbolt 5, power, data and video claims should remain tied to selected-sample evidence before public launch.

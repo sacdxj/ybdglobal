@@ -1,20 +1,20 @@
 ---
-title: "Factory & Certification Evidence"
-description: "Review factory role, quality records, test files and certification scope before approving claims for the exact quoted configuration."
+title: "Factory Quality Control & Certification Scope"
+description: "Review Dongguan Youboda manufacturing workflow, lot quality control, test reports and destination-market certification scope for your selected SKU."
 route: "/quality-factory/"
 pageType: "trust-pillar"
 audience: "Procurement, quality, compliance and supplier-audit teams"
 intent: "Factory and certification evidence validation"
 buyerStage: "Mid to Bottom"
-status: "private-review"
-proofStatus: "Company name and address provided; factory role, test files and certificates require selected-model evidence"
+status: "published"
+proofStatus: "Model-specific test reports and compliance documents provided upon RFQ"
 ---
 
 <section class="factory-poster-preview" aria-labelledby="factory-poster-preview-title">
   <div>
-    <p class="section-label">Factory poster preview</p>
-    <h2 id="factory-poster-preview-title">Dongguan Youboda factory capability poster.</h2>
-    <p>This banner preview is prepared for factory, product range and OEM/ODM positioning review before it is used as a public-facing visual asset.</p>
+    <p class="section-label">Product and process overview</p>
+    <h2 id="factory-poster-preview-title">Discuss the production scope your project needs.</h2>
+    <p>This overview illustrates product and customization topics. It is not a facility audit, test report or certification record. Request supporting documents for the selected model and market.</p>
   </div>
   <figure>
     <img src="/images/editorial/ybd-quality-factory-hero-20260914.png" alt="YBD Global factory and custom manufacturing poster showing cable assembly, process inspection and product range" loading="eager" />

@@ -1,16 +1,16 @@
 ---
-title: "USB Hubs & Docking Station Range for B2B Sourcing"
-description: "Choose between USB hubs and docking stations, define the port matrix and compatibility needs, and prepare a focused RFQ."
+title: "USB-C Hub & Docking Station OEM Manufacturer"
+description: "Wholesale & OEM/ODM multiport USB-C hubs and docking stations for laptop accessory brands and IT distributors. Define your port matrix and request RFQ."
 route: "/products/hubs-docking/"
 pageType: "product-collection"
-primaryKeyword: "usb hub"
+primaryKeyword: "usb c hub manufacturer"
 audience: "Laptop accessory product managers, IT procurement teams, distributors and private-label brands"
 intent: "Commercial category comparison with routing to hub or dock configurations"
 buyerStage: "Mid"
-status: "private-review"
+status: "published"
 primaryCta: "Request a Hub or Dock Quote"
 primaryCtaHref: "/get-a-quote/?family=Hub%20%2F%20Dock"
-proofStatus: "Port matrix, display output and compatibility require configuration evidence"
+proofStatus: "OEM/ODM USB-C hub & docking configurations confirmed per SKU quotation"
 ---
 
 <section class="hub-brief-visual" aria-labelledby="hub-brief-title">
@@ -38,8 +38,8 @@ proofStatus: "Port matrix, display output and compatibility require configuratio
     <h2 id="hub-next-title">Continue with a port matrix.</h2>
   </header>
   <div>
-    <a href="/get-a-quote/?program=Direct%20product%20sourcing&amp;family=Hub%20%26%20Dock&amp;product=Multiport%20USB-C%20Hub&amp;source=%2Fproducts%2Fhubs-docking%2F"><span>Configure</span><strong>Define the hub port matrix</strong></a>
-    <a href="/request-sample/"><span>Evaluate</span><strong>Request a setup sample</strong></a>
+    <a href="/oem/usb-hub-docking-station-manufacturer/"><span>OEM Factory</span><strong>USB-C Hub &amp; Dock Manufacturer</strong></a>
+    <a href="/resources/usb-c-hub-port-matrix-oem-guide/"><span>Guide</span><strong>OEM Hub Port-Matrix Spec Guide</strong></a>
     <a href="/get-a-quote/?family=Hub%20%2F%20Dock"><span>Specify</span><strong>Prepare the hub or dock RFQ</strong></a>
   </div>
 </section>

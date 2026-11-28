@@ -7,10 +7,10 @@ primaryKeyword: "100W smart auto-cutoff USB-A to Type-C cable"
 audience: "B2B buyers reviewing USB-A to Type-C smart auto-cutoff cable options for Huawei, Android and private-label fast charging programs"
 intent: "Help buyers review supplied commercial terms, product images, 100W / auto-cutoff / temperature-protection cues, MOQ, length pricing, logo support and evidence still needed before RFQ."
 buyerStage: "Mid to Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=USB%20Cable&product=100W%20Smart%20Auto-Cutoff%20USB-A%20to%20Type-C%20Cable"
-proofStatus: "User-provided title, commercial terms and product images captured; exact 100W behavior, auto-cutoff logic, Huawei/Android fast charging compatibility, temperature protection, data behavior, logo marking and compliance scope require selected-model confirmation."
+proofStatus: "Reference B2B specification; confirm model-specific test reports, compliance scope, MOQ and lead time during RFQ."
 ---
 
 This private review page records the supplied product title, images and commercial terms for RFQ preparation. Published 100W, smart auto-cutoff, temperature protection and compatibility claims should remain tied to selected-sample evidence before public launch.

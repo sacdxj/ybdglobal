@@ -1,16 +1,16 @@
 ---
-title: "Connectivity & Charging Products"
-description: "Explore configurable USB, HDMI, DisplayPort, hub, docking and charger product platforms for B2B sourcing."
+title: "Wholesale Connectivity & Charging Product Catalog"
+description: "Browse OEM/ODM USB-C & USB4 cables, HDMI 2.1, DisplayPort cables, USB-C hubs and PD/GaN chargers for B2B wholesale and private-label sourcing."
 route: "/products/"
 pageType: "product-collection"
-primaryKeyword: "connectivity accessories supplier"
+primaryKeyword: "wholesale connectivity accessories manufacturer"
 audience: "B2B buyers choosing the correct connectivity or charging product family"
 intent: "Commercial product-family navigation"
 buyerStage: "Mid"
-status: "private-review"
+status: "published"
 primaryCta: "Get a Quote"
 primaryCtaHref: "/get-a-quote/"
-proofStatus: "Only five Dashboard-approved product-family pages are presented"
+proofStatus: "Five core B2B OEM/ODM connectivity and charging product families"
 ---
 
 ## Build a useful product brief.

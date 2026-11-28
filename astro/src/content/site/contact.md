@@ -1,15 +1,15 @@
 ---
-title: "Contact YBD Global Sourcing"
-description: "Contact YBD Global for product quotes, samples, customization projects or model-specific evidence requests."
+title: "Contact YBD Global | B2B Cable Manufacturer"
+description: "Contact Dongguan Youboda Technology Development Co., Ltd. (YBD Global) for wholesale cable quotes, OEM/ODM customization, samples and compliance docs."
 route: "/contact/"
 pageType: "conversion"
 audience: "B2B buyers and project teams seeking the correct next step"
 intent: "Business contact and inquiry routing"
 buyerStage: "Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/"
-proofStatus: "Company name, address, WhatsApp and email contact are provided; quotations remain project-confirmed"
+proofStatus: "Direct B2B sales contact in Dongguan, China — email, WhatsApp and RFQ intake"
 ---
 
 <section class="contact-router" aria-labelledby="contact-router-title">

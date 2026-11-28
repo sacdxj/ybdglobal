@@ -12,10 +12,11 @@ interface Props {
   noindex?: boolean;
   keywords?: string;
   publicationStatus?: string;
+  extraSchemas?: Array<Record<string, any>>;
 }
 
 const isPrivateReview = import.meta.env.PUBLIC_NOINDEX === 'true';
-const { title, description, image, canonical, type, keywords } = Astro.props;
+const { title, description, image, canonical, type, keywords, extraSchemas } = Astro.props;
 const noindex = isPrivateReview || Astro.props.noindex === true || Astro.props.publicationStatus !== 'published';
 ---
 
@@ -39,8 +40,9 @@ const noindex = isPrivateReview || Astro.props.noindex === true || Astro.props.p
       type={type}
       noindex={noindex}
       keywords={keywords}
+      extraSchemas={extraSchemas}
     />
-  <link rel="stylesheet" href="/styles/site.css?v=131" />
+  <link rel="stylesheet" href="/styles/site.css?v=133" />
     <slot name="head" />
   </head>
   <body>

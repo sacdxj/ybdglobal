@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import MainLayout from '../layouts/MainLayout.astro';
 import SitePage from '../components/SitePage.astro';
+import { findProductByRoute } from '../data/products';
 
 export async function getStaticPaths() {
   const pages = await getCollection('site');
@@ -14,6 +15,87 @@ export async function getStaticPaths() {
 }
 
 const { page } = Astro.props;
+const product = page.data.pageType === 'product' ? findProductByRoute(page.data.route) : undefined;
+const siteOrigin = Astro.site ? Astro.site.origin : 'https://ybdglobal.com';
+const routeParts = page.data.route.split('/').filter(Boolean);
+const breadcrumbItems = [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
+];
+if (routeParts.length > 1) {
+  const rawParentPath = `/${routeParts.slice(0, -1).join('/')}/`;
+  const parentPath = rawParentPath === '/oem/' ? '/oem-odm/' : rawParentPath;
+  const parentName = rawParentPath === '/oem/' ? 'OEM / ODM' : routeParts[routeParts.length - 2].replaceAll('-', ' ');
+  breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: parentName, item: `${siteOrigin}${parentPath}` });
+}
+breadcrumbItems.push({
+  '@type': 'ListItem',
+  position: breadcrumbItems.length + 1,
+  name: page.data.title,
+  item: `${siteOrigin}${page.data.route}`,
+});
+
+const extraSchemas: Array<Record<string, any>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems,
+  },
+];
+
+if (product) {
+  extraSchemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: page.data.title,
+    description: page.data.description,
+    category: product.family,
+    url: `${siteOrigin}${page.data.route}`,
+    image: (product.images ?? []).map((img) => `${siteOrigin}${img.src}`),
+    brand: { '@type': 'Brand', name: 'YBD Global' },
+    manufacturer: {
+      '@type': 'Organization',
+      name: 'Dongguan Youboda Technology Development Co., Ltd.',
+    },
+  });
+}
+
+if (page.data.route.startsWith('/resources/') && page.data.route !== '/resources/') {
+  extraSchemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: page.data.title,
+    description: page.data.description,
+    url: `${siteOrigin}${page.data.route}`,
+    mainEntityOfPage: `${siteOrigin}${page.data.route}`,
+    datePublished: '2026-11-28',
+    dateModified: '2026-11-28',
+    author: {
+      '@type': 'Organization',
+      name: 'YBD Global Engineering & Sourcing Team',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Dongguan Youboda Technology Development Co., Ltd.',
+      alternateName: 'YBD Global',
+    },
+  });
+}
+
+// Auto-extract visible <details><summary>...</summary><p>...</p></details> FAQs so JSON-LD stays 100% synced with HTML
+const faqMatches = [...(page.body || '').matchAll(/<details[^>]*>\s*<summary>(.*?)<\/summary>\s*<p>(.*?)<\/p>\s*<\/details>/gis)];
+if (faqMatches.length > 0) {
+  const cleanText = (s: string) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  extraSchemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqMatches.map((m) => ({
+      '@type': 'Question',
+      name: cleanText(m[1]),
+      acceptedAnswer: { '@type': 'Answer', text: cleanText(m[2]) },
+    })),
+  });
+}
+
 const isSupportPage = page.data.route.startsWith('/support/');
 const isStructuredPage =
   page.data.pageType === 'product' ||
@@ -33,7 +115,7 @@ if (shouldRenderContentBody) {
 }
 ---
 
-<MainLayout title={page.data.title} description={page.data.description} keywords={page.data.primaryKeyword}>
+<MainLayout title={page.data.title} description={page.data.description} image={product?.images?.[0]?.src} type={product ? 'product' : 'website'} keywords={page.data.primaryKeyword} publicationStatus={page.data.status} extraSchemas={extraSchemas}>
   {shouldRenderContentBody ? (
     <SitePage page={page.data}>
       <article class:list={['content-body', { 'support-content': isSupportPage, 'buyer-solution-content': page.data.pageType === 'buyer-solution', 'commercial-pillar-content': page.data.pageType === 'commercial-pillar', 'quote-followup-content': page.data.route === '/get-a-quote/', 'sample-request-content': page.data.route === '/request-sample/', 'product-directory-content': page.data.route === '/products/', 'usb-category-content': page.data.route === '/products/usb-cables/', 'hdmi-category-content': page.data.route === '/products/hdmi-cables/', 'dp-category-content': page.data.route === '/products/displayport-cables/', 'hub-category-content': page.data.route === '/products/hubs-docking/', 'charger-category-content': page.data.route === '/products/chargers/', 'oem-customization-content': page.data.route === '/oem-odm/', 'case-studies-content': page.data.route === '/case-studies/', 'quality-evidence-content': page.data.route === '/quality-factory/', 'about-platform-content': page.data.route === '/about-us/', 'contact-routing-content': page.data.route === '/contact/' }]}>

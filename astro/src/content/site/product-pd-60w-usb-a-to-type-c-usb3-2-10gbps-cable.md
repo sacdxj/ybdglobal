@@ -6,7 +6,7 @@ pageType: "product"
 primaryKeyword: "pd 60w usb a to type c 10gbps cable"
 audience: "B2B buyers reviewing USB-A to Type-C fast charging and high-speed data cable options for wholesale accessory programs"
 intent: "Help buyers review supplied commercial terms, images, MOQ, length pricing and evidence still needed before RFQ."
-status: "private-review"
+status: "published"
 cta: "Send length mix, target devices and packaging requirements for sample confirmation."
 ---
 

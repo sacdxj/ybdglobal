@@ -1,15 +1,15 @@
 ---
-title: "Connectivity Product Customization"
-description: "Define product configuration, branding, packaging and sample approval for cable, hub, docking and charger projects."
+title: "OEM/ODM Cable, Hub & Charger Manufacturer"
+description: "Custom OEM/ODM manufacturing for USB-C, HDMI & DisplayPort cables, hubs and PD/GaN chargers — logo marking, packaging, samples and project RFQ."
 route: "/oem-odm/"
 pageType: "commercial-pillar"
 audience: "Brand product managers, sourcing engineers and customization project owners"
 intent: "Commercial customization evaluation and project intake"
 buyerStage: "Mid to Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Start Customization RFQ"
 primaryCtaHref: "/get-a-quote/?program=OEM%20%2F%20ODM"
-proofStatus: "Project scope and commercial terms require configuration review"
+proofStatus: "OEM/ODM project scope, tooling, MOQ and sample plan confirmed by quotation"
 ---
 
 <section class="oem-layers" aria-labelledby="oem-layers-title">
@@ -37,7 +37,7 @@ proofStatus: "Project scope and commercial terms require configuration review"
 <section class="oem-capability-board" aria-labelledby="oem-capability-title">
   <div>
     <p class="section-label">Customization scope</p>
-    <h2 id="oem-capability-title">Show the buyer what can change, and what must be approved.</h2>
+    <h2 id="oem-capability-title">Define the changes your product needs.</h2>
     <p>OEM work is handled as a controlled project scope. Product appearance, logo method and packaging files are reviewed against the selected model, destination market and evidence requirements.</p>
   </div>
   <div class="oem-capability-board__cards">
@@ -50,15 +50,18 @@ proofStatus: "Project scope and commercial terms require configuration review"
 
 <section class="oem-case-links" aria-labelledby="oem-case-links-title">
   <header>
-    <p class="section-label">Project examples</p>
-    <h2 id="oem-case-links-title">Use case studies to make customization concrete.</h2>
-    <p>These anonymous project examples show how a buyer brief becomes a reviewed product, logo and packaging package without exposing customer identities.</p>
+    <p class="section-label">Dedicated OEM factory lines</p>
+    <h2 id="oem-case-links-title">Select your product line for OEM / ODM manufacturing.</h2>
+    <p>Explore line-specific customization options, technical matrices, reference SKUs and FAQs before submitting your factory RFQ.</p>
   </header>
   <div class="oem-case-links__grid">
-    <a href="/case-studies/private-label-usb-c-cable-packaging/"><span>Case 01</span><strong>Private-label USB-C cable packaging</strong><small>Retail packaging, barcode and claim list review for a cable program.</small></a>
-    <a href="/case-studies/custom-logo-usb-c-hub-project/"><span>Case 02</span><strong>Custom logo USB-C hub project</strong><small>Logo placement, housing review and packed sample approval for a hub SKU.</small></a>
+    <a href="/oem/usb-cable-manufacturer/"><span>Line 01</span><strong>USB &amp; USB-C Cable Manufacturer</strong><small>60W–240W PD, USB 3.2, USB4 &amp; 80Gbps custom cable OEM/ODM.</small></a>
+    <a href="/oem/hdmi-cable-manufacturer/"><span>Line 02</span><strong>HDMI Cable Manufacturer</strong><small>4K HDMI 2.0, 48Gbps 8K HDMI 2.1 &amp; USB-C to HDMI OEM/ODM.</small></a>
+    <a href="/oem/displayport-cable-manufacturer/"><span>Line 03</span><strong>DisplayPort Cable Manufacturer</strong><small>DP 1.4, DP 2.1 80Gbps &amp; bidirectional USB-C to DP OEM/ODM.</small></a>
+    <a href="/oem/usb-hub-docking-station-manufacturer/"><span>Line 04</span><strong>USB-C Hub &amp; Dock Manufacturer</strong><small>8-in-1 to 11-in-1 aluminum multiport hubs with laser logo &amp; pack.</small></a>
+    <a href="/oem/usb-c-charger-manufacturer/"><span>Line 05</span><strong>PD &amp; GaN Charger Manufacturer</strong><small>20W–45W PD/GaN wall adapters &amp; 3-in-1 magnetic wireless chargers.</small></a>
+    <a href="/case-studies/"><span>Workflows</span><strong>Customization Workflows &amp; Feedback</strong><small>Artwork proofs, retail packaging steps &amp; pre-shipment inspection.</small></a>
   </div>
-  <a class="button button-secondary" href="/case-studies/">View all case studies</a>
 </section>
 
 <section class="oem-approval" aria-labelledby="oem-approval-title">

@@ -14,7 +14,7 @@ const Content = rendered.Content;
 
 ---
 
-<MainLayout title={page.data.title} description={page.data.description} keywords={page.data.primaryKeyword}>
+<MainLayout title={page.data.title} description={page.data.description} keywords={page.data.primaryKeyword} publicationStatus={page.data.status}>
   <SitePage page={page.data}>
     <article class="content-body home-content"><Content /></article>
   </SitePage>

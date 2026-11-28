@@ -11,7 +11,7 @@ const site = defineCollection({
     audience: z.string().optional(),
     intent: z.string().optional(),
     buyerStage: z.string().optional(),
-    status: z.string().default('draft'),
+    status: z.enum(['draft', 'private-review', 'published']).default('draft'),
     primaryCta: z.string().optional(),
     primaryCtaHref: z.string().optional(),
     proofStatus: z.string().optional(),

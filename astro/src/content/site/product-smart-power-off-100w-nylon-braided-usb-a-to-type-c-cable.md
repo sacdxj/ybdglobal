@@ -7,10 +7,10 @@ primaryKeyword: "smart power-off 100W USB-A to Type-C cable"
 audience: "B2B buyers reviewing nylon braided USB-A to Type-C smart power-off cable options for Android phone, tablet and private-label accessory programs"
 intent: "Help buyers review supplied commercial terms, product images, length pricing, smart power-off, charging, data and stock cues, plus evidence still needed before RFQ."
 buyerStage: "Mid to Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=USB%20Cable&product=Smart%20Power-Off%20100W%20Nylon%20Braided%20USB-A%20to%20Type-C%20Cable"
-proofStatus: "User-provided title, commercial terms and product images captured; exact 100W behavior, QC3.0 support or certification, smart power-off logic, Android compatibility, stock availability, data behavior and safety claims require selected-model confirmation."
+proofStatus: "Reference B2B specification; confirm model-specific test reports, compliance scope, MOQ and lead time during RFQ."
 ---
 
 This private review page records the supplied product title, images and commercial terms for RFQ preparation. Published 100W, QC, smart power-off, compatibility, safety and in-stock claims should remain tied to selected-SKU evidence and a current quotation before public launch.

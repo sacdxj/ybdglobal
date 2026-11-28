@@ -1,15 +1,15 @@
 ---
-title: "Retail & Ecommerce Connectivity Programs"
-description: "Plan a retail or ecommerce connectivity range around channel fit, product claims, packaging, launch timing, evidence, and replenishment."
+title: "Retail & Ecommerce Cable Sourcing Programs"
+description: "Source retail-ready USB, HDMI, DisplayPort, hub and charger lines aligned to shelf packaging, marketplace compliance and inventory replenishment."
 route: "/solutions/retail-ecommerce/"
 pageType: "buyer-solution"
 audience: "Retail category managers, ecommerce product teams, marketplace operators and replenishment buyers"
 intent: "Commercial retail and ecommerce program planning"
 buyerStage: "Mid to Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Prepare Retail RFQ"
 primaryCtaHref: "/get-a-quote/?program=Private%20label"
-proofStatus: "Dashboard buyer-program candidate; Top 10 validation remains pending"
+proofStatus: "Retail & ecommerce packaging, compliance and replenishment confirmed by project"
 ---
 
 ## Build the channel brief before selecting claims
@@ -44,4 +44,4 @@ Listing copy, package icons, compatibility statements, certifications, availabil
 
 Send the channel, intended customer task, product-family mix, package type, listing or shelf claims, quantity, forecast, destination market, launch date and sample approval plan. If the claims are not final, mark them as requested claims for evidence review.
 
-> **Review status:** Private-review and noindex until the Dashboard brief and live SERP decision are approved.
+Keep the final listing, packaging and sample records aligned with the quoted product revision.

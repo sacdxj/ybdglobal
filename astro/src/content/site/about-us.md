@@ -1,16 +1,34 @@
 ---
-title: "FAQ"
-description: "Answers to common B2B sourcing questions about USB cables, Type-C cables, HDMI cables, DisplayPort cables, charging cables, hubs, docking stations, customization, certificates, samples and quotations."
+title: "About YBD Global | B2B Cable & Charger Factory"
+description: "Learn about Dongguan Youboda Technology Development Co., Ltd. (YBD Global) and get answers to B2B sourcing FAQs on OEM/ODM cables, hubs, chargers, samples and MOQ."
 route: "/about-us/"
 pageType: "trust-pillar"
 audience: "B2B buyers, importers, distributors, brands and sourcing teams comparing connectivity and charging accessories"
-intent: "Basic FAQ for product sourcing and RFQ preparation"
+intent: "Company overview and B2B sourcing FAQ"
 buyerStage: "Mid"
-status: "private-review"
+status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/"
-proofStatus: "FAQ answers are general sourcing guidance; exact specifications, certificates, MOQ, price and lead time require selected-model and project confirmation."
+proofStatus: "Dongguan Youboda Technology Development Co., Ltd. — company profile and sourcing FAQ"
 ---
+
+<section class="about-company-card" aria-label="About Dongguan Youboda Technology Development Co., Ltd.">
+  <div>
+    <span>Manufacturer</span>
+    <strong>Dongguan Youboda Technology Development Co., Ltd.</strong>
+    <p>Operating as YBD Global from Fenggang Town, Dongguan, Guangdong, China — focused exclusively on B2B OEM/ODM and wholesale connectivity manufacturing.</p>
+  </div>
+  <div>
+    <span>Core product lines</span>
+    <strong>Five focused B2B accessory families</strong>
+    <p>USB &amp; USB4 charging/data cables, HDMI 2.0/2.1 cables, DisplayPort 1.4/2.1 cables, USB-C hubs &amp; docking stations, and PD/GaN wall chargers.</p>
+  </div>
+  <div>
+    <span>B2B workflow</span>
+    <strong>Specification-first OEM/ODM execution</strong>
+    <p>Confirm connector pinouts, power/display targets, logo/packaging artwork, destination compliance scope and physical samples prior to mass production.</p>
+  </div>
+</section>
 
 <section class="support-faq-grid" aria-label="Frequently asked questions">
   <details open>

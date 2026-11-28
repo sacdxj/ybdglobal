@@ -6,7 +6,7 @@ pageType: "product"
 primaryKeyword: "100w pd double elbow usb c to c cable"
 audience: "B2B buyers reviewing 90-degree USB-C cable options for tablet, computer and private-label charging programs"
 intent: "Help buyers review supplied commercial terms, images, MOQ, length pricing and evidence still needed before RFQ."
-status: "private-review"
+status: "published"
 cta: "Send cable length, logo artwork and target device list for sample confirmation."
 ---
 

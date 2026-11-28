@@ -1,15 +1,15 @@
 ---
-title: "Prepare a Product Sample Request"
-description: "Define the sample configuration, evaluation criteria, destination, and evidence required before order approval."
+title: "Request B2B Cable, Hub & Charger Samples"
+description: "Arrange physical sample evaluation for USB-C, HDMI, DisplayPort cables, hubs or chargers before placing a wholesale or OEM/ODM bulk production order."
 route: "/request-sample/"
 pageType: "conversion"
 audience: "Procurement, engineering and quality teams preparing a physical evaluation"
 intent: "Transactional sample-request preparation"
 buyerStage: "Ready for evaluation"
-status: "private-review"
+status: "published"
 primaryCta: "Prepare Sample Request"
 primaryCtaHref: "/get-a-quote/?program=Direct%20product%20sourcing&stage=Need%20samples&sample=Required%20before%20order"
-proofStatus: "Project confirmation required"
+proofStatus: "Sample evaluation coordinated per selected SKU and project specification"
 ---
 
 <section class="sample-check-panel" aria-labelledby="sample-check-title">

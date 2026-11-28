@@ -1,16 +1,16 @@
 ---
-title: "USB & USB-C Cable Range for B2B Sourcing"
-description: "Compare USB and USB-C cable configurations, prepare technical requirements, and request a quote or sample for a selected model."
+title: "USB & USB-C Cable Manufacturer | B2B Wholesale"
+description: "OEM/ODM USB-C, USB4, 100W/240W PD fast charging and high-speed data cables. Compare B2B configurations and request wholesale pricing or samples."
 route: "/products/usb-cables/"
 pageType: "product-collection"
-primaryKeyword: "usb c cable"
+primaryKeyword: "usb c cable manufacturer"
 audience: "Cable sourcing managers, accessory product managers, distributors and private-label brands"
 intent: "Commercial category comparison and RFQ preparation"
 buyerStage: "Mid"
-status: "private-review"
+status: "published"
 primaryCta: "Request a USB Cable Quote"
 primaryCtaHref: "/get-a-quote/?family=USB%20Cable"
-proofStatus: "Product range and performance require SKU evidence"
+proofStatus: "OEM/ODM USB & USB-C cable configurations confirmed per SKU quotation"
 ---
 
 <section class="usb-brief-visual" aria-labelledby="usb-brief-title">
@@ -36,9 +36,9 @@ proofStatus: "Product range and performance require SKU evidence"
     <h2 id="usb-next-title">Choose one next action.</h2>
   </header>
   <div>
-    <a href="/products/usb-cables/usb-c-to-usb-c-pd-cable/"><span>Compare</span><strong>Review the PD60W USB-C cable</strong></a>
-    <a href="/request-sample/"><span>Evaluate</span><strong>Request a physical sample</strong></a>
-    <a href="/get-a-quote/?family=USB%20Cable"><span>Specify</span><strong>Prepare the USB cable RFQ</strong></a>
+    <a href="/oem/usb-cable-manufacturer/"><span>OEM Factory</span><strong>USB &amp; USB-C Cable Manufacturer</strong></a>
+    <a href="/products/usb-cables/high-power-pd/"><span>Power Track</span><strong>100W &amp; 240W PD USB-C Cables</strong></a>
+    <a href="/products/usb-cables/usb4/"><span>Speed Track</span><strong>USB4 &amp; Thunderbolt 5 (40G–80G)</strong></a>
   </div>
 </section>
 

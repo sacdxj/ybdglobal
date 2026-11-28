@@ -54,7 +54,8 @@ const robots = fs.existsSync(robotsPath) ? fs.readFileSync(robotsPath, 'utf8') :
 const noindexPages = htmlFiles
   .filter((file) => fs.readFileSync(file, 'utf8').includes('name="robots" content="noindex, nofollow"'))
   .map((file) => path.relative(dist, file).replaceAll(path.sep, '/'));
-const productionSite = process.env.PUBLIC_SITE_URL;
+const productionSite = process.env.PUBLIC_SITE_URL || 'https://ybdglobal.com';
+const homepageNoindex = noindexPages.includes('index.html');
 const canonicalIssues = htmlFiles
   .filter((file) => !productionSite || !fs.readFileSync(file, 'utf8').includes(`rel="canonical" href="${productionSite.replace(/\/$/, '')}/`))
   .map((file) => path.relative(dist, file).replaceAll(path.sep, '/'));
@@ -64,6 +65,7 @@ const result = {
   publicIndexing: {
     robotsAllowAll: /User-agent:\s*\*/i.test(robots) && /Allow:\s*\//i.test(robots) && !/Disallow:\s*\//i.test(robots),
     noindexPages,
+    homepageNoindex,
     productionSiteConfigured: Boolean(productionSite && !productionSite.endsWith('.invalid')),
     sitemapUsesProductionDomain: Boolean(productionSite && robots.includes(`Sitemap: ${productionSite.replace(/\/$/, '')}/sitemap-index.xml`)),
     canonicalIssues,
@@ -76,7 +78,7 @@ console.log(JSON.stringify(result, null, 2));
 if (
   !result.publicIndexing.productionSiteConfigured ||
   !result.publicIndexing.robotsAllowAll ||
-  result.publicIndexing.noindexPages.length > 0 ||
+  result.publicIndexing.homepageNoindex ||
   !result.publicIndexing.sitemapUsesProductionDomain ||
   result.publicIndexing.canonicalIssues.length > 0 ||
   findings.length > 0

@@ -1,9 +1,9 @@
 ---
 const currentYear=new Date().getFullYear();
 const columns=[
- {title:'Products',links:[['/products/usb-cables/','USB Cables'],['/products/hdmi-cables/','HDMI Cables'],['/products/displayport-cables/','DisplayPort Cables'],['/products/hubs-docking/','Hubs & Docking'],['/products/chargers/','Chargers']]},
- {title:'Work With Us',links:[['/oem-odm/','Customization'],['/get-a-quote/','Request a Quote'],['/request-sample/','Request a Sample'],['/contact/','Contact']]},
- {title:'Company & Resources',links:[['/quality-factory/','Factory & Certification'],['/about-us/','FAQ'],['/resources/','Buying Resources'],['/solutions/','Buyer Programs'],['/privacy/','Privacy'],['/terms-of-service/','Terms']]},
+ {title:'Products',links:[['/products/usb-cables/','USB Cables'],['/products/usb-cables/usb4/','USB4 & 80G Cables'],['/products/usb-cables/high-power-pd/','100W & 240W PD Cables'],['/products/hdmi-cables/','HDMI Cables'],['/products/hdmi-cables/hdmi-2-1/','8K HDMI 2.1 Cables'],['/products/displayport-cables/','DisplayPort Cables'],['/products/hubs-docking/','Hubs & Docking'],['/products/chargers/','PD & GaN Chargers']]},
+ {title:'OEM Manufacturing',links:[['/oem-odm/','OEM / ODM Overview'],['/oem/usb-cable-manufacturer/','USB Cable Manufacturer'],['/oem/hdmi-cable-manufacturer/','HDMI Cable Manufacturer'],['/oem/displayport-cable-manufacturer/','DisplayPort Manufacturer'],['/oem/usb-hub-docking-station-manufacturer/','USB-C Hub Manufacturer'],['/oem/usb-c-charger-manufacturer/','PD & GaN Charger Factory'],['/get-a-quote/','Request a Quote'],['/request-sample/','Request a Sample']]},
+ {title:'Company & Guides',links:[['/quality-factory/','Factory & Certification'],['/about-us/','About & FAQ'],['/resources/','B2B Sourcing Guides'],['/solutions/','Buyer Programs'],['/contact/','Contact'],['/privacy/','Privacy'],['/data-deletion/','User Data Deletion'],['/terms-of-service/','Terms']]},
 ];
 ---
 <footer class="site-footer">
@@ -36,5 +36,5 @@ const columns=[
     </div>
     {columns.map(c=><nav aria-label={c.title}><h2>{c.title}</h2><ul>{c.links.map(l=><li><a href={l[0]}>{l[1]}</a></li>)}</ul></nav>)}
   </div>
-  <div class="footer-bottom"><span>&copy; {currentYear} Dongguan Youboda Technology Development Co., Ltd.</span><a href="/privacy/">Privacy</a><a href="/terms-of-service/">Terms</a></div>
+  <div class="footer-bottom"><span>&copy; {currentYear} Dongguan Youboda Technology Development Co., Ltd.</span><a href="/privacy/">Privacy</a><a href="/data-deletion/">User Data Deletion</a><a href="/terms-of-service/">Terms</a></div>
 </footer>

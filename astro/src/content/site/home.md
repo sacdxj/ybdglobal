@@ -1,16 +1,16 @@
 ---
-title: "Connectivity Products Built for Your Market"
-description: "Source USB cables, HDMI and DisplayPort cables, hubs, docking stations and chargers through a specification-first B2B RFQ process."
+title: "USB, HDMI & DisplayPort Cable OEM Manufacturer"
+description: "B2B OEM/ODM manufacturer of USB-C & USB4 cables, HDMI 2.1, DisplayPort cables, USB-C hubs and GaN chargers for wholesalers and brands."
 route: "/"
 pageType: "home"
-primaryKeyword: "connectivity and charging accessories supplier"
+primaryKeyword: "usb hdmi displayport cable oem manufacturer"
 audience: "Wholesalers, importers, electronics brands and private-label sellers"
 intent: "Commercial product-family discovery and supplier-fit evaluation"
 buyerStage: "Mid to Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/"
-proofStatus: "Company name and address provided; product and factory evidence pending"
+proofStatus: "Dongguan Youboda Technology Development Co., Ltd. — B2B OEM/ODM connectivity & charging manufacturer"
 ---
 
 <section class="home-visual-brief" aria-label="Buying path overview">
@@ -21,7 +21,7 @@ proofStatus: "Company name and address provided; product and factory evidence pe
   <div class="home-visual-brief__copy">
     <p class="section-label">Buying path</p>
     <h2>Make the first question more specific.</h2>
-    <p>USB-C cables, HDMI cables, DisplayPort cables, hubs and chargers can look similar while carrying different performance, packaging and evidence requirements. The homepage should help buyers narrow the task before asking for price.</p>
+    <p>Choose the connector, charging or display task, then compare the relevant product family. Include your quantity, destination market and packaging needs so the quotation covers the configuration you intend to buy.</p>
     <div class="home-step-strip">
       <a href="/products/">
         <span>01</span>

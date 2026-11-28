@@ -6,7 +6,7 @@ pageType: "product"
 primaryKeyword: "4K 30Hz USB-C to HDMI adapter"
 audience: "B2B buyers reviewing USB-C to HDMI female adapter cable options for MacBook, HDTV, projector and display accessory programs"
 intent: "Help buyers review supplied commercial terms, images, MOQ, tier pricing, logo support and evidence still needed before RFQ."
-status: "private-review"
+status: "published"
 cta: "Send target USB-C host devices, display models, quantity, logo artwork and packaging requirements for sample confirmation."
 ---
 

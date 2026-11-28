@@ -1,39 +1,39 @@
 ---
-title: "B2B Customization Case Studies"
-description: "Anonymous project examples for custom USB cables, USB-C hubs, chargers, logo application, retail packaging and customer delivery feedback workflows."
+title: "Customization Workflows & Customer Feedback"
+description: "Explore illustrative cable, hub and charger customization workflows, plus a separate customer delivery feedback reference for B2B sourcing."
 route: "/case-studies/"
 pageType: "commercial-pillar"
 audience: "Brand teams, importers, distributors and ecommerce operators evaluating private-label connectivity projects"
 intent: "Review customization project patterns before preparing an RFQ"
 buyerStage: "Mid"
-status: "private-review"
+status: "published"
 primaryCta: "Request a Similar Project"
 primaryCtaHref: "/get-a-quote/?program=Custom%20project"
-proofStatus: "Anonymous examples and customer feedback references; final claims require project evidence and customer approval"
+proofStatus: "Illustrative OEM/ODM project workflows and separate customer delivery feedback references"
 ---
 
 <section class="case-study-board" aria-labelledby="case-study-board-title">
   <header>
-    <p class="section-label">Project examples</p>
-    <h2 id="case-study-board-title">Four anonymous projects. One approval logic.</h2>
-    <p>Start with a product reference, define the requested change, then lock product, logo, packaging, delivery feedback and evidence records before final terms are treated as fixed.</p>
+    <p class="section-label">Workflows and feedback</p>
+    <h2 id="case-study-board-title">Three planning examples and two project references.</h2>
+    <p>The cable, hub and charger workflows are illustrations. The two customer project references are presented separately with their sources and limitations.</p>
   </header>
   <div class="case-study-board__gallery">
     <a class="case-study-tile case-study-tile--primary" href="/case-studies/private-label-usb-c-cable-packaging/">
-      <img src="/images/editorial/blank-case-study.svg" alt="Blank placeholder for USB-C cable packaging case study" loading="lazy" />
-      <span><b>Case 01</b><strong>USB-C cable packaging</strong><small>Retail pack, barcode and claim list.</small></span>
+      <img src="/images/editorial/usb-c-cable-customization-options.webp" alt="USB-C cable customization illustration for the packaging workflow, not a completed customer project" loading="lazy" />
+      <span><b>Workflow 01</b><strong>USB-C cable packaging</strong><small>Illustrative retail-pack approval path.</small></span>
     </a>
     <a class="case-study-tile" href="/case-studies/custom-logo-usb-c-hub-project/">
-      <img src="/images/editorial/blank-case-study.svg" alt="Blank placeholder for custom logo hub case study" loading="lazy" />
-      <span><b>Case 02</b><strong>Custom logo hub</strong><small>Housing mark and packed sample.</small></span>
+      <img src="/images/catalog/usb-c-hub-category.webp" alt="USB-C hub reference for the illustrative logo customization workflow" loading="lazy" />
+      <span><b>Workflow 02</b><strong>Custom logo hub</strong><small>Illustrative logo and sample review.</small></span>
     </a>
     <a class="case-study-tile" href="/case-studies/pd-charger-private-label-packaging/">
-      <img src="/images/editorial/blank-case-study.svg" alt="Blank placeholder for PD charger private-label case study" loading="lazy" />
-      <span><b>Case 03</b><strong>PD charger private label</strong><small>Plug market and package evidence.</small></span>
+      <img src="/images/products/jl-p150-dual-port-charger/01-main.webp" alt="Charger reference for the illustrative private-label packaging workflow" loading="lazy" />
+      <span><b>Workflow 03</b><strong>PD charger private label</strong><small>Illustrative plug and packaging review.</small></span>
     </a>
     <a class="case-study-tile" href="/case-studies/wholesale-cable-delivery-tested-good-quality/">
       <img src="/images/case-studies/customer-tested-cable-feedback.png" alt="Customer chat screenshot for wholesale cable delivery and testing feedback case study" loading="lazy" />
-      <span><b>Case 04</b><strong>Wholesale cable feedback</strong><small>Received goods, tested products and quality comment.</small></span>
+      <span><b>Customer feedback</b><strong>Wholesale cable feedback</strong><small>Delivery and testing comments; see source limits.</small></span>
     </a>
     <a class="case-study-tile" href="/case-studies/oem-data-cable-logo-packaging-shipment/">
       <img src="/images/editorial/oem-customization-review.webp" alt="Illustrative OEM customization review desk, not a customer project photograph" loading="lazy" />
@@ -45,12 +45,12 @@ proofStatus: "Anonymous examples and customer feedback references; final claims 
 <section class="case-proof-system" aria-labelledby="case-proof-title">
   <figure>
     <img src="/images/editorial/oem-customization-review.webp" alt="Customization review desk with product reference, artwork and packaging approval notes" loading="lazy" />
-    <figcaption>Anonymous examples keep the workflow visible without exposing customer identity.</figcaption>
+    <figcaption>Illustrative planning scene, not a customer project photograph.</figcaption>
   </figure>
   <div>
-    <p class="section-label">What the cases prove</p>
-    <h2 id="case-proof-title">A good case proves process control.</h2>
-    <p>A case does not prove every future project has the same MOQ, price or timing. It proves the review path is controlled.</p>
+    <p class="section-label">How to use these examples</p>
+    <h2 id="case-proof-title">Prepare the inputs for your own project.</h2>
+    <p>Use the examples to organize product, artwork and sample requirements. They do not prove production capability, certification or a fixed MOQ, price or delivery time.</p>
     <div class="decision-card-grid">
       <article><span>01</span><strong>Scope</strong><small>Product family, selected model and visible changes are named.</small></article>
       <article><span>02</span><strong>Approval</strong><small>Logo, packaging and packed sample are treated as separate records.</small></article>
@@ -73,4 +73,4 @@ proofStatus: "Anonymous examples and customer feedback references; final claims 
   <a class="button button-primary" href="/get-a-quote/?program=Custom%20project">Request a Similar Project</a>
 </section>
 
-> **Review status:** Private-review and noindex. Customer names, production numbers and final claims should only be published with source approval.
+Request records for the exact model and project. Customer feedback about one order does not establish performance or commercial terms for another.

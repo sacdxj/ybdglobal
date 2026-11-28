@@ -6,7 +6,7 @@ pageType: "product"
 primaryKeyword: "20gbps pd 100w type c to type c cable"
 audience: "B2B buyers reviewing full-feature USB-C to USB-C cables for high-speed data, charging and screen-projection accessory programs"
 intent: "Help buyers review supplied commercial terms, images, MOQ, length pricing, customization options and evidence still needed before RFQ."
-status: "private-review"
+status: "published"
 cta: "Send target devices, length mix, logo artwork and data or display requirements for sample confirmation."
 ---
 

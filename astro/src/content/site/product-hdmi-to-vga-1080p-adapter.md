@@ -6,7 +6,7 @@ pageType: "product"
 primaryKeyword: "hdmi to vga 1080p adapter converter"
 audience: "B2B buyers reviewing HDMI-to-VGA adapter options for laptop, computer, monitor, projector and retail accessory programs"
 intent: "Help buyers review supplied commercial terms, images, MOQ, unit price, customization options and evidence still needed before RFQ."
-status: "private-review"
+status: "draft"
 cta: "Send target source devices, display models, quantity, logo artwork and packaging requirements for sample confirmation."
 ---
 

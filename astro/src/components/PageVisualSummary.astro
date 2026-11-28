@@ -3,17 +3,17 @@ interface Props { page: any; role: string }
 const { page, role } = Astro.props;
 
 const productMedia: Record<string, {src:string;alt:string;caption?:string}> = {
-  '/products/usb-cables/': { src:'/images/products/usb4-140w-20gbps/01-main.webp', alt:'Yellow coiled USB-C cable showing both connector ends' },
-  '/products/hdmi-cables/': { src:'/images/catalog/hdmi-cable-category.webp', alt:'Generic HDMI male-to-male cable showing both connector ends', caption:'HDMI connector-family reference · configuration pending' },
-  '/products/displayport-cables/': { src:'/images/products/dp21-16k-80gbps/01-main.webp', alt:'Black braided DisplayPort cable showing both male connectors' },
-  '/products/hubs-docking/': { src:'/images/catalog/usb-c-hub-category.webp', alt:'Generic multiport USB-C hub showing a practical port mix', caption:'Hub configuration reference · port matrix pending' },
-  '/products/chargers/': { src:'/images/products/jl-p150-dual-port-charger/01-main.webp', alt:'White dual-port wall charger with USB-A and USB-C ports' },
-  '/oem-odm/': { src:'/images/editorial/oem-customization-review.webp', alt:'USB-C cable, material swatches, blank packaging dieline and revision checklist arranged for customization review', caption:'Customization-review scene · availability remains quotation-gated' },
-  '/quality-factory/': { src:'/images/editorial/quality-factory-visual-summary.png', alt:'Factory and certification chain visual summary with cable inspection image and evidence steps', caption:'Factory and certification evidence scene · claims remain model-gated' },
-  '/about-us/': { src:'/images/editorial/connectivity-range-hero.webp', alt:'Generic USB-C, HDMI, DisplayPort, hub and charging products arranged as a connectivity range', caption:'Current product-family scope · exact configurations vary' },
-  '/contact/': { src:'/images/editorial/rfq-preparation-desk.webp', alt:'Cable and charger samples beside a blank specification sheet prepared for an inquiry', caption:'Inquiry-preparation scene · commercial terms require review' },
-  '/get-a-quote/': { src:'/images/editorial/rfq-preparation-desk.webp', alt:'Product samples and a blank specification sheet arranged for RFQ preparation', caption:'RFQ-preparation scene · unknown fields may remain open' },
-  '/request-sample/': { src:'/images/editorial/product-evidence-review.webp', alt:'Cable sample and measurement tools arranged for sample evaluation', caption:'Sample-evaluation scene · acceptance criteria must be defined' },
+  '/products/usb-cables/': { src:'/images/products/usb4-140w-20gbps/01-main.webp', alt:'Yellow coiled USB-C cable showing both connector ends', caption:'USB-C and USB4 cable configurations for OEM/ODM programs' },
+  '/products/hdmi-cables/': { src:'/images/catalog/hdmi-cable-category.webp', alt:'Braided HDMI male-to-male cable showing both connector ends', caption:'HDMI 2.0 and HDMI 2.1 cable range for B2B wholesale & OEM' },
+  '/products/displayport-cables/': { src:'/images/products/dp21-16k-80gbps/01-main.webp', alt:'Black braided DisplayPort cable showing both male connectors', caption:'DisplayPort 1.4 and 2.1 cable range for high-refresh displays' },
+  '/products/hubs-docking/': { src:'/images/catalog/usb-c-hub-category.webp', alt:'Multiport USB-C hub showing a practical port mix', caption:'Multiport USB-C hubs and docking configurations' },
+  '/products/chargers/': { src:'/images/products/jl-p150-dual-port-charger/01-main.webp', alt:'White dual-port wall charger with USB-A and USB-C ports', caption:'PD and GaN wall chargers with regional plug options' },
+  '/oem-odm/': { src:'/images/editorial/oem-customization-review.webp', alt:'USB-C cable, material swatches, blank packaging dieline and revision checklist arranged for customization review', caption:'OEM/ODM branding, packaging and sample approval workflow' },
+  '/quality-factory/': { src:'/images/editorial/quality-factory-visual-summary.png', alt:'Factory and certification chain visual summary with cable inspection image and evidence steps', caption:'Factory quality control and model-specific compliance documentation' },
+  '/about-us/': { src:'/images/editorial/connectivity-range-hero.webp', alt:'USB-C, HDMI, DisplayPort, hub and charging products arranged as a connectivity range', caption:'Five core B2B connectivity and charging product families' },
+  '/contact/': { src:'/images/editorial/rfq-preparation-desk.webp', alt:'Cable and charger samples beside a specification sheet prepared for an inquiry', caption:'Direct engineering, sample and quotation support' },
+  '/get-a-quote/': { src:'/images/editorial/rfq-preparation-desk.webp', alt:'Product samples and a specification sheet arranged for RFQ preparation', caption:'Structured RFQ intake for B2B cable, hub and charger projects' },
+  '/request-sample/': { src:'/images/editorial/product-evidence-review.webp', alt:'Cable sample and measurement tools arranged for sample evaluation', caption:'Physical sample evaluation before bulk production' },
 };
 
 const productStories: Record<string, any> = {
@@ -26,10 +26,10 @@ const productStories: Record<string, any> = {
 
 const routeStories: Record<string, any> = {
   '/oem-odm/': { label:'Customization control path', title:'Reference. Sample. Lock.', note:'Keep product and brand approvals distinct.', nodes:[['01','BRIEF','Reference and differences'],['02','SAMPLE','Evaluate the configuration'],['03','LOCK','Approve product and artwork']] },
-  '/quality-factory/': { label:'Professional cable manufacturer', title:'USB, Type-C, HDMI, DP & charging cable factory.', note:'We specialize in USB cables, Type-C cables, HDMI cables, DP cables, charging cables, hubs and docking stations.', nodes:[['01','FACTORY','Experienced production team with stable production capacity and competitive factory prices.'],['02','OEM / ODM','Customization available, supporting both small trial orders and bulk orders.'],['03','CERTIFICATES','CE, RoHS, FCC and other certificates can be provided according to product and market requirements.']] },
-  '/about-us/': { label:'FAQ center', title:'Common sourcing questions.', note:'Quick answers for buyers comparing cables, hubs, docking stations, customization, samples, certificates and quotation details.', nodes:[['01','PRODUCTS','USB, Type-C, HDMI, DP, charging cables, hubs and docks'],['02','CUSTOMIZE','OEM/ODM logo, packaging, color and configuration review'],['03','CONFIRM','MOQ, certificates, price and lead time by selected model']] },
+  '/quality-factory/': { label:'Supplier review', title:'Check the records behind your selected product.', note:'Product images and category descriptions do not establish factory capacity, test results or certification. Request records for the exact configuration you intend to buy.', nodes:[['01','ENTITY','Confirm which entity quotes, manufactures, tests and ships.'],['02','MODEL','Match the sample, configuration and requested customization.'],['03','RECORDS','Confirm document availability, model scope and destination market.']] },
+  '/about-us/': { label:'Company & FAQ', title:'Dongguan Youboda Technology Development Co., Ltd.', note:'B2B OEM/ODM manufacturer of USB cables, HDMI cables, DisplayPort cables, USB-C hubs and PD/GaN chargers — plus answers to common sourcing questions.', nodes:[['01','PRODUCTS','USB/USB4, HDMI 2.1, DisplayPort, hubs & PD/GaN chargers'],['02','OEM / ODM','Custom logo, packaging, lengths, colors & port mix'],['03','CONFIRM','Model-specific test reports, MOQ & lead time by RFQ']] },
   '/contact/': { label:'Inquiry router', title:'Use the shortest useful path.', note:'General questions, samples, evidence requests, and quotation projects need different information.', nodes:[['01','QUESTION','Use the contact route'],['02','SAMPLE','Define evaluation criteria'],['03','QUOTE','Submit the full requirement']] },
-  '/resources/': { label:'Research architecture', title:'Learn the task. Return to the product.', note:'Each guide will answer one verified question and route the buyer back to a commercial parent.', nodes:[['01','QUESTION','One distinct buyer task'],['02','FRAMEWORK','Evidence-safe selection'],['03','ACTION','Product or specification RFQ']] },
+  '/resources/': { label:'Product selection', title:'Devices. Requirements. Product family.', note:'Use the selection paths below to prepare the details needed for a model-specific inquiry.', nodes:[['01','DEVICES','Identify both ends'],['02','TASK','Define the intended use'],['03','ACTION','Compare products or send an RFQ']] },
   '/solutions/': { label:'Buyer-program map', title:'Three programs. Different controls.', note:'Assortment, brand, and channel teams may source similar products but prepare different evidence and approvals.', nodes:[['01','DISTRIBUTE','Range and replenishment'],['02','BRAND','Identity and sample control'],['03','RETAIL','Claims and launch timing']] },
   '/solutions/wholesalers-distributors/': { label:'Range-building workflow', title:'Assortment before price list.', note:'Map product families, markets, quantity bands, packaging, logistics, and replenishment before quotation.', nodes:[['01','RANGE','Choose the family mix'],['02','MARKET','Define evidence and labels'],['03','REORDER','Forecast replenishment']] },
   '/solutions/brands-private-label/': { label:'Brand-control workflow', title:'Product and artwork move together.', note:'Model-level evidence and brand-asset revisions are separate controls that must converge before production.', nodes:[['01','PRODUCT','Lock the configuration'],['02','IDENTITY','Approve every asset'],['03','GOLDEN','Retain approval reference']] },
@@ -39,7 +39,7 @@ const routeStories: Record<string, any> = {
 };
 
 const fallback = role === 'policy'
-  ? { label:'Private-review control', title:'Operational facts remain gated.', note:'Legal identity, policy owner, jurisdiction, and approved processing terms are required before launch.', nodes:[['01','DRAFT','Interim information'],['02','REVIEW','Legal and operational owner'],['03','APPROVE','Publish only after sign-off']] }
+  ? { label:'Scope and contact', title:'Understand the notice before sending information.', note:'Read the page below for the current scope and any details that still require confirmation.', nodes:[['01','READ','Check the notice scope'],['02','LIMIT','Keep sensitive data out'],['03','CONTACT','Ask about your inquiry']] }
   : null;
 const story = productStories[page.route] || routeStories[page.route] || fallback;
 const media = productMedia[page.route];
@@ -51,7 +51,7 @@ const media = productMedia[page.route];
     <h2 id={`visual-summary-${page.route.replaceAll('/','-') || 'home'}`}>{story.title}</h2>
     <p>{story.note}</p>
   </header>
-  {media?<figure class="page-visual-summary__media"><img src={media.src} alt={media.alt} loading="lazy"/><figcaption>{media.caption??'Product-family visual · claims remain evidence-gated'}</figcaption></figure>:<div class="page-visual-summary__diagram" aria-hidden="true">
+  {media?<figure class="page-visual-summary__media"><img src={media.src} alt={media.alt} loading="lazy"/><figcaption>{media.caption??'B2B OEM/ODM connectivity & charging product range'}</figcaption></figure>:<div class="page-visual-summary__diagram" aria-hidden="true">
     <span class="signal signal--one"></span><span class="signal signal--two"></span><span class="signal signal--three"></span>
     <div class="connector connector--left"><i></i><i></i><i></i><i></i></div>
     <div class="cable-line"><b></b></div>

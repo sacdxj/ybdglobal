@@ -11490,3 +11490,10 @@ body main > .page-hero:has(+ .intent-bar--quality) .page-hero__panel {
     transform: none;
   }
 }
+
+/* 2026-11-28: restore white contrast on dark .about-path inside .content-body */
+.content-body .about-path h2,
+.content-body .about-path a,
+.content-body .about-path a:hover {
+  color: #ffffff;
+}

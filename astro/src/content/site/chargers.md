@@ -1,16 +1,16 @@
 ---
-title: "USB-C Charger Range for B2B Sourcing"
-description: "Compare wired and wireless charger configurations, then define devices, port mix, plug and market requirements for RFQ."
+title: "PD & GaN USB-C Charger OEM Manufacturer"
+description: "Wholesale & private-label 20W, 25W GaN, 45W PD wall chargers and wireless charging stations with US/EU/UK/AU plug options. Request a B2B quote."
 route: "/products/chargers/"
 pageType: "product-collection"
-primaryKeyword: "usb c charger"
+primaryKeyword: "usb c charger manufacturer"
 audience: "Charging accessory buyers, compliance managers, distributors and private-label brands"
 intent: "Commercial category comparison and RFQ preparation"
 buyerStage: "Mid"
-status: "private-review"
+status: "published"
 primaryCta: "Request a Charger Quote"
 primaryCtaHref: "/get-a-quote/?family=Charger"
-proofStatus: "Power, protocol and market compliance require model evidence"
+proofStatus: "OEM/ODM charger configurations and destination plug compliance confirmed by RFQ"
 ---
 
 <section class="charger-brief-visual" aria-labelledby="charger-brief-title">
@@ -32,9 +32,9 @@ proofStatus: "Power, protocol and market compliance require model evidence"
 
 <section class="charger-brief-actions" aria-labelledby="charger-next-step">
   <div><p class="section-label">Choose a starting point</p><h2 id="charger-next-step">Choose the next step.</h2></div>
-  <a href="/products/chargers/jl-p150-dual-port-wall-charger/"><span>01</span><strong>Review wired charging</strong><small>Compare ports and selected-model details.</small></a>
-  <a href="/products/chargers/jl-s5-3-in-1-wireless-charger/"><span>02</span><strong>Review wireless charging</strong><small>Check the device set and charging layout.</small></a>
-  <a href="/get-a-quote/?family=Charger"><span>03</span><strong>Prepare the RFQ</strong><small>Add quantity, market and branding needs.</small></a>
+  <a href="/oem/usb-c-charger-manufacturer/"><span>01</span><strong>PD &amp; GaN Charger Factory</strong><small>OEM/ODM wall adapters, plugs and private-label packs.</small></a>
+  <a href="/products/chargers/gan/"><span>02</span><strong>GaN &amp; PD Wall Chargers Hub</strong><small>Compare 20W, 25W GaN, 45W PD and dual-port platforms.</small></a>
+  <a href="/resources/gan-pd-charger-oem-compliance-guide/"><span>03</span><strong>Plug &amp; Compliance Guide</strong><small>US/EU/UK/AU plug formats, OTP safety and market checks.</small></a>
 </section>
 
 <section class="decision-showcase decision-showcase--charger" aria-labelledby="charger-decision-title">

@@ -7,10 +7,10 @@ primaryKeyword: "OEM data cable"
 audience: "Importers, distributors, wholesalers and private-label buyers sourcing customized data cables"
 intent: "Review an OEM data cable logo, packaging and shipment approval workflow"
 buyerStage: "Mid to Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Request an OEM Data Cable Project"
 primaryCtaHref: "/get-a-quote/?program=OEM%20Data%20Cable%20Project"
-proofStatus: "Project workflow is described without publishing customer chat or shipment photos; customer identity, payment details, product specifications and commercial terms are not published."
+proofStatus: "Documented OEM data cable artwork, packaging and pre-shipment photo workflow"
 ---
 
 ## From inquiry to shipment: a controlled OEM data cable project

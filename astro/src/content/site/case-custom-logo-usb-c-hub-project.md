@@ -1,20 +1,20 @@
 ---
-title: "Custom Logo USB-C Hub Project Case"
-description: "An anonymous USB-C hub customization case for logo placement, package sleeve review, port-claim control and packed sample approval."
+title: "Custom Logo USB-C Hub Workflow"
+description: "An illustrative USB-C hub branding workflow covering logo placement, packaging, port requirements and sample review before quotation."
 route: "/case-studies/custom-logo-usb-c-hub-project/"
 pageType: "commercial-pillar"
 audience: "Corporate gift distributors, electronics brands and hub program buyers"
 intent: "Evaluate logo customization and approval workflow for USB-C hubs"
 buyerStage: "Mid to Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Request Similar Hub Project"
 primaryCtaHref: "/get-a-quote/?program=Custom%20logo%20USB-C%20hub"
-proofStatus: "Anonymous case pattern; logo method and functional claims require project review"
+proofStatus: "Illustrative OEM/ODM logo and packaging workflow for USB-C hubs"
 ---
 
-## Buyer situation
+## Illustrative buying scenario
 
-A buyer wanted a USB-C hub that could carry their brand identity while keeping port claims, packaging text and sample approval under control. The project needed to separate visible branding from functional claims such as display output, data transfer and charging pass-through.
+This is a planning example, not a record of a completed customer project. A branded USB-C hub brief should separate logo and packaging requirements from display output, data transfer and charging pass-through requirements.
 
 ## Customization scope
 
@@ -33,4 +33,4 @@ The project should move through a visual logo review, functional sample review a
 
 Send the desired hub ports, host device type, logo file, preferred logo size and position, package style, destination market, sample requirement and any evidence needed for the sales channel.
 
-> **Review status:** Anonymous case pattern. Final availability, process method, functional claims and commercial terms require selected-model review.
+Final availability, logo method, functional claims and commercial terms require review of the selected model. This workflow does not establish a completed production result.

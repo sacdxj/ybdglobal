@@ -1,16 +1,16 @@
 ---
-title: "DisplayPort Cable Range for B2B Sourcing"
-description: "Compare DisplayPort cable configurations and prepare connector, display, length and construction requirements for RFQ."
+title: "DisplayPort 1.4 & 2.1 Cable Manufacturer | OEM"
+description: "B2B OEM/ODM DisplayPort 1.4, DP 2.1 80Gbps and USB-C to DisplayPort cables for gaming monitors and workstations. Request wholesale pricing or samples."
 route: "/products/displayport-cables/"
 pageType: "product-collection"
-primaryKeyword: "displayport cable"
+primaryKeyword: "displayport cable manufacturer"
 audience: "PC and display accessory buyers, system integrators, distributors and product managers"
 intent: "Commercial category comparison and RFQ preparation"
 buyerStage: "Mid"
-status: "private-review"
+status: "published"
 primaryCta: "Request a DisplayPort Quote"
 primaryCtaHref: "/get-a-quote/?family=DisplayPort%20Cable"
-proofStatus: "Protocol, bandwidth and display claims require SKU evidence"
+proofStatus: "OEM/ODM DisplayPort cable configurations confirmed per SKU quotation"
 ---
 
 <section class="dp-brief-visual" aria-labelledby="dp-brief-title">
@@ -36,8 +36,8 @@ proofStatus: "Protocol, bandwidth and display claims require SKU evidence"
     <h2 id="dp-next-title">Continue with a display setup.</h2>
   </header>
   <div>
-    <a href="/products/displayport-cables/displayport-2-1-cable/"><span>Compare</span><strong>Review the selected DP model</strong></a>
-    <a href="/request-sample/"><span>Evaluate</span><strong>Request a setup sample</strong></a>
+    <a href="/oem/displayport-cable-manufacturer/"><span>OEM Factory</span><strong>DisplayPort Cable Manufacturer</strong></a>
+    <a href="/products/displayport-cables/dp-2-1/"><span>80Gbps 16K</span><strong>DisplayPort 2.1 Cables Hub</strong></a>
     <a href="/get-a-quote/?family=DisplayPort%20Cable"><span>Specify</span><strong>Prepare the DisplayPort RFQ</strong></a>
   </div>
 </section>

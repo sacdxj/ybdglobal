@@ -1,15 +1,15 @@
 ---
-title: "Request a Connectivity Product Quote"
-description: "Send a structured sourcing requirement for cables, hubs, docking stations, or chargers to the YBD Global RFQ inbox."
+title: "Request a B2B Cable & Charger Factory Quote"
+description: "Submit a structured B2B RFQ for OEM/ODM USB cables, HDMI/DP cables, USB-C hubs or PD/GaN chargers. Engineering and tiered quotation review within 24h."
 route: "/get-a-quote/"
 pageType: "conversion"
 audience: "B2B buyers with a selected or partially defined product requirement"
 intent: "Transactional RFQ preparation"
 buyerStage: "Bottom"
-status: "private-review"
+status: "published"
 primaryCta: "Build Your RFQ"
 primaryCtaHref: "#rfq-title"
-proofStatus: "RFQ form routes through Formspree to the approved receiving email"
+proofStatus: "Direct RFQ intake routed to YBD Global sourcing team"
 ---
 
 <section class="quote-followup" aria-label="RFQ review guidance">
