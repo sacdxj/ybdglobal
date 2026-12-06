@@ -16942,3 +16942,10 @@ body:has(.product-detail) .purchase-panel h2 {
     min-height: 440px !important;
   }
 }
+
+/* 32.9 Global Canvas Background (Eliminates legacy site.css #f5f0e2 beige strip above footer on all pages) */
+html,
+body {
+  background-color: var(--ybd-bg) !important;
+  background-image: none !important;
+}
