@@ -1,6 +1,45 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 ---
-<MainLayout title="Page Not Found" description="The requested connectivity sourcing page could not be found. Return to the approved product directory or prepare an RFQ.">
-  <section class="page-hero"><div class="page-hero__content"><p class="eyebrow">404</p><h1>Specification not found.</h1><p>The route may have changed. Return to the product directory or start a quote-ready configuration.</p><div class="hero-actions"><a class="button button-primary" href="/products/">Explore Products</a><a class="button button-secondary" href="/#configure">Configure & Quote</a></div></div></section>
+<MainLayout title="Page Not Found" description="The requested connectivity sourcing page could not be found. Return to the approved product directory or prepare an RFQ." noindex={true}>
+  <section class="page-hero page-hero--404">
+    <div class="page-hero__content">
+      <p class="eyebrow">404 · Page Not Found</p>
+      <h1>Specification not found.</h1>
+      <p>The link you followed may have moved or been updated. Use the verified sourcing paths below to return to the catalog, OEM factory lines, or structured RFQ.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/products/">Explore Products</a>
+        <a class="button button-secondary" href="/">Back to Homepage</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="notfound-routes" aria-label="Recommended pages">
+    <header class="notfound-routes__header">
+      <p class="section-label">Continue sourcing</p>
+      <h2>Return to a verified YBD Global page.</h2>
+    </header>
+    <div class="notfound-routes__grid">
+      <a href="/products/">
+        <span>01 / CATALOG</span>
+        <strong>Product Directory</strong>
+        <small>Browse USB-C, HDMI 2.1, DisplayPort 2.1 cables, hubs and PD/GaN chargers.</small>
+      </a>
+      <a href="/oem-odm/">
+        <span>02 / FACTORY</span>
+        <strong>OEM / ODM Programs</strong>
+        <small>Explore custom logo marking, retail packaging, lengths and golden-sample workflows.</small>
+      </a>
+      <a href="/quality-factory/">
+        <span>03 / QUALITY</span>
+        <strong>Factory &amp; Certification</strong>
+        <small>Review Dongguan manufacturing workflow, lot QC and model-specific compliance scope.</small>
+      </a>
+      <a href="/get-a-quote/">
+        <span>04 / RFQ</span>
+        <strong>Request a Quote</strong>
+        <small>Submit your product family, target quantity, destination market and sample request.</small>
+      </a>
+    </div>
+  </section>
 </MainLayout>
