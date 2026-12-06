@@ -18235,7 +18235,7 @@ body .product-card .mini-specs span {
 
 /* Editorial prose breathing room on OEM manufacturer, subhub, guide & case pages */
 body .content-body > h2 {
-  max-width: 34ch !important;
+  max-width: none !important;
   margin: 44px 0 18px !important;
   line-height: 1.24 !important;
 }
@@ -18245,21 +18245,21 @@ body .content-body > h2:first-child {
 }
 
 body .content-body > h3 {
-  max-width: 42ch !important;
+  max-width: none !important;
   margin: 30px 0 12px !important;
   line-height: 1.32 !important;
 }
 
 body .content-body > p {
-  max-width: 72ch !important;
-  font-size: 0.98rem !important;
+  max-width: none !important;
+  font-size: 1rem !important;
   line-height: 1.8 !important;
   margin: 0 0 18px !important;
 }
 
 body .content-body > ul,
 body .content-body > ol {
-  max-width: 72ch !important;
+  max-width: none !important;
   margin: 0 0 24px !important;
 }
 
