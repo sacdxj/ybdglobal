@@ -19101,3 +19101,24 @@ body .content-body > ol li {
   font-size: 0.78rem !important;
   letter-spacing: -0.01em !important;
 }
+
+/* PDP v55: exact full-width alignment of embedded RFQ with OEM cards + cleaner 2-line heading */
+.pdp-rfq-wrap,
+.pdp-rfq-wrap .rfq-workbench,
+.pdp-rfq-wrap .rfq-workbench.rfq-workbench--streamlined {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.pdp-rfq-wrap .rfq-workbench__headline {
+  max-width: 720px !important;
+}
+
+.pdp-rfq-wrap .rfq-workbench__headline h2 {
+  max-width: none !important;
+  font-size: clamp(1.45rem, 1.85vw, 1.85rem) !important;
+  line-height: 1.25 !important;
+}
