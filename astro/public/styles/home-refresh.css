@@ -18196,3 +18196,75 @@ body .faq-cta-card .button-secondary {
     grid-template-columns: 1fr !important;
   }
 }
+
+
+/* ==========================================================================
+   40. GLOBAL PRODUCT CARD & EDITORIAL PROSE BREATHING ROOM
+   Relaxes vertical rhythm inside all .product-card grids and .content-body prose
+   ========================================================================== */
+
+body .product-card .product-card__body {
+  padding: 24px 24px 24px !important;
+}
+
+body .product-card .product-card__kicker {
+  margin: 0 0 10px !important;
+  line-height: 1.35 !important;
+}
+
+body .product-card h3 {
+  margin: 0 0 12px !important;
+  line-height: 1.42 !important;
+  min-height: 2.84em !important;
+}
+
+body .product-card .product-card__body > p:not(.product-card__kicker) {
+  margin: 0 0 20px !important;
+  line-height: 1.62 !important;
+  min-height: 3.24em !important;
+}
+
+body .product-card .mini-specs {
+  gap: 8px !important;
+  margin: auto 0 20px !important;
+}
+
+body .product-card .mini-specs span {
+  padding: 8px 10px !important;
+}
+
+/* Editorial prose breathing room on OEM manufacturer, subhub, guide & case pages */
+body .content-body > h2 {
+  max-width: 34ch !important;
+  margin: 44px 0 18px !important;
+  line-height: 1.24 !important;
+}
+
+body .content-body > h2:first-child {
+  margin-top: 0 !important;
+}
+
+body .content-body > h3 {
+  max-width: 42ch !important;
+  margin: 30px 0 12px !important;
+  line-height: 1.32 !important;
+}
+
+body .content-body > p {
+  max-width: 72ch !important;
+  font-size: 0.98rem !important;
+  line-height: 1.8 !important;
+  margin: 0 0 18px !important;
+}
+
+body .content-body > ul,
+body .content-body > ol {
+  max-width: 72ch !important;
+  margin: 0 0 24px !important;
+}
+
+body .content-body > ul li,
+body .content-body > ol li {
+  line-height: 1.75 !important;
+  margin-bottom: 8px !important;
+}
