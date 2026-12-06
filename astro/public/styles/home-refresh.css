@@ -16748,3 +16748,51 @@ body:has(.intent-bar--quality) .quality-page-intro > .button {
     max-width: none !important;
   }
 }
+
+
+/* ==========================================================================
+   31. GLOBAL PRODUCT CARD TITLE & KICKER UNIFORM ALIGNMENT
+   Keeps full SEO title text in DOM while clamping visual display to 2 crisp lines
+   ========================================================================== */
+
+body .product-card .product-card__kicker {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 1 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  min-height: 1.3em !important;
+  margin: 0 0 6px !important;
+  line-height: 1.3 !important;
+}
+
+body .product-card h3 {
+  margin: 0 0 8px !important;
+  font-size: 1.02rem !important;
+  font-weight: 760 !important;
+  line-height: 1.32 !important;
+  min-height: 2.64em !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+body .product-card h3 a {
+  display: inline !important;
+  color: var(--ybd-ink);
+  text-decoration: none;
+}
+
+body .product-card h3 a:hover {
+  color: var(--ybd-brand);
+}
+
+body .product-card .product-card__body > p:not(.product-card__kicker) {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  min-height: 2.9em !important;
+  margin: 0 0 14px !important;
+  line-height: 1.48 !important;
+}
