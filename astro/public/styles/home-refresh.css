@@ -227,9 +227,9 @@ body:has(.intent-bar--home) main > .page-hero:first-child {
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 340px);
   gap: clamp(32px, 5vw, 80px);
@@ -1384,9 +1384,9 @@ body:has(.intent-bar--directory) .page-hero.page-hero--directory {
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 340px);
   gap: clamp(32px, 5vw, 80px);
@@ -2250,9 +2250,9 @@ body:has(.intent-bar--usb-collection) .page-hero.page-hero--usb-collection {
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 340px);
   gap: clamp(32px, 5vw, 80px);
@@ -3314,9 +3314,9 @@ body:has(.intent-bar--hdmi-collection) .page-hero.page-hero--hdmi-collection {
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 340px);
   gap: clamp(32px, 5vw, 80px);
@@ -4377,9 +4377,9 @@ body:has(.intent-bar--dp-collection) .page-hero.page-hero--dp-collection {
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 340px);
   gap: clamp(32px, 5vw, 80px);
@@ -5448,9 +5448,9 @@ body:has(.intent-bar--hub-collection) .page-hero.page-hero--hub-collection {
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 340px);
   gap: clamp(32px, 5vw, 80px);
@@ -6570,9 +6570,9 @@ body:has(.intent-bar--charger-collection) .page-hero.page-hero--product {
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 340px);
   gap: clamp(32px, 5vw, 80px);
@@ -7686,9 +7686,9 @@ body:has(.intent-bar--oem) .page-hero.page-hero--program {
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 350px);
   gap: clamp(32px, 5vw, 80px);
@@ -8771,9 +8771,9 @@ body:has(.product-section--compact):has(.support-faq-grid) .page-hero.page-hero-
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 350px);
   gap: clamp(32px, 5vw, 80px);
@@ -9623,9 +9623,9 @@ body:has(.case-studies-content) .page-hero.page-hero--program {
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 350px);
   gap: clamp(32px, 5vw, 80px);
@@ -11162,9 +11162,9 @@ body:has(.page-visual-summary--resource) .page-hero.page-hero--resource {
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 350px);
   gap: clamp(32px, 5vw, 80px);
@@ -11737,9 +11737,9 @@ body:has(.intent-bar--about) .page-hero.page-hero--trust {
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 350px);
   gap: clamp(32px, 5vw, 80px);
@@ -12443,9 +12443,9 @@ body:has(.intent-bar--contact) .page-hero.page-hero--conversion {
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 350px);
   gap: clamp(32px, 5vw, 80px);
@@ -13262,9 +13262,9 @@ body:has(.page-hero--sample) .page-hero.page-hero--conversion {
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 350px);
   gap: clamp(32px, 5vw, 80px);
@@ -13984,9 +13984,9 @@ body:has(.page-visual-summary--program):has(.product-section--compact) .page-her
   padding-bottom: 84px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 350px);
   gap: clamp(32px, 5vw, 80px);
@@ -15448,9 +15448,9 @@ body:has(.page-hero--policy) main {
   padding-bottom: 80px;
   padding-inline: max(32px, calc((100% - var(--ybd-shell)) / 2));
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 350px);
   gap: clamp(32px, 5vw, 80px);
@@ -16694,9 +16694,9 @@ body:has(.intent-bar--quality) .quality-page-intro {
   min-height: 500px !important;
   padding: 52px max(32px, calc((100% - var(--ybd-shell)) / 2)) 84px !important;
   background:
-    linear-gradient(96deg, rgba(12, 17, 22, 0.92) 0%, rgba(12, 17, 22, 0.78) 40%, rgba(12, 17, 22, 0.16) 68%, rgba(12, 17, 22, 0.24) 100%),
-    linear-gradient(180deg, rgba(12, 17, 22, 0.18) 0%, rgba(12, 17, 22, 0.04) 45%, rgba(12, 17, 22, 0.42) 100%),
-    url('/images/editorial/connectivity-range-hero.webp') center right / cover no-repeat !important;
+    linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
   background-color: var(--ybd-dark) !important;
   border-bottom: 0;
 }
@@ -17555,4 +17555,31 @@ body .rfq-workbench--streamlined .rfq-reassurance a {
     width: 100% !important;
     justify-content: center !important;
   }
+}
+
+
+/* ==========================================================================
+   35. HOMEPAGE BRAND STUDIO VISUAL FRAMING (Edge-to-edge seamless studio cards)
+   ========================================================================== */
+
+body .home-family-grid .home-family-card {
+  background: #ffffff !important;
+}
+
+body .home-family-grid .home-family-card > img {
+  width: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  padding: 0 !important;
+  background: #f2f5f8 !important;
+}
+
+body .home-buying-board__cards article > img {
+  width: 100% !important;
+  height: 260px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  padding: 0 !important;
+  background: #f2f5f8 !important;
+  display: block !important;
 }

@@ -15,7 +15,7 @@ proofStatus: "Dongguan Youboda Technology Development Co., Ltd. — B2B OEM/ODM 
 
 <section class="home-visual-brief" aria-label="Buying path overview">
   <figure>
-    <img src="/images/editorial/phone-charging-desk.webp" alt="Smartphone charging with a USB-C cable on a clean office desk" loading="lazy" />
+    <img src="/images/brand-visuals/home/b2b-connectivity-procurement-desk.webp" alt="Modern B2B workstation connected with braided USB-C cable, aluminum multiport hub and GaN charger" width="1200" height="896" loading="lazy" decoding="async" />
     <figcaption>Start with a buying task, not a generic product name.</figcaption>
   </figure>
   <div class="home-visual-brief__copy">
@@ -52,17 +52,17 @@ proofStatus: "Dongguan Youboda Technology Development Co., Ltd. — B2B OEM/ODM 
   </div>
   <div class="home-buying-board__cards">
     <article>
-      <img src="/images/editorial/connectivity-range-hero.webp" alt="Connectivity product range arranged for product-family review" loading="lazy" />
+      <img src="/images/brand-visuals/home/b2b-wholesale-connectivity-assortment-range.webp" alt="B2B wholesale connectivity product range including braided USB-C, HDMI, DisplayPort cables, GaN chargers and USB-C hubs" width="1264" height="848" loading="lazy" decoding="async" />
       <span>Wholesale range</span>
       <strong>Decide family mix, price band and replenishment pattern.</strong>
     </article>
     <article>
-      <img src="/images/editorial/oem-customization-review.webp" alt="Customization review scene with cable, packaging and approval notes" loading="lazy" />
+      <img src="/images/brand-visuals/home/oem-private-label-packaging-samples.webp" alt="OEM private-label retail packaging boxes, color swatch cards, braided USB-C cable and GaN charger samples" width="1264" height="848" loading="lazy" decoding="async" />
       <span>Private label</span>
       <strong>Lock claims, artwork, packaging and sample approval separately.</strong>
     </article>
     <article>
-      <img src="/images/editorial/product-evidence-review.webp" alt="Product evidence review workspace with cables and check records" loading="lazy" />
+      <img src="/images/brand-visuals/home/b2b-retail-qc-testing-verification-bench.webp" alt="B2B retail quality control bench with USB-C hub, braided cable, digital power meter and compliance documentation" width="1264" height="848" loading="lazy" decoding="async" />
       <span>Retail program</span>
       <strong>Connect listing claims to model-level evidence before launch.</strong>
     </article>
