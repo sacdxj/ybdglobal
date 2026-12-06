@@ -16631,3 +16631,116 @@ body:has(.page-hero--404) .notfound-routes__grid small {
     display: none !important;
   }
 }
+
+
+/* ==========================================================================
+   30. GLOBAL BREADCRUMB REFINEMENT & QUALITY-FACTORY INTRO LAYOUT POLISH
+   ========================================================================== */
+
+body .breadcrumb-band {
+  min-height: 46px !important;
+  background: #141a20 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  display: flex;
+  align-items: center;
+}
+
+body .page-breadcrumb {
+  width: min(var(--ybd-shell), calc(100% - var(--ybd-gutter))) !important;
+  max-width: var(--ybd-shell) !important;
+  margin: 0 auto !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+body .page-breadcrumb a {
+  color: rgba(255, 255, 255, 0.68) !important;
+  text-decoration: none;
+  text-transform: none !important;
+  font-weight: 500 !important;
+  transition: color 150ms ease;
+}
+
+body .page-breadcrumb a:hover {
+  color: #ffffff !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body .page-breadcrumb__separator {
+  margin: 0 10px !important;
+  color: rgba(255, 255, 255, 0.35) !important;
+  font-size: 0.9rem;
+}
+
+body .page-breadcrumb [aria-current="page"] {
+  color: rgba(255, 255, 255, 0.96) !important;
+  font-weight: 600 !important;
+}
+
+/* Quality Factory Intro: Balanced full-width horizontal band (zero right-side void) */
+body:has(.intent-bar--quality) .quality-page-intro {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  column-gap: 48px;
+  row-gap: 8px;
+  align-items: center;
+  padding: 30px max(32px, calc((100% - var(--ybd-shell)) / 2)) 26px !important;
+  background: linear-gradient(180deg, #141a20 0%, #0e1318 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+body:has(.intent-bar--quality) .quality-page-intro .section-label {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0 !important;
+}
+
+body:has(.intent-bar--quality) .quality-page-intro h1 {
+  grid-column: 1;
+  grid-row: 2;
+  max-width: none !important;
+  margin: 0 !important;
+  font-size: clamp(2rem, 2.8vw, 2.75rem) !important;
+  line-height: 1.12 !important;
+}
+
+body:has(.intent-bar--quality) .quality-page-intro > p:not(.section-label) {
+  grid-column: 1;
+  grid-row: 3;
+  max-width: 82ch !important;
+  margin: 4px 0 0 !important;
+  font-size: 0.98rem !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+body:has(.intent-bar--quality) .quality-page-intro > .button {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  justify-self: end;
+  white-space: nowrap;
+  padding: 13px 24px;
+}
+
+@media (max-width: 980px) {
+  body:has(.intent-bar--quality) .quality-page-intro {
+    grid-template-columns: 1fr !important;
+    row-gap: 10px;
+  }
+
+  body:has(.intent-bar--quality) .quality-page-intro > .button {
+    grid-column: 1;
+    grid-row: 4;
+    justify-self: start;
+    margin-top: 8px;
+  }
+}
