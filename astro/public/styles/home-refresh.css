@@ -16796,3 +16796,149 @@ body .product-card .product-card__body > p:not(.product-card__kicker) {
   margin: 0 0 14px !important;
   line-height: 1.48 !important;
 }
+
+
+/* ==========================================================================
+   32. GLOBAL CROSS-PAGE MODULE & CARD UNIFORMITY
+   Normalizes intent-bar strips, mini-specs, case-study tiles, buying-board
+   cards, PDP feature cards, about cards, and inner-page hero heights site-wide
+   ========================================================================== */
+
+/* 32.1 Global 3-Column Intent Bar (70+ pages) */
+body section.intent-bar .intent-bar__item {
+  align-content: start !important;
+}
+
+body section.intent-bar .intent-bar__item strong {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  min-height: 2.7em !important;
+  line-height: 1.35 !important;
+}
+
+/* 32.2 Product Card Mini-Specs & Bottom CTA Alignment (All Product Grids) */
+body .product-card .mini-specs {
+  margin-top: auto !important;
+  gap: 6px !important;
+}
+
+body .product-card .mini-specs span {
+  padding: 6px 8px !important;
+  min-height: 0 !important;
+  justify-content: center !important;
+}
+
+body .product-card .mini-specs small,
+body .product-card .mini-specs strong {
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  line-height: 1.28 !important;
+}
+
+body .product-card .product-card__cta {
+  margin-top: 0 !important;
+}
+
+/* 32.3 Case Study Gallery Tiles & OEM Case Links */
+body .case-study-board__gallery .case-study-tile strong,
+body .oem-case-links__grid a strong {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  min-height: 2.64em !important;
+  line-height: 1.32 !important;
+}
+
+/* 32.4 Homepage Buying Board Cards */
+body .home-buying-board__cards article h3 {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  min-height: 2.64em !important;
+  line-height: 1.32 !important;
+  font-size: 1.08rem !important;
+}
+
+body .home-buying-board__cards article p {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  min-height: 4.35em !important;
+  line-height: 1.48 !important;
+}
+
+/* 32.5 Product Detail Feature & Customization Cards (All 37 PDPs) */
+body .performance-story__grid article h3,
+body .product-customization__grid article h3,
+body .product-customization__grid article strong {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  min-height: 2.6em !important;
+  line-height: 1.3 !important;
+}
+
+body .performance-story__grid article p,
+body .product-customization__grid article p {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  min-height: 4.35em !important;
+  line-height: 1.48 !important;
+}
+
+/* 32.6 About Us Company & Boundary Cards */
+body .about-company-card > div h2,
+body .about-company-card > div h3,
+body .about-boundary > div h3,
+body .about-boundary > div strong {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  min-height: 2.64em !important;
+  line-height: 1.32 !important;
+  font-size: 1.12rem !important;
+}
+
+body .about-company-card > div p,
+body .about-boundary > div p {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 4 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  line-height: 1.52 !important;
+}
+
+/* 32.7 Product Detail Purchase Panel Heading (All 37 PDPs) */
+body:has(.product-detail) .purchase-panel h2 {
+  font-size: clamp(1.18rem, 1.4vw, 1.38rem) !important;
+  font-weight: 780 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.015em !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+/* 32.8 Inner-Page Hero Minimum Height Consistency on Desktop */
+@media (min-width: 1081px) {
+  body main > section.page-hero:not(.page-hero--policy) {
+    min-height: 500px !important;
+  }
+
+  body main > section.page-hero.page-hero--policy {
+    min-height: 440px !important;
+  }
+}
