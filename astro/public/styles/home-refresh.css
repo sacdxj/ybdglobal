@@ -19122,3 +19122,60 @@ body .content-body > ol li {
   font-size: clamp(1.45rem, 1.85vw, 1.85rem) !important;
   line-height: 1.25 !important;
 }
+
+/* PDP v56: 1:1 square gallery stage to match Alibaba 1:1 product & scene photos edge-to-edge */
+.pdp-hero {
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr) !important;
+  gap: 48px !important;
+}
+
+.pdp-gallery {
+  width: 100%;
+  max-width: 520px;
+}
+
+.pdp-gallery__stage {
+  aspect-ratio: 1 / 1 !important;
+  max-height: 520px !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+
+.pdp-gallery__stage img {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+.pdp-gallery__thumbs {
+  grid-template-columns: repeat(auto-fill, minmax(78px, 88px)) !important;
+  gap: 10px !important;
+}
+
+.pdp-thumb {
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 10px !important;
+}
+
+.pdp-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+}
+
+@media (max-width: 1080px) {
+  .pdp-hero {
+    grid-template-columns: 1fr !important;
+  }
+  .pdp-gallery {
+    max-width: 540px;
+    margin: 0 auto;
+  }
+}
