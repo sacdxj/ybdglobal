@@ -17342,3 +17342,215 @@ body .site-footer--b2b .footer-bottom__legal a:hover {
     gap: 12px !important;
   }
 }
+
+
+/* ==========================================================================
+   34. STREAMLINED B2B RFQ FORM (.rfq-workbench--streamlined)
+   High-conversion 5-field core inquiry form + collapsible optional details
+   ========================================================================== */
+
+body .rfq-workbench.rfq-workbench--streamlined {
+  max-width: 980px !important;
+  margin: 0 auto 56px !important;
+  padding: clamp(24px, 3.2vw, 40px) !important;
+  background: var(--ybd-surface) !important;
+  border: 1px solid var(--ybd-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--ybd-shadow-sm) !important;
+}
+
+body .rfq-workbench--streamlined .rfq-workbench__intro {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+  flex-wrap: wrap !important;
+  padding-bottom: 24px !important;
+  margin-bottom: 26px !important;
+  border-bottom: 1px solid var(--ybd-border) !important;
+}
+
+body .rfq-workbench--streamlined .rfq-workbench__headline {
+  max-width: 560px;
+}
+
+body .rfq-workbench--streamlined .rfq-workbench__headline h2 {
+  margin: 10px 0 6px !important;
+  color: var(--ybd-ink) !important;
+  font-size: clamp(1.55rem, 2.2vw, 2rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.02em !important;
+}
+
+body .rfq-workbench--streamlined .rfq-workbench__headline p {
+  margin: 0 !important;
+  color: var(--ybd-ink-muted) !important;
+  font-size: 0.94rem !important;
+  line-height: 1.55 !important;
+}
+
+body .rfq-workbench--streamlined .rfq-direct-card {
+  padding: 14px 18px !important;
+  background: #f8fafc !important;
+  border: 1px solid var(--ybd-border) !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  min-width: 240px;
+}
+
+body .rfq-workbench--streamlined .rfq-direct-card__label {
+  color: var(--ybd-ink-muted) !important;
+  font-size: 0.72rem !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+body .rfq-workbench--streamlined .rfq-direct-card__wa {
+  color: var(--ybd-brand) !important;
+  font-size: 0.94rem !important;
+  font-weight: 760 !important;
+  text-decoration: none !important;
+}
+
+body .rfq-workbench--streamlined .rfq-direct-card__wa:hover {
+  text-decoration: underline !important;
+}
+
+body .rfq-workbench--streamlined .rfq-direct-card small {
+  color: var(--ybd-ink-muted) !important;
+  font-size: 0.8rem !important;
+}
+
+body .rfq-workbench--streamlined .rfq-direct-card small a {
+  color: var(--ybd-ink) !important;
+  font-weight: 600 !important;
+}
+
+body .rfq-workbench--streamlined .rfq-core-grid,
+body .rfq-workbench--streamlined .rfq-optional__grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+body .rfq-workbench--streamlined .rfq-span-2 {
+  grid-column: 1 / -1 !important;
+}
+
+body .rfq-workbench--streamlined label {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+body .rfq-workbench--streamlined .label-title {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: var(--ybd-ink) !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+}
+
+body .rfq-workbench--streamlined .opt-tag {
+  font-style: normal !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  color: var(--ybd-ink-muted) !important;
+  background: #f1f5f9 !important;
+  padding: 1px 7px !important;
+  border-radius: 999px !important;
+}
+
+body .rfq-workbench--streamlined input,
+body .rfq-workbench--streamlined select,
+body .rfq-workbench--streamlined textarea {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 11px 14px !important;
+  background: #ffffff !important;
+  color: var(--ybd-ink) !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 9px !important;
+  font-size: 0.94rem !important;
+  line-height: 1.45 !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease !important;
+}
+
+body .rfq-workbench--streamlined input:focus,
+body .rfq-workbench--streamlined select:focus,
+body .rfq-workbench--streamlined textarea:focus {
+  outline: none !important;
+  border-color: var(--ybd-brand) !important;
+  box-shadow: 0 0 0 3px rgba(23, 138, 71, 0.14) !important;
+}
+
+body .rfq-workbench--streamlined .rfq-optional {
+  margin-top: 20px !important;
+  padding: 14px 18px !important;
+  background: #f8fafc !important;
+  border: 1px dashed #cbd5e1 !important;
+  border-radius: 12px !important;
+}
+
+body .rfq-workbench--streamlined .rfq-optional summary {
+  cursor: pointer !important;
+  color: var(--ybd-brand) !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  list-style: none !important;
+}
+
+body .rfq-workbench--streamlined .rfq-optional summary::-webkit-details-marker {
+  display: none;
+}
+
+body .rfq-workbench--streamlined .rfq-optional[open] summary {
+  margin-bottom: 16px !important;
+}
+
+body .rfq-workbench--streamlined .rfq-submit-bar {
+  margin-top: 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+}
+
+body .rfq-workbench--streamlined .rfq-submit-btn {
+  min-height: 48px !important;
+  padding: 0 28px !important;
+  font-size: 0.96rem !important;
+  font-weight: 720 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+body .rfq-workbench--streamlined .rfq-reassurance {
+  margin: 0 !important;
+  color: var(--ybd-ink-muted) !important;
+  font-size: 0.82rem !important;
+  line-height: 1.5 !important;
+}
+
+body .rfq-workbench--streamlined .rfq-reassurance a {
+  color: var(--ybd-brand) !important;
+  font-weight: 600 !important;
+}
+
+@media (max-width: 640px) {
+  body .rfq-workbench--streamlined .rfq-core-grid,
+  body .rfq-workbench--streamlined .rfq-optional__grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  body .rfq-workbench--streamlined .rfq-submit-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
