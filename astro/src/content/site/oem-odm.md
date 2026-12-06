@@ -20,15 +20,15 @@ proofStatus: "OEM/ODM project scope, tooling, MOQ and sample plan confirmed by q
   </header>
   <div class="oem-layers__gallery">
     <figure class="oem-layer oem-layer--product">
-      <img src="/images/editorial/usb-c-cable-customization-options.webp" alt="USB-C braided cable customization options infographic" loading="lazy" />
+      <img src="/images/brand-visuals/oem/oem-private-label-packaging-workflow.webp" alt="OEM private-label branding, custom retail packaging dielines and color finish swatches for cables and chargers" width="1200" height="896" loading="lazy" decoding="async" />
       <figcaption><span>01</span><strong>Reference</strong><small>Choose a product and define its task</small></figcaption>
     </figure>
     <figure class="oem-layer oem-layer--options">
-      <img src="/images/products/usb4-140w-20gbps/02-feature.webp" alt="Supplier model matrix used to compare cable format and connector options" loading="lazy" />
+      <img src="/images/brand-visuals/oem/odm-engineering-pcba-development.webp" alt="ODM engineering development bench with PCBA modules, precision calipers, connectors and aluminum housings" width="1200" height="896" loading="lazy" decoding="async" />
       <figcaption><span>02</span><strong>Differences</strong><small>Specify construction, color and brand assets</small></figcaption>
     </figure>
     <figure class="oem-layer oem-layer--packaging">
-      <img src="/images/editorial/ybd-global-oem-odm-cable-customization-process.png" alt="YBD Global OEM and ODM cable customization process infographic" loading="lazy" />
+      <img src="/images/brand-visuals/oem/oem-golden-sample-qc-delivery.webp" alt="OEM golden sample verification, inspection checklist and pre-shipment quality control delivery desk" width="1200" height="896" loading="lazy" decoding="async" />
       <figcaption><span>03</span><strong>Approval</strong><small>Evaluate and lock the selected revision</small></figcaption>
     </figure>
   </div>

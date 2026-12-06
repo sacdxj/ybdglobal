@@ -17633,15 +17633,25 @@ body:has(.intent-bar--hub-collection) .page-hero.page-hero--hub-collection {
 }
 
 body:has(.intent-bar--charger-collection) .page-hero,
-body:has(.product-section--chargers) .page-hero {
+body:has(.page-visual-summary--chargers) .page-hero {
   background:
     linear-gradient(96deg, rgba(12, 17, 22, 0.90) 0%, rgba(12, 17, 22, 0.72) 38%, rgba(12, 17, 22, 0.08) 66%, rgba(12, 17, 22, 0.14) 100%),
     linear-gradient(180deg, rgba(12, 17, 22, 0.16) 0%, rgba(12, 17, 22, 0.02) 48%, rgba(12, 17, 22, 0.30) 100%),
     url('/images/brand-visuals/products/chargers-category-hero.webp') center right / cover no-repeat !important;
 }
 
-/* Seamless studio framing for category visual summary & brief/macro cards */
+/* Route-driven bespoke studio Heroes for OEM/ODM, OEM manufacturer pages, subhubs, and trust/guide pages */
+body main > section.page-hero[style*="--hero-image"]:not(.page-hero--product):not(:has(.quality-hero-image)) {
+  background:
+    linear-gradient(96deg, rgba(12, 17, 22, 0.90) 0%, rgba(12, 17, 22, 0.72) 38%, rgba(12, 17, 22, 0.08) 66%, rgba(12, 17, 22, 0.14) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.16) 0%, rgba(12, 17, 22, 0.02) 48%, rgba(12, 17, 22, 0.30) 100%),
+    var(--hero-image) center right / cover no-repeat !important;
+}
+
+/* Seamless studio framing for category, OEM & visual summary cards */
 body .page-visual-summary--product .page-visual-summary__media img,
+body .page-visual-summary--program .page-visual-summary__media img,
+body .oem-layers__gallery figure img,
 body .usb-brief-visual figure img,
 body .dp-brief-visual figure img,
 body .decision-showcase figure img {
