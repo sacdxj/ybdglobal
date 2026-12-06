@@ -16949,3 +16949,37 @@ body {
   background-color: var(--ybd-bg) !important;
   background-image: none !important;
 }
+
+/* 32.10 Final Legacy Beige Surface Cleanup (All 37 PDPs + Buyer Playbook Cards) */
+body .purchase-panel__evidence,
+body .source-spec-panel dl > div,
+body .source-spec-panel__logistics dl > div,
+body .source-spec-panel details dl > div,
+body .buyer-playbook__cards > article {
+  background: #f8fafc !important;
+  border: 1px solid var(--ybd-border) !important;
+  border-radius: 10px !important;
+  color: var(--ybd-ink) !important;
+}
+
+body .purchase-panel__evidence {
+  color: var(--ybd-ink-muted) !important;
+}
+
+body .buyer-playbook__cards > article strong,
+body .buyer-playbook__cards > article h3 {
+  color: var(--ybd-ink) !important;
+}
+
+body .buyer-playbook__cards > article p {
+  color: var(--ybd-ink-muted) !important;
+}
+
+body .source-spec-panel__gate {
+  background: var(--ybd-dark) !important;
+  border-radius: 10px !important;
+}
+
+body .source-spec-panel__gate strong {
+  color: var(--ybd-brand-light) !important;
+}
