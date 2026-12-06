@@ -19179,3 +19179,18 @@ body .content-body > ol li {
     margin: 0 auto;
   }
 }
+
+/* PDP v57: fill related-card visual cleanly without excess vertical empty white space */
+.pdp-related .product-card__visual {
+  height: 248px !important;
+  min-height: 0 !important;
+  padding: 14px 18px !important;
+}
+
+.pdp-related .product-card__visual img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 220px !important;
+  max-height: 220px !important;
+  object-fit: contain !important;
+}
