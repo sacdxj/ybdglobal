@@ -17664,3 +17664,320 @@ body .decision-showcase figure img {
   padding: 0 !important;
   background: #f2f5f8 !important;
 }
+
+
+/* ==========================================================================
+   38. B2B MANUFACTURER ABOUT US REDESIGN (/about-us/)
+   Factory-strength profile, 5 engineering lines, capability gallery & buyer models
+   ========================================================================== */
+
+body:has(.about-strength-hero) .content-body {
+  width: min(var(--ybd-shell), calc(100% - var(--ybd-gutter))) !important;
+  max-width: var(--ybd-shell) !important;
+  margin: 0 auto 64px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 56px !important;
+}
+
+body .about-section-head {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+  flex-wrap: wrap !important;
+  margin-bottom: 24px !important;
+}
+
+body .about-section-head h2 {
+  margin: 6px 0 0 !important;
+  color: var(--ybd-ink) !important;
+  font-size: clamp(1.65rem, 2.3vw, 2.15rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em !important;
+}
+
+body .about-section-head > p {
+  margin: 0 !important;
+  max-width: 48ch !important;
+  color: var(--ybd-ink-muted) !important;
+  font-size: 0.95rem !important;
+  line-height: 1.6 !important;
+}
+
+/* 38.1 Corporate Profile + Real Factory Split */
+body .about-strength-hero {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+  gap: 36px !important;
+  align-items: center !important;
+  padding: clamp(28px, 3.2vw, 44px) !important;
+  background: var(--ybd-surface) !important;
+  border: 1px solid var(--ybd-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--ybd-shadow-sm) !important;
+}
+
+body .about-strength-hero__copy h2 {
+  margin: 8px 0 14px !important;
+  color: var(--ybd-ink) !important;
+  font-size: clamp(1.6rem, 2.2vw, 2.05rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.02em !important;
+}
+
+body .about-strength-hero__copy p:not(.section-label) {
+  margin: 0 0 14px !important;
+  color: var(--ybd-ink-muted) !important;
+  font-size: 0.96rem !important;
+  line-height: 1.68 !important;
+}
+
+body .about-fact-pills {
+  margin-top: 22px !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+body .about-fact-pills > div {
+  padding: 14px 16px !important;
+  background: #f8fafc !important;
+  border: 1px solid var(--ybd-border) !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+body .about-fact-pills span {
+  color: var(--ybd-brand) !important;
+  font-size: 0.7rem !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+body .about-fact-pills strong {
+  color: var(--ybd-ink) !important;
+  font-size: 0.98rem !important;
+  font-weight: 760 !important;
+}
+
+body .about-strength-hero__media {
+  margin: 0 !important;
+  background: #f8fafc !important;
+  border: 1px solid var(--ybd-border) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+
+body .about-strength-hero__media img {
+  width: 100% !important;
+  height: 360px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+body .about-strength-hero__media figcaption {
+  padding: 12px 16px !important;
+  color: var(--ybd-ink-muted) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  border-top: 1px solid var(--ybd-border) !important;
+}
+
+/* 38.2 Five Core Engineering & Production Lines */
+body .about-lines__grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+body .about-line-card {
+  padding: 22px 20px !important;
+  background: var(--ybd-surface) !important;
+  border: 1px solid var(--ybd-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--ybd-shadow-sm) !important;
+  text-decoration: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+body .about-line-card:hover {
+  transform: translateY(-3px) !important;
+  border-color: var(--ybd-brand) !important;
+  box-shadow: var(--ybd-shadow-md) !important;
+}
+
+body .about-line-card__no {
+  width: 32px !important;
+  height: 32px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 8px !important;
+  background: var(--ybd-brand-soft) !important;
+  color: var(--ybd-brand) !important;
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace !important;
+}
+
+body .about-line-card h3 {
+  margin: 2px 0 0 !important;
+  color: var(--ybd-ink) !important;
+  font-size: 1.04rem !important;
+  font-weight: 780 !important;
+  line-height: 1.25 !important;
+}
+
+body .about-line-card p {
+  margin: 0 !important;
+  color: var(--ybd-ink-muted) !important;
+  font-size: 0.86rem !important;
+  line-height: 1.55 !important;
+  flex: 1 1 auto !important;
+}
+
+body .about-line-card__link {
+  margin-top: 6px !important;
+  color: var(--ybd-brand) !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+}
+
+/* 38.3 Capabilities & Execution Visual Gallery */
+body .about-showcase__grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+}
+
+body .about-showcase-card {
+  background: var(--ybd-surface) !important;
+  border: 1px solid var(--ybd-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--ybd-shadow-sm) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+body .about-showcase-card figure {
+  margin: 0 !important;
+  height: 250px !important;
+  background: #f2f5f8 !important;
+  overflow: hidden !important;
+}
+
+body .about-showcase-card figure img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+body .about-showcase-card__body {
+  padding: 22px 24px 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+body .about-showcase-card__body span {
+  color: var(--ybd-brand) !important;
+  font-size: 0.72rem !important;
+  font-weight: 780 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+body .about-showcase-card__body h3 {
+  margin: 0 !important;
+  color: var(--ybd-ink) !important;
+  font-size: 1.15rem !important;
+  font-weight: 780 !important;
+  line-height: 1.28 !important;
+}
+
+body .about-showcase-card__body p {
+  margin: 0 !important;
+  color: var(--ybd-ink-muted) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.6 !important;
+}
+
+/* 38.4 Four B2B Buyer Models */
+body .about-partners__grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+body .about-partners__grid article {
+  padding: 24px 22px !important;
+  background: var(--ybd-surface) !important;
+  border: 1px solid var(--ybd-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--ybd-shadow-sm) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+body .about-partners__grid span {
+  color: var(--ybd-brand) !important;
+  font-size: 0.72rem !important;
+  font-weight: 780 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+body .about-partners__grid h3 {
+  margin: 0 !important;
+  color: var(--ybd-ink) !important;
+  font-size: 1.06rem !important;
+  font-weight: 780 !important;
+  line-height: 1.3 !important;
+}
+
+body .about-partners__grid p {
+  margin: 0 !important;
+  color: var(--ybd-ink-muted) !important;
+  font-size: 0.88rem !important;
+  line-height: 1.58 !important;
+}
+
+@media (max-width: 1180px) {
+  body .about-lines__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  body .about-partners__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 980px) {
+  body .about-strength-hero,
+  body .about-showcase__grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body .about-lines__grid,
+  body .about-partners__grid,
+  body .about-fact-pills {
+    grid-template-columns: 1fr !important;
+  }
+}
