@@ -16224,3 +16224,410 @@ body:has(.page-hero--404) .notfound-routes__grid small {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   29. GLOBAL B2B MEGA MENU (Products / OEM & ODM / Guides)
+   Applies across the entire site via Header.astro
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.site-header__inner {
+  position: static !important;
+}
+
+.site-header .desktop-nav {
+  position: static !important;
+}
+
+.site-header .nav-item--mega {
+  position: static !important;
+}
+
+.site-header .nav-link--has-mega {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.site-header .nav-caret {
+  font-size: 0.72em;
+  opacity: 0.7;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.site-header .nav-item--mega:hover .nav-caret,
+.site-header .nav-item--mega:focus-within .nav-caret {
+  transform: rotate(180deg);
+  opacity: 1;
+  color: var(--ybd-brand-light);
+}
+
+/* Mega Menu Dropdown Panel */
+.site-header .mega-menu {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: min(1420px, calc(100vw - 48px));
+  transform: translateX(-50%) translateY(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 80;
+  padding-top: 10px;
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+}
+
+/* Invisible hover bridge so pointer never drops hover */
+.site-header .mega-menu::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 26px;
+}
+
+.site-header .nav-item--mega:hover .mega-menu,
+.site-header .nav-item--mega:focus-within .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.site-header .mega-menu__inner {
+  background: #ffffff;
+  color: var(--ybd-ink);
+  border: 1px solid var(--ybd-border);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(14, 20, 26, 0.24), 0 4px 16px rgba(14, 20, 26, 0.08);
+  overflow: hidden;
+  padding: 24px 28px;
+}
+
+.site-header .mega-menu__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.site-header .mega-menu__eyebrow {
+  color: var(--ybd-brand);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.site-header .mega-menu__all-link {
+  color: var(--ybd-brand);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header .mega-menu__all-link:hover {
+  color: var(--ybd-brand-hover);
+  text-decoration: underline;
+}
+
+/* 5-Column Visual Product Grid */
+.site-header .mega-products-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.site-header .mega-product-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-header .mega-product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid #e6ecf2;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.site-header .mega-product-card:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: var(--ybd-brand);
+  box-shadow: 0 8px 20px rgba(20, 26, 32, 0.07);
+}
+
+.site-header .mega-product-card__thumb {
+  height: 112px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.site-header .mega-product-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+  box-sizing: border-box;
+  transition: transform 240ms ease;
+}
+
+.site-header .mega-product-card:hover .mega-product-card__thumb img {
+  transform: scale(1.05);
+}
+
+.site-header .mega-product-card strong {
+  color: var(--ybd-ink);
+  font-size: 0.94rem;
+  font-weight: 760;
+  line-height: 1.25;
+}
+
+.site-header .mega-product-card:hover strong {
+  color: var(--ybd-brand);
+}
+
+.site-header .mega-product-card small {
+  margin-top: 4px;
+  color: var(--ybd-ink-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.site-header .mega-product-sublinks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.site-header .mega-product-sublinks a {
+  color: #36404a;
+  font-size: 0.8rem;
+  font-weight: 640;
+  text-decoration: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.site-header .mega-product-sublinks a:hover {
+  background: var(--ybd-brand-soft);
+  color: var(--ybd-brand);
+}
+
+/* Mega Menu Bottom Action Strip */
+.site-header .mega-menu__foot {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #eef2f6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-header .mega-menu__foot-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-header .mega-menu__foot-links a {
+  color: var(--ybd-ink-muted);
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.site-header .mega-menu__foot-links a:hover {
+  color: var(--ybd-brand);
+}
+
+.site-header .mega-menu__foot-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 8px;
+  background: var(--ybd-brand);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 160ms ease;
+}
+
+.site-header .mega-menu__foot-cta:hover {
+  background: var(--ybd-brand-hover);
+  color: #ffffff;
+}
+
+/* OEM / ODM 3-Column Mega Grid & Guides 2-Column Mega Grid */
+.site-header .mega-oem-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(280px, 0.85fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.site-header .mega-guides-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.site-header .mega-col__title {
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eef2f6;
+  color: var(--ybd-brand);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.site-header .mega-link-list {
+  display: grid;
+  gap: 6px;
+}
+
+.site-header .mega-link-list--2col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.site-header .mega-link-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.site-header .mega-link-list a:hover {
+  background: #f8fafc;
+  border-color: var(--ybd-brand-border);
+}
+
+.site-header .mega-link-list strong {
+  color: var(--ybd-ink);
+  font-size: 0.9rem;
+  font-weight: 740;
+  line-height: 1.3;
+}
+
+.site-header .mega-link-list a:hover strong {
+  color: var(--ybd-brand);
+}
+
+.site-header .mega-link-list small {
+  color: var(--ybd-ink-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+/* Dark Featured CTA Card inside Mega Menu */
+.site-header .mega-feature-card {
+  padding: 24px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #1b242c 0%, #11171d 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.site-header .mega-feature-card__tag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(23, 138, 71, 0.22);
+  border: 1px solid rgba(110, 231, 183, 0.32);
+  color: var(--ybd-brand-light);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-header .mega-feature-card strong {
+  color: #ffffff;
+  font-size: 1.12rem;
+  font-weight: 780;
+  line-height: 1.3;
+}
+
+.site-header .mega-feature-card p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.site-header .mega-feature-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--ybd-brand);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 6px;
+  transition: background 160ms ease;
+}
+
+.site-header .mega-feature-card__cta:hover {
+  background: var(--ybd-brand-hover);
+  color: #ffffff;
+}
+
+/* Compact Desktop & Mobile Handling */
+@media (max-width: 1180px) {
+  .site-header .mega-products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-header .mega-oem-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-header .mega-feature-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 980px) {
+  .site-header .mega-menu {
+    display: none !important;
+  }
+}

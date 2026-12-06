@@ -1,32 +1,227 @@
 ---
 const currentPath = Astro.url.pathname;
-const navItems = [
-  { href:'/products/', label:'Products', submenu:[
-    {href:'/products/usb-cables/',label:'USB Cables'}, {href:'/products/hdmi-cables/',label:'HDMI Cables'},
-    {href:'/products/displayport-cables/',label:'DisplayPort Cables'}, {href:'/products/hubs-docking/',label:'Hubs & Docking'},
-    {href:'/products/chargers/',label:'Chargers'} ]},
-  { href:'/oem-odm/', label:'OEM / ODM', submenu:[
-    {href:'/oem-odm/',label:'OEM / ODM Overview'},
-    {href:'/oem/usb-cable-manufacturer/',label:'USB Cable Manufacturer'},
-    {href:'/oem/hdmi-cable-manufacturer/',label:'HDMI Cable Manufacturer'},
-    {href:'/oem/displayport-cable-manufacturer/',label:'DisplayPort Manufacturer'},
-    {href:'/oem/usb-hub-docking-station-manufacturer/',label:'USB-C Hub Manufacturer'},
-    {href:'/oem/usb-c-charger-manufacturer/',label:'PD / GaN Charger Factory'},
-    {href:'/case-studies/',label:'Workflows & Feedback'} ]},
-  { href:'/quality-factory/', label:'Factory & Certification' },
-  { href:'/resources/', label:'Guides' },
-  { href:'/about-us/', label:'About & FAQ' },
-  { href:'/contact/', label:'Contact' },
+
+const productFamilies = [
+  {
+    href: '/products/usb-cables/',
+    label: 'USB & USB-C Cables',
+    desc: '60W–240W PD, USB 3.2, USB4 & 80Gbps',
+    img: '/images/products/thunderbolt-5-usb-c-80gbps-240w-cable/01-main.webp',
+    links: [
+      { href: '/products/usb-cables/usb4/', label: 'USB4 & 80G Cables' },
+      { href: '/products/usb-cables/high-power-pd/', label: '100W & 240W PD' },
+    ],
+  },
+  {
+    href: '/products/hdmi-cables/',
+    label: 'HDMI Cables',
+    desc: '4K HDMI 2.0, 8K HDMI 2.1 (48Gbps)',
+    img: '/images/products/high-quality-8k-uhd-hdmi-2-1-cable/02-main.webp',
+    links: [
+      { href: '/products/hdmi-cables/hdmi-2-1/', label: '8K HDMI 2.1 Hub' },
+    ],
+  },
+  {
+    href: '/products/displayport-cables/',
+    label: 'DisplayPort Cables',
+    desc: 'DP 1.4 8K, DP 2.1 16K & USB-C to DP',
+    img: '/images/products/dp21-16k-80gbps/01-main.webp',
+    links: [
+      { href: '/products/displayport-cables/dp-2-1/', label: 'DP 2.1 (80Gbps) Hub' },
+    ],
+  },
+  {
+    href: '/products/hubs-docking/',
+    label: 'Hubs & Docking',
+    desc: '8-in-1 to 11-in-1 aluminum multiport hubs',
+    img: '/images/products/10-in-1-type-c-hub/01-main.webp',
+    links: [
+      { href: '/case-studies/custom-logo-usb-c-hub-project/', label: 'Custom Logo Hub Workflow' },
+    ],
+  },
+  {
+    href: '/products/chargers/',
+    label: 'PD & GaN Chargers',
+    desc: '20W–45W PD/GaN adapters & 3-in-1 wireless',
+    img: '/images/products/gan-25w-usb-c-wall-charger/01-main.webp',
+    links: [
+      { href: '/products/chargers/gan/', label: 'GaN & PD Wall Chargers' },
+    ],
+  },
 ];
+
+const oemFactoryLines = [
+  { href: '/oem/usb-cable-manufacturer/', label: 'USB & USB-C Cable Manufacturer', desc: '60W–240W PD, braided, elbow & USB4 OEM' },
+  { href: '/oem/hdmi-cable-manufacturer/', label: 'HDMI Cable Manufacturer', desc: '4K 2.0 & 48Gbps 8K HDMI 2.1 factory' },
+  { href: '/oem/displayport-cable-manufacturer/', label: 'DisplayPort Cable Manufacturer', desc: 'DP 1.4, DP 2.1 80Gbps & USB-C to DP' },
+  { href: '/oem/usb-hub-docking-station-manufacturer/', label: 'USB-C Hub & Dock Manufacturer', desc: 'Aluminum 8-in-1 to 11-in-1 laser logo OEM' },
+  { href: '/oem/usb-c-charger-manufacturer/', label: 'PD & GaN Charger Factory', desc: 'US/EU/UK/AU plugs & private-label packs' },
+];
+
+const oemPrograms = [
+  { href: '/oem-odm/', label: 'OEM / ODM Overview', desc: 'Logo, packaging & golden-sample control' },
+  { href: '/case-studies/', label: 'Workflows & Feedback', desc: 'Illustrative workflows & delivery references' },
+  { href: '/solutions/brands-private-label/', label: 'Brands & Private Label', desc: 'Artwork, barcodes & compliance discipline' },
+  { href: '/solutions/wholesalers-distributors/', label: 'Wholesalers & Distributors', desc: 'Assortment, volume breaks & replenishment' },
+  { href: '/solutions/retail-ecommerce/', label: 'Retail & Ecommerce', desc: 'Shelf pack & marketplace listing alignment' },
+];
+
+const sourcingGuides = [
+  { href: '/resources/usb-c-pd-100w-240w-sourcing-guide/', label: '60W, 100W & 240W PD Cable Guide', desc: 'E-Marker ICs, wire gauge & PD 3.1 EPR' },
+  { href: '/resources/usb4-vs-usb-3-2-cable-oem-guide/', label: 'USB4 vs USB 3.2 OEM Spec Guide', desc: '10G / 20G / 40G / 80G tiers & length limits' },
+  { href: '/resources/hdmi-2-1-vs-2-0-b2b-sourcing-guide/', label: 'HDMI 2.1 vs 2.0 Sourcing Guide', desc: '18Gbps vs 48Gbps FRL & active optical' },
+  { href: '/resources/usb-c-hub-port-matrix-oem-guide/', label: 'USB-C Hub Port-Matrix Guide', desc: 'PD pass-through, OS & thermal checks' },
+  { href: '/resources/gan-pd-charger-oem-compliance-guide/', label: 'GaN & PD Charger Compliance Guide', desc: 'Regional plugs, OTP & safety scope' },
+];
+
+const mobileItems = [
+  { href: '/products/', label: 'Products' },
+  { href: '/oem-odm/', label: 'OEM / ODM' },
+  { href: '/quality-factory/', label: 'Factory & Certification' },
+  { href: '/resources/', label: 'Guides' },
+  { href: '/about-us/', label: 'About & FAQ' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+const isProductsActive = currentPath === '/products/' || currentPath.startsWith('/products/');
+const isOemActive = currentPath === '/oem-odm/' || currentPath.startsWith('/oem/') || currentPath.startsWith('/case-studies/') || currentPath.startsWith('/solutions/');
+const isQualityActive = currentPath === '/quality-factory/' || currentPath.startsWith('/quality-factory/');
+const isGuidesActive = currentPath === '/resources/' || currentPath.startsWith('/resources/');
+const isAboutActive = currentPath === '/about-us/' || currentPath.startsWith('/about-us/');
+const isContactActive = currentPath === '/contact/' || currentPath.startsWith('/contact/');
 ---
 <header class="site-header">
   <div class="announcement"><span>Built for B2B sourcing</span><span>Specifications before claims</span><span>Customization reviewed by project</span></div>
   <div class="site-header__inner">
     <a href="/" class="brand" aria-label="YBD Global home"><img class="brand__logo" src="/images/brand/ybd-global-logo-dark-nav.png" alt="YBD Global" width="660" height="261" /></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      {navItems.map(item => {const active=currentPath===item.href||currentPath.startsWith(item.href);return <div class="nav-item"><a class:list={['nav-link',{'is-active':active}]} aria-current={active?'page':undefined} href={item.href}>{item.label}</a>{item.submenu&&<div class="submenu">{item.submenu.map(sub=><a aria-current={currentPath===sub.href?'page':undefined} href={sub.href}>{sub.label}</a>)}</div>}</div>})}
+      <!-- 1. Products Mega Menu -->
+      <div class="nav-item nav-item--mega">
+        <a class:list={['nav-link', 'nav-link--has-mega', { 'is-active': isProductsActive }]} aria-current={isProductsActive ? 'page' : undefined} href="/products/">
+          Products <span class="nav-caret" aria-hidden="true">▾</span>
+        </a>
+        <div class="mega-menu mega-menu--products" role="region" aria-label="Product categories">
+          <div class="mega-menu__inner">
+            <div class="mega-menu__head">
+              <span class="mega-menu__eyebrow">B2B Product Families</span>
+              <a class="mega-menu__all-link" href="/products/">View All 37 B2B Reference SKUs →</a>
+            </div>
+            <div class="mega-products-grid">
+              {productFamilies.map(fam => (
+                <div class="mega-product-col">
+                  <a class="mega-product-card" href={fam.href}>
+                    <div class="mega-product-card__thumb">
+                      <img src={fam.img} alt={fam.label} loading="lazy" width="160" height="160" />
+                    </div>
+                    <strong>{fam.label}</strong>
+                    <small>{fam.desc}</small>
+                  </a>
+                  <div class="mega-product-sublinks">
+                    {fam.links.map(sub => (
+                      <a href={sub.href}>{sub.label} →</a>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div class="mega-menu__foot">
+              <div class="mega-menu__foot-links">
+                <a href="/solutions/">Buyer Programs &amp; Solutions</a>
+                <a href="/request-sample/">Request Evaluation Sample</a>
+              </div>
+              <a class="mega-menu__foot-cta" href="/get-a-quote/">Start B2B RFQ →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. OEM / ODM Mega Menu -->
+      <div class="nav-item nav-item--mega">
+        <a class:list={['nav-link', 'nav-link--has-mega', { 'is-active': isOemActive }]} aria-current={isOemActive ? 'page' : undefined} href="/oem-odm/">
+          OEM / ODM <span class="nav-caret" aria-hidden="true">▾</span>
+        </a>
+        <div class="mega-menu mega-menu--oem" role="region" aria-label="OEM and ODM manufacturing lines">
+          <div class="mega-menu__inner">
+            <div class="mega-oem-grid">
+              <div class="mega-col">
+                <p class="mega-col__title">Dedicated OEM Factory Lines</p>
+                <div class="mega-link-list">
+                  {oemFactoryLines.map(item => (
+                    <a href={item.href}>
+                      <strong>{item.label}</strong>
+                      <small>{item.desc}</small>
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div class="mega-col">
+                <p class="mega-col__title">Buyer Programs &amp; Workflows</p>
+                <div class="mega-link-list">
+                  {oemPrograms.map(item => (
+                    <a href={item.href}>
+                      <strong>{item.label}</strong>
+                      <small>{item.desc}</small>
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div class="mega-feature-card">
+                <span class="mega-feature-card__tag">OEM / ODM Gateway</span>
+                <strong>Lock product specs, logo &amp; packaging before mass production.</strong>
+                <p>Start from any verified reference SKU and confirm feasibility, golden sample and artwork revision step by step.</p>
+                <a class="mega-feature-card__cta" href="/get-a-quote/?program=OEM%20%2F%20ODM">Start Customization RFQ →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Factory & Certification -->
+      <div class="nav-item">
+        <a class:list={['nav-link', { 'is-active': isQualityActive }]} aria-current={isQualityActive ? 'page' : undefined} href="/quality-factory/">Factory &amp; Certification</a>
+      </div>
+
+      <!-- 4. Guides Mega Menu -->
+      <div class="nav-item nav-item--mega">
+        <a class:list={['nav-link', 'nav-link--has-mega', { 'is-active': isGuidesActive }]} aria-current={isGuidesActive ? 'page' : undefined} href="/resources/">
+          Guides <span class="nav-caret" aria-hidden="true">▾</span>
+        </a>
+        <div class="mega-menu mega-menu--guides" role="region" aria-label="B2B sourcing guides">
+          <div class="mega-menu__inner">
+            <div class="mega-guides-grid">
+              <div class="mega-col">
+                <p class="mega-col__title">B2B Engineering &amp; Sourcing Guides</p>
+                <div class="mega-link-list mega-link-list--2col">
+                  {sourcingGuides.map(item => (
+                    <a href={item.href}>
+                      <strong>{item.label}</strong>
+                      <small>{item.desc}</small>
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div class="mega-feature-card">
+                <span class="mega-feature-card__tag">Specification Support</span>
+                <strong>Need help locking cable, hub or charger specs?</strong>
+                <p>Explore all technical comparison tables or send your target devices and destination market for engineering review.</p>
+                <a class="mega-feature-card__cta" href="/resources/">View All Guides →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. About & FAQ -->
+      <div class="nav-item">
+        <a class:list={['nav-link', { 'is-active': isAboutActive }]} aria-current={isAboutActive ? 'page' : undefined} href="/about-us/">About &amp; FAQ</a>
+      </div>
+
+      <!-- 6. Contact -->
+      <div class="nav-item">
+        <a class:list={['nav-link', { 'is-active': isContactActive }]} aria-current={isContactActive ? 'page' : undefined} href="/contact/">Contact</a>
+      </div>
     </nav>
     <a class="header-cta" href="/get-a-quote/">Request a Quote</a>
   </div>
-  <nav class="mobile-nav" aria-label="Mobile navigation">{navItems.map(item=>{const active=currentPath===item.href||currentPath.startsWith(item.href);return <a aria-current={active?'page':undefined} href={item.href}>{item.label}</a>})}</nav>
+  <nav class="mobile-nav" aria-label="Mobile navigation">{mobileItems.map(item=>{const active=currentPath===item.href||currentPath.startsWith(item.href);return <a aria-current={active?'page':undefined} href={item.href}>{item.label}</a>})}</nav>
 </header>
