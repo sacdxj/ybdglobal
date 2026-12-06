@@ -146,8 +146,8 @@ export const products: Product[] = [
     ] },
   { model:'Premium Quality PD 100W Type C to Type C Fast Data Cable', slug:'/products/usb-cables/premium-100w-type-c-to-type-c-fast-data-cable/', family:'USB Cable', interface:'Type-C to Type-C / USB-C to USB-C cable for mobile phones, notebooks, laptops and USB-C device programs', power:'PD 100W and 5A fast charging listed; exact PD profile, E-marker and charger/device pairing require selected-SKU confirmation', dataRate:'Fast data cable wording and USB 3.0 connector wording listed; exact data rate requires model confirmation', video:'Not positioned for display output', material:'Nylon braided jacket, aluminum-alloy shell and pure copper conductor listed', lengths:'1 m / 2 m listed', bestFor:'Mobile-phone, notebook, laptop, MacBook and USB-C accessory programs that need low MOQ, private-label logo and custom packaging review', customization:['MOQ 100 pcs','1 m: US$0.85 / piece','2 m: US$1.20 / piece','Custom logo supported','Custom packaging supported','1 m / 2 m options by quotation'], proofStatus:'Reference title, parameter screenshot, commercial terms and product images captured; exact 100W/5A profile, USB data behavior, conductor, logo, packaging and RoHS document scope require selected-model evidence', detailReady:true, cardLabel:'100W 5A Type-C cable', cardFacts:[{label:'MOQ',value:'100 pcs'},{label:'1 m',value:'US$0.85 / piece'},{label:'2 m',value:'US$1.20 / piece'},{label:'Logo',value:'Supported'}],
     images:[
-      {src:'/images/products/premium-100w-type-c-to-type-c-cable/01-main.webp',alt:'Black braided USB-C to USB-C 100W data cable with blue aluminum connector housings',label:'Product view'},
       {src:'/images/products/premium-100w-type-c-to-type-c-cable/05-product-view.webp',alt:'USB-C to USB-C braided cable product view on a white background',label:'Clean product view'},
+      {src:'/images/products/premium-100w-type-c-to-type-c-cable/01-main.webp',alt:'Black braided USB-C to USB-C 100W data cable with blue aluminum connector housings',label:'Product view'},
       {src:'/images/products/premium-100w-type-c-to-type-c-cable/04-fast-charge.webp',alt:'Product reference image showing 100W fast charge cue for the braided Type-C to Type-C cable',label:'100W fast charge cue'},
       {src:'/images/products/premium-100w-type-c-to-type-c-cable/03-macbook-charging.webp',alt:'Braided USB-C cable connected to a wall charger and notebook with 100W high-power cue',label:'Notebook charging cue'},
       {src:'/images/products/premium-100w-type-c-to-type-c-cable/02-loop-sr-braided.webp',alt:'Supplier durability comparison image for loop strain relief braided cable design',label:'Loop strain relief'},
@@ -265,8 +265,8 @@ export const products: Product[] = [
     ] },
   { model:'Durable PD 100W Nylon Braided USB-C to USB-C Fast Charging Cable with Data Transmission for Mobile Phones & Tablets', slug:'/products/usb-cables/durable-pd-100w-nylon-braided-usb-c-cable/', family:'USB Cable', interface:'USB-C to USB-C / Type-C to Type-C cable for mobile-phone, tablet and private-label charging programs', power:'PD 100W fast charging cues listed in reference specifications; exact PD profile, E-marker and charger/device pairing require selected-SKU confirmation', dataRate:'Data transmission wording for reference; exact USB version and data rate require selected-model confirmation', video:'Not positioned for display output; product video supplied as media reference for appearance and use review', material:'Nylon braided cable jacket shown and listed; white connector housings shown; exact conductor, shell and jacket stack require source confirmation', lengths:'1 m / 2 m for reference', bestFor:'Mobile-phone, tablet, laptop accessory and private-label USB-C to USB-C cable programs needing 100W charging cues, braided construction and custom-logo review', customization:['MOQ 500 pcs','1 m: US$0.67 / piece','2 m: US$0.98 / piece','Custom logo supported','Packaging and artwork details by project'], proofStatus:'Reference title, commercial terms, product images and video captured; exact PD 100W behavior, data transmission, braided material stack, logo marking, packaging and compliance scope require selected-model evidence', detailReady:true, cardLabel:'Durable 100W C-to-C', cardFacts:[{label:'MOQ',value:'500 pcs'},{label:'1 m',value:'US$0.67 / piece'},{label:'2 m',value:'US$0.98 / piece'},{label:'Logo',value:'Supported'}],
     images:[
-      {src:'/images/products/durable-pd-100w-nylon-braided-usb-c-cable/01-main.webp',alt:'Product reference image for 100W dual USB-C braided cable with white connector and blue braided cable cue',label:'Product feature view'},
       {src:'/images/products/durable-pd-100w-nylon-braided-usb-c-cable/02-clean-product.webp',alt:'White nylon braided USB-C to USB-C cable with 100W label and two USB-C connectors',label:'Clean product view'},
+      {src:'/images/products/durable-pd-100w-nylon-braided-usb-c-cable/01-main.webp',alt:'Product reference image for 100W dual USB-C braided cable with white connector and blue braided cable cue',label:'Product feature view'},
       {src:'/images/products/durable-pd-100w-nylon-braided-usb-c-cable/03-100w-fast-charge.webp',alt:'Product reference image showing 100W super fast charging cue for Type-C to Type-C braided cable',label:'100W charging cue'},
       {src:'/images/products/durable-pd-100w-nylon-braided-usb-c-cable/04-device-use.webp',alt:'USB-C to USB-C braided cable connected between laptop and power bank with 100W fast charging cue',label:'Device use cue'}
     ],
@@ -565,11 +565,11 @@ export const products: Product[] = [
     ] },
   { model:'YBD Transparent 65W Fast Charge Type-C Cable', slug:'/products/usb-cables/transparent-65w-fast-charge-type-c-cable/', family:'USB Cable', interface:'Type-C to Type-C cable for iPhone and USB-C mobile devices', power:'65W and PD 3A fast charging listed; exact profile requires selected-sample confirmation', dataRate:'Charging cable positioning; data-transfer rate not provided in reference specification sheet', video:'Not positioned for display output', material:'PVC listed in key attributes; title mentions TPE and pure copper conductor', lengths:'1 m listed in title', bestFor:'iPhone 16, USB-C smartphone, mobile-phone accessory, ecommerce and private-label cable programs that need a transparent braided 65W Type-C cable', customization:['Customization supported','Custom packaging supported','Color and gradient finish by quotation','Exact connector and package artwork locked before sample approval'], proofStatus:'Reference title, key-attribute screenshot, price terms and product images captured; exact material stack, charging profile, conductor, compatibility, packaging and compliance require source evidence', detailReady:true, cardLabel:'Transparent 65W Type-C', cardFacts:[{label:'100-1000 pcs',value:'US$0.60 / piece'},{label:'1000+ pcs',value:'US$0.56 / piece'},{label:'Length',value:'1 m listed'},{label:'Packaging',value:'Custom supported'}],
     images:[
+      {src:'/images/products/transparent-65w-type-c-cable/04-green-product.webp',alt:'Green transparent Type-C to Type-C braided cable product view on white background',label:'Green product view'},
+      {src:'/images/products/transparent-65w-type-c-cable/05-pink-product.webp',alt:'Pink transparent Type-C to Type-C braided cable product view on white background',label:'Pink product view'},
       {src:'/images/products/transparent-65w-type-c-cable/02-65w-gradient.webp',alt:'Transparent 65W Type-C fast charging braided cable with gradient ice crystal connector shell',label:'65W gradient cable'},
       {src:'/images/products/transparent-65w-type-c-cable/01-iphone16-fit.webp',alt:'Transparent Type-C cable connector shown with iPhone 16 USB-C compatibility cue',label:'iPhone 16 compatibility cue'},
       {src:'/images/products/transparent-65w-type-c-cable/03-crystal-gradient.webp',alt:'Transparent gradient Type-C cable with ice crystal shell and braided cable options',label:'Crystal gradient options'},
-      {src:'/images/products/transparent-65w-type-c-cable/04-green-product.webp',alt:'Green transparent Type-C to Type-C braided cable product view on white background',label:'Green product view'},
-      {src:'/images/products/transparent-65w-type-c-cable/05-pink-product.webp',alt:'Pink transparent Type-C to Type-C braided cable product view on white background',label:'Pink product view'},
       {src:'/images/products/transparent-65w-type-c-cable/06-durability.webp',alt:'Transparent ice crystal Type-C cable durability comparison image with bend detail',label:'Durability cue'}
     ],
     featureHighlights:[
@@ -1426,74 +1426,6 @@ export const products: Product[] = [
       ['Packaging customization','From +US$0.30/piece; minimum 500 pieces — reconfirm by quotation'],
       ['Lead time: 1–10 pieces','7 days — current quotation confirmation required'],
       ['Lead time: over 10 pieces','To be negotiated']
-    ] },
-  { model:'240W Retractable USB-C to USB-C Cable PD Fast Charging 4-Speed Length Compatible with USB-C Devices', slug:'/products/usb-cables/240w-retractable-usb-c-to-usb-c-cable/', family:'USB Cable', interface:'USB-C to USB-C / Type-C to Type-C retractable cable for phone, tablet, laptop and travel accessory programs', power:'240W PD fast charging cue listed in reference specifications; exact USB PD revision, EPR profile, E-marker behavior and charger/device pairing require selected-SKU confirmation', dataRate:'Data-transfer capability and USB version are not provided in reference specification sheet; confirm selected-model data behavior by quotation', video:'Not positioned for display output in reference specification sheet', material:'Compact retractable housing with metallic-look edge and connector shells shown in reference product views; exact housing, conductor, shielding and cable materials require source confirmation', lengths:'Four locking positions shown: 25 cm / 50 cm / 75 cm / 100 cm; confirm whether measurements are total usable length and whether one-way or two-way retraction applies', bestFor:'Phone, tablet, laptop, USB-C device, business travel and private-label accessory programs needing a compact retractable USB-C to USB-C cable option', customization:['MOQ 50 pcs','50-499 pcs: US$1.85 / piece','500-999 pcs: US$1.75 / piece','1000-5000 pcs: US$1.70 / piece','Custom logo cue shown in reference product view; confirm artwork, method and MOQ by quotation','Color options shown; final color mix and packaging by quotation'], proofStatus:'Reference title, commercial terms and product images captured; exact 240W PD behavior, EPR/E-marker implementation, data behavior, locking-position tolerance, retractable-cycle durability, device compatibility, certification, colors and custom logo scope require selected-model evidence', detailReady:true, cardLabel:'240W retractable USB-C to C', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'50-499 pcs',value:'US$1.85 / piece'},{label:'500-999 pcs',value:'US$1.75 / piece'},{label:'1000-5000 pcs',value:'US$1.70 / piece'}],
-    images:[
-      {src:'/images/products/240w-retractable-usb-c-to-usb-c-cable/01-main.webp',alt:'240W retractable USB-C to USB-C cable with compact housing and dual cable ends',label:'Product view'},
-      {src:'/images/products/240w-retractable-usb-c-to-usb-c-cable/02-four-locking-positions.webp',alt:'Product reference image showing four retractable cable locking positions at 25 50 75 and 100 centimeters',label:'Four length positions'},
-      {src:'/images/products/240w-retractable-usb-c-to-usb-c-cable/03-color-logo-options.webp',alt:'Product reference image showing black blue purple and beige retractable cable housing color and custom logo cues',label:'Color and logo cues'},
-      {src:'/images/products/240w-retractable-usb-c-to-usb-c-cable/04-travel-use.webp',alt:'Product reference image showing compact 240W retractable charging cable options for business and travel use',label:'Travel-use cue'}
-    ],
-    featureHighlights:[
-      {title:'Order terms',value:'MOQ 50 pcs',note:'Reference quantity pricing is recorded for RFQ preparation and should be reconfirmed by current quotation.',image:'/images/products/240w-retractable-usb-c-to-usb-c-cable/01-main.webp',alt:'240W retractable USB-C to USB-C cable product view'},
-      {title:'Length control cue',value:'4 locking positions',note:'The reference product view lists 25, 50, 75 and 100 cm positions; selected-sample checks should confirm usable length, tolerance and retraction behavior.',image:'/images/products/240w-retractable-usb-c-to-usb-c-cable/02-four-locking-positions.webp',alt:'Four retractable cable length positions'},
-      {title:'Customization cue',value:'Color + logo shown',note:'Multiple housing colors and a custom-logo cue appear in reference specification sheet; feasibility, method, MOQ and artwork require quotation confirmation.',image:'/images/products/240w-retractable-usb-c-to-usb-c-cable/03-color-logo-options.webp',alt:'Retractable cable color and custom logo product reference image'}
-    ],
-    sourceSnapshot:'Reference product title, commercial terms and four images reviewed 4 Nov 2026. Values below reproduce reference specification sheet and are not independent certification or performance evidence.',
-    supplierClaims:[
-      ['Listing title','240W Retractable USB-C to USB-C Cable PD Fast Charging 4-Speed Length Compatible with USB-C Devices'],
-      ['Product format','USB-C to USB-C / Type-C to Type-C retractable charging cable'],
-      ['Power cue','240W PD super fast charging listed in reference specifications'],
-      ['Retraction cue','Pull freely, retract in seconds, and one-way / two-way retraction wording shown in reference product view; exact mechanism requires selected-SKU confirmation'],
-      ['Length cue','Four locking positions shown at 25 cm, 50 cm, 75 cm and 100 cm'],
-      ['Compatibility cue','USB-C devices per factory reference; laptops, phones, tablets, iPhone 15-17, Apple and Android cues appear in reference product views and require charger/device validation'],
-      ['Use cue','Business and travel use shown in reference product views'],
-      ['Color cue','Black, light blue, purple, beige and pink housing options appear across reference product views; current colors require quotation confirmation'],
-      ['Logo cue','Custom logo wording shown in reference product view; marking method, artwork and MOQ require confirmation'],
-      ['Certification cue','Certified safe fast charging wording appears in reference product view; certification documents are required upon quotation confirmation'],
-      ['Source boundary','240W PD, EPR/E-marker, compatibility, certification, retraction durability, length tolerance and customization claims require selected-model evidence']
-    ],
-    packagingClaims:[
-      ['MOQ','50 pieces'],
-      ['Price: 50-499 pcs','US$1.85 / piece'],
-      ['Price: 500-999 pcs','US$1.75 / piece'],
-      ['Price: 1000-5000 pcs','US$1.70 / piece'],
-      ['Logo and colors','Custom logo and multiple colors shown; confirm method, color mix, artwork and MOQ by quotation'],
-      ['Packaging and lead time','Not provided in reference specification sheet; confirm package artwork, barcode, carton mark and delivery timing by current quotation']
-    ] },
-  { model:'Smart Power-Off USB Android Data Cable – 100W Super Fast Charging Type-C Cable for Phones and Tablets – High-Quality In Stock', slug:'/products/usb-cables/smart-power-off-100w-nylon-braided-usb-a-to-type-c-cable/', family:'USB Cable', interface:'USB-A to Type-C / USB-A to USB-C nylon braided smart power-off data cable for Android phone and tablet accessory programs', power:'100W super fast charging, smart auto power-off, overcharge protection and reduced-heat cues shown in reference specifications; exact charging profile, cut-off logic, charger/device pairing and safety behavior require selected-SKU confirmation', dataRate:'Fast charging and data cable wording appears in reference product views; exact USB version and data rate require selected-model confirmation', video:'Not positioned for display output in reference specification sheet', material:'Nylon braided cable and alloy-look connector shells shown in reference product views; exact conductor, shielding, braid and shell construction require source confirmation', lengths:'1 m / 1.5 m / 2 m for reference', bestFor:'Android phone, tablet, Type-C mobile-device, retail accessory and private-label cable programs reviewing a braided USB-A to Type-C cable with smart power-off cues', customization:['MOQ 100 pcs','1 m: US$1.10 / piece','1.5 m: US$1.20 / piece','2 m: US$1.30 / piece','Logo and packaging terms not supplied; confirm by quotation'], proofStatus:'Reference title, commercial terms and product images captured; exact 100W behavior, QC3.0 support or certification, smart power-off logic, Android compatibility, stock status, data behavior, material stack and safety claims require selected-model evidence and current quotation', detailReady:true, cardLabel:'100W smart power-off USB-A to C', cardFacts:[{label:'MOQ',value:'100 pcs'},{label:'1 m',value:'US$1.10 / piece'},{label:'1.5 m',value:'US$1.20 / piece'},{label:'2 m',value:'US$1.30 / piece'}],
-    images:[
-      {src:'/images/products/smart-power-off-100w-nylon-braided-usb-a-to-type-c-cable/01-main.webp',alt:'Nylon braided USB-A to Type-C cable with 100W and smart power-off supplier cues',label:'Product view'},
-      {src:'/images/products/smart-power-off-100w-nylon-braided-usb-a-to-type-c-cable/02-nylon-braided.webp',alt:'Product reference image showing nylon braided USB-A to Type-C cable and smart auto power-off wording',label:'Braided cable cue'},
-      {src:'/images/products/smart-power-off-100w-nylon-braided-usb-a-to-type-c-cable/03-smart-control-chip.webp',alt:'Product reference image illustrating a smart control chip and auto power-off claims',label:'Control chip cue'},
-      {src:'/images/products/smart-power-off-100w-nylon-braided-usb-a-to-type-c-cable/04-charging-cue.webp',alt:'Product reference image showing USB-A to Type-C cable with 100W phone tablet and laptop charging cues',label:'Charging cue'},
-      {src:'/images/products/smart-power-off-100w-nylon-braided-usb-a-to-type-c-cable/05-operating-guide.webp',alt:'Supplier operating guide for smart power-off USB-A to Type-C cable indicator and charging cycle',label:'Operating guide'}
-    ],
-    featureHighlights:[
-      {title:'Order terms',value:'MOQ 100 pcs',note:'Reference length pricing is recorded for RFQ preparation and should be reconfirmed by current quotation.',image:'/images/products/smart-power-off-100w-nylon-braided-usb-a-to-type-c-cable/01-main.webp',alt:'Smart power-off 100W USB-A to Type-C cable product view'},
-      {title:'Function cue',value:'Smart power-off listed',note:'Auto power-off, protection timing and charging-resume behavior are reproduced from reference product views; confirm actual logic by selected sample.',image:'/images/products/smart-power-off-100w-nylon-braided-usb-a-to-type-c-cable/05-operating-guide.webp',alt:'Smart power-off cable operating guide'},
-      {title:'Construction cue',value:'Nylon braid shown',note:'The reference product views show a braided jacket and alloy-look shells; exact material stack requires source documentation.',image:'/images/products/smart-power-off-100w-nylon-braided-usb-a-to-type-c-cable/02-nylon-braided.webp',alt:'Nylon braided USB-A to Type-C cable product reference image'}
-    ],
-    sourceSnapshot:'Reference product title, commercial terms and five images reviewed 30 Oct 2026. Values below reproduce reference specification sheet and are not independent certification or stock evidence.',
-    supplierClaims:[
-      ['Listing title','Smart Power-Off USB Android Data Cable – 100W Super Fast Charging Type-C Cable for Phones and Tablets – High-Quality In Stock'],
-      ['Product format','USB-A to Type-C / USB-A to USB-C nylon braided data cable'],
-      ['Connector cue','USB-A and Type-C connectors shown in reference product views'],
-      ['Power cue','100W super fast charging listed in reference specifications'],
-      ['Function cue','Smart chip, smart auto power-off, overcharge protection, reduced heat and device-friendly charging shown in reference product views'],
-      ['Protocol cue','QC3.0 and QC-certified wording appears in reference product views; protocol support and certification require documentary evidence'],
-      ['Use cue','Phones and tablets per factory reference; phones, tablets, laptops and MacBook cues appear in reference product views and require charger/device validation'],
-      ['Indicator cue','Green/orange indicator states, 5 V / 9 V charging, 100-280 mA threshold, 30-40 minute protection and two-hour resume cycle appear in supplied guide; behavior requires sample validation'],
-      ['Availability cue','High-quality in-stock wording for reference; current inventory and dispatch timing require quotation confirmation'],
-      ['Source boundary','100W, QC3.0, certification, power-off, overcharge, reduced-heat, compatibility and safety claims require selected-model evidence']
-    ],
-    packagingClaims:[
-      ['MOQ','100 pieces'],
-      ['Price: 1 m','US$1.10 / piece'],
-      ['Price: 1.5 m','US$1.20 / piece'],
-      ['Price: 2 m','US$1.30 / piece'],
-      ['Logo and packaging','Not provided in supplied request; confirm logo, artwork, barcode and carton mark by quotation if required'],
-      ['Stock and lead time','In-stock wording supplied; current quantity and lead time require confirmation by current quotation']
     ] },
 ];
 
