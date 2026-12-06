@@ -46,7 +46,7 @@ proofStatus: "OEM/ODM USB-C hub & docking configurations confirmed per SKU quota
 
 <section class="decision-showcase decision-showcase--hub" aria-labelledby="hub-decision-title">
   <figure>
-    <img src="/images/catalog/usb-c-hub-category.webp" alt="Graphite USB-C hub with HDMI, USB-A and USB-C ports for port-matrix review" loading="lazy" />
+    <img src="/images/brand-visuals/products/hubs-docking-macro-craft.webp" alt="Macro detail of OEM anodized aluminum USB-C hub precision port cutouts and braided host cable" width="1200" height="896" loading="lazy" decoding="async" />
     <figcaption>Quote the desk setup, not only the number of ports.</figcaption>
   </figure>
   <div class="decision-showcase__copy">

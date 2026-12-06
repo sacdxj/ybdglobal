@@ -17583,3 +17583,69 @@ body .home-buying-board__cards article > img {
   background: #f2f5f8 !important;
   display: block !important;
 }
+
+
+/* ==========================================================================
+   36. BATCH 1 BESPOKE STUDIO HEROES & MODULE FRAMING
+   Brighter right-side studio clarity on Homepage + unique category Heroes
+   ========================================================================== */
+
+body:has(.intent-bar--home) main > .page-hero:first-child {
+  background:
+    linear-gradient(96deg, rgba(12, 17, 22, 0.90) 0%, rgba(12, 17, 22, 0.72) 38%, rgba(12, 17, 22, 0.08) 66%, rgba(12, 17, 22, 0.14) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.16) 0%, rgba(12, 17, 22, 0.02) 48%, rgba(12, 17, 22, 0.30) 100%),
+    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
+}
+
+body:has(.page-hero--directory) .page-hero.page-hero--directory {
+  background:
+    linear-gradient(96deg, rgba(12, 17, 22, 0.90) 0%, rgba(12, 17, 22, 0.72) 38%, rgba(12, 17, 22, 0.08) 66%, rgba(12, 17, 22, 0.14) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.16) 0%, rgba(12, 17, 22, 0.02) 48%, rgba(12, 17, 22, 0.30) 100%),
+    url('/images/brand-visuals/products/products-overview-hero.webp') center right / cover no-repeat !important;
+}
+
+body:has(.intent-bar--usb-collection) .page-hero.page-hero--usb-collection {
+  background:
+    linear-gradient(96deg, rgba(12, 17, 22, 0.90) 0%, rgba(12, 17, 22, 0.72) 38%, rgba(12, 17, 22, 0.08) 66%, rgba(12, 17, 22, 0.14) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.16) 0%, rgba(12, 17, 22, 0.02) 48%, rgba(12, 17, 22, 0.30) 100%),
+    url('/images/brand-visuals/products/usb-cables-category-hero.webp') center right / cover no-repeat !important;
+}
+
+body:has(.intent-bar--hdmi-collection) .page-hero.page-hero--hdmi-collection {
+  background:
+    linear-gradient(96deg, rgba(12, 17, 22, 0.90) 0%, rgba(12, 17, 22, 0.72) 38%, rgba(12, 17, 22, 0.08) 66%, rgba(12, 17, 22, 0.14) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.16) 0%, rgba(12, 17, 22, 0.02) 48%, rgba(12, 17, 22, 0.30) 100%),
+    url('/images/brand-visuals/products/hdmi-cables-category-hero.webp') center right / cover no-repeat !important;
+}
+
+body:has(.intent-bar--dp-collection) .page-hero.page-hero--dp-collection {
+  background:
+    linear-gradient(96deg, rgba(12, 17, 22, 0.90) 0%, rgba(12, 17, 22, 0.72) 38%, rgba(12, 17, 22, 0.08) 66%, rgba(12, 17, 22, 0.14) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.16) 0%, rgba(12, 17, 22, 0.02) 48%, rgba(12, 17, 22, 0.30) 100%),
+    url('/images/brand-visuals/products/displayport-cables-category-hero.webp') center right / cover no-repeat !important;
+}
+
+body:has(.intent-bar--hub-collection) .page-hero.page-hero--hub-collection {
+  background:
+    linear-gradient(96deg, rgba(12, 17, 22, 0.90) 0%, rgba(12, 17, 22, 0.72) 38%, rgba(12, 17, 22, 0.08) 66%, rgba(12, 17, 22, 0.14) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.16) 0%, rgba(12, 17, 22, 0.02) 48%, rgba(12, 17, 22, 0.30) 100%),
+    url('/images/brand-visuals/products/hubs-docking-category-hero.webp') center right / cover no-repeat !important;
+}
+
+body:has(.intent-bar--charger-collection) .page-hero,
+body:has(.product-section--chargers) .page-hero {
+  background:
+    linear-gradient(96deg, rgba(12, 17, 22, 0.90) 0%, rgba(12, 17, 22, 0.72) 38%, rgba(12, 17, 22, 0.08) 66%, rgba(12, 17, 22, 0.14) 100%),
+    linear-gradient(180deg, rgba(12, 17, 22, 0.16) 0%, rgba(12, 17, 22, 0.02) 48%, rgba(12, 17, 22, 0.30) 100%),
+    url('/images/brand-visuals/products/chargers-category-hero.webp') center right / cover no-repeat !important;
+}
+
+/* Seamless studio framing for category visual summary & brief/macro cards */
+body .page-visual-summary--product .page-visual-summary__media img,
+body .usb-brief-visual figure img,
+body .dp-brief-visual figure img,
+body .decision-showcase figure img {
+  object-fit: cover !important;
+  padding: 0 !important;
+  background: #f2f5f8 !important;
+}

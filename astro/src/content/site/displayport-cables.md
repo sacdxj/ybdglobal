@@ -15,7 +15,7 @@ proofStatus: "OEM/ODM DisplayPort cable configurations confirmed per SKU quotati
 
 <section class="dp-brief-visual" aria-labelledby="dp-brief-title">
   <figure>
-    <img src="/images/products/dp21-16k-80gbps/01-main.webp" alt="Black braided DisplayPort cable showing both male connectors" loading="lazy" />
+    <img src="/images/brand-visuals/products/displayport-cables-selection-brief.webp" alt="OEM DisplayPort 2.1 and 1.4 cable selection brief for workstation and high-refresh monitor programs" width="1200" height="896" loading="lazy" decoding="async" />
     <figcaption>Selected supplier configuration · review model-level evidence before approving claims</figcaption>
   </figure>
   <div class="dp-brief-visual__copy">
@@ -44,7 +44,7 @@ proofStatus: "OEM/ODM DisplayPort cable configurations confirmed per SKU quotati
 
 <section class="decision-showcase decision-showcase--dp" aria-labelledby="dp-decision-title">
   <figure>
-    <img src="/images/products/dp21-16k-80gbps/03-detail.webp" alt="DisplayPort cable connector and braided construction detail" loading="lazy" />
+    <img src="/images/brand-visuals/products/displayport-cables-macro-craft.webp" alt="Macro detail of OEM DisplayPort locking latch, gold-plated pins and braided cable jacket" width="1200" height="896" loading="lazy" decoding="async" />
     <figcaption>Match the cable to the host, monitor and workload before approving claims.</figcaption>
   </figure>
   <div class="decision-showcase__copy">

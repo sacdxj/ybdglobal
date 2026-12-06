@@ -25,7 +25,7 @@ proofStatus: "OEM/ODM USB & USB-C cable configurations confirmed per SKU quotati
     </div>
   </div>
   <figure>
-    <img src="/images/products/usb4-140w-20gbps/01-main.webp" alt="Yellow coiled USB-C to USB-C cable showing both connector ends" loading="lazy" />
+    <img src="/images/brand-visuals/products/usb-cables-selection-brief.webp" alt="OEM USB-C cable selection brief showing braided cable lengths, connector finishes and power tiers" width="1200" height="896" loading="lazy" decoding="async" />
     <figcaption>Reference configuration · confirm the selected model during RFQ</figcaption>
   </figure>
 </section>
@@ -44,7 +44,7 @@ proofStatus: "OEM/ODM USB & USB-C cable configurations confirmed per SKU quotati
 
 <section class="decision-showcase decision-showcase--usb" aria-labelledby="usb-decision-title">
   <figure>
-    <img src="/images/products/pd60w-100w-braided/03-detail.webp" alt="USB-C cable connector and braided construction detail" loading="lazy" />
+    <img src="/images/brand-visuals/products/usb-cables-macro-craft.webp" alt="Macro detail of OEM braided USB-C cable strain relief and anodized aluminum connector housing" width="1200" height="896" loading="lazy" decoding="async" />
     <figcaption>Use, claim and construction should be reviewed together.</figcaption>
   </figure>
   <div class="decision-showcase__copy">

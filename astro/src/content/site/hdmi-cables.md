@@ -45,7 +45,7 @@ proofStatus: "OEM/ODM HDMI cable configurations confirmed per SKU quotation"
 
 <section class="decision-showcase decision-showcase--hdmi" aria-labelledby="hdmi-decision-title">
   <figure>
-    <img src="/images/catalog/hdmi-cable-category.webp" alt="Black braided HDMI cable connectors arranged for sourcing review" loading="lazy" />
+    <img src="/images/brand-visuals/products/hdmi-cables-macro-craft.webp" alt="Macro detail of OEM 8K HDMI 2.1 gold-plated connector and braided cable shielding construction" width="1200" height="896" loading="lazy" decoding="async" />
     <figcaption>Quote the installation path, not only the cable name.</figcaption>
   </figure>
   <div class="decision-showcase__copy">

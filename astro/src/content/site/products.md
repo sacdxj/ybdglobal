@@ -23,7 +23,7 @@ Choose the family above, then confirm the exact model and commercial requirement
 
 <section class="decision-showcase decision-showcase--products" aria-labelledby="products-decision-title">
   <figure>
-    <img src="/images/editorial/connectivity-range-hero.webp" alt="Connectivity products arranged for product-family sourcing review" loading="lazy" />
+    <img src="/images/brand-visuals/products/products-interface-comparison-brief.webp" alt="B2B OEM connectivity interface comparison showing USB-C, HDMI 2.1, DisplayPort 2.1, USB-C hub and GaN charger" width="928" height="1152" loading="lazy" decoding="async" />
     <figcaption>Compare the buying task, not only the catalog name.</figcaption>
   </figure>
   <div class="decision-showcase__copy">

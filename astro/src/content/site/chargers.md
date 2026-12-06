@@ -25,7 +25,7 @@ proofStatus: "OEM/ODM charger configurations and destination plug compliance con
     </div>
   </div>
   <div class="charger-brief-gallery">
-    <figure><img src="/images/products/jl-p150-dual-port-charger/01-main.webp" alt="White dual-port wall charger with USB-A and USB-C ports" loading="lazy" /><figcaption>Wired charger reference</figcaption></figure>
+    <figure><img src="/images/brand-visuals/products/chargers-selection-brief.webp" alt="OEM PD and GaN USB-C wall charger selection brief showing multi-port output configurations" width="1200" height="896" loading="lazy" decoding="async" /><figcaption>Wired charger reference</figcaption></figure>
     <figure><img src="/images/products/jl-s5-wireless-charger/01-main.webp" alt="Three-in-one wireless charging station for phone, watch and earphones" loading="lazy" /><figcaption>Wireless charging reference</figcaption></figure>
   </div>
 </section>
@@ -39,7 +39,7 @@ proofStatus: "OEM/ODM charger configurations and destination plug compliance con
 
 <section class="decision-showcase decision-showcase--charger" aria-labelledby="charger-decision-title">
   <figure>
-    <img src="/images/products/jl-p150-dual-port-charger/03-detail.webp" alt="Dual-port charger detail showing USB-A and USB-C charging ports" loading="lazy" />
+    <img src="/images/brand-visuals/products/chargers-macro-craft.webp" alt="Macro detail of OEM GaN USB-C charger matte shell, aluminum faceplate and PD output ports" width="1200" height="896" loading="lazy" decoding="async" />
     <figcaption>Device set, port behavior and market evidence move together.</figcaption>
   </figure>
   <div class="decision-showcase__copy">
