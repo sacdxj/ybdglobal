@@ -18877,3 +18877,118 @@ body .content-body > ol li {
   color: #ffffff !important;
   border-color: #178a47 !important;
 }
+
+/* PDP v53: airy spec table typography (non-bold values) + 1-row clean slate mini-specs & green footer CTA */
+.pdp-specs-grid {
+  gap: 32px !important;
+}
+
+.pdp-spec-card {
+  padding: 32px 34px !important;
+}
+
+.pdp-spec-row {
+  padding: 16px 14px !important;
+  column-gap: 24px !important;
+  align-items: baseline !important;
+}
+
+.pdp-spec-row dt {
+  font-size: 0.78rem !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.04em !important;
+  color: #64748b !important;
+  line-height: 1.5 !important;
+}
+
+.pdp-spec-row dd {
+  font-weight: 450 !important;
+  font-size: 0.94rem !important;
+  line-height: 1.72 !important;
+  color: #1e293b !important;
+}
+
+.pdp-related .product-card__body {
+  padding: 22px 24px 24px !important;
+  gap: 12px !important;
+}
+
+.pdp-related .product-card__kicker {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.pdp-related .mini-specs {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin: 6px 0 14px !important;
+}
+
+.pdp-related .mini-specs > span {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  padding: 9px 6px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  text-align: center !important;
+}
+
+.pdp-related .mini-specs small {
+  font-size: 0.65rem !important;
+  font-weight: 650 !important;
+  color: #64748b !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.03em !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+
+.pdp-related .mini-specs b {
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+
+.pdp-related .product-card__footer {
+  margin-top: auto !important;
+  padding-top: 12px !important;
+  border-top: 1px solid #f1f5f9 !important;
+  display: block !important;
+}
+
+.pdp-related .product-card__footer a {
+  display: inline-flex !important;
+  width: 100% !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-height: 42px !important;
+  border-radius: 8px !important;
+  background: #ecfdf5 !important;
+  color: #15803d !important;
+  border: 1px solid #bbf7d0 !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  text-decoration: none !important;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease !important;
+}
+
+.pdp-related .product-card__footer a:hover {
+  background: #178a47 !important;
+  color: #ffffff !important;
+  border-color: #178a47 !important;
+}
