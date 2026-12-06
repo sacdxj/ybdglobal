@@ -1,3 +1,23 @@
+---
+interface Props {
+  productName?: string;
+  productFamily?: string;
+  compactHeading?: string;
+}
+const { productName = '', productFamily = '', compactHeading = '' } = Astro.props;
+const familyMap: Record<string, string> = {
+  'Hub & Dock': 'Hub / Dock',
+  'USB Cable': 'USB Cable',
+  'HDMI Cable': 'HDMI Cable',
+  'DisplayPort Cable': 'DisplayPort Cable',
+  'Charger': 'Charger',
+};
+const preselectedFamily = familyMap[productFamily] ?? '';
+const formHeading = compactHeading || (productName ? `Request a Factory Quote for ${productName}` : 'Request a B2B Quote');
+const waDirectText = productName
+  ? `Hi YBD Global, I would like a factory quote for ${productName}.`
+  : 'Hi YBD Global, I would like to request a B2B quote.';
+---
 <section class="rfq-workbench rfq-workbench--streamlined" aria-labelledby="rfq-title" data-rfq-form>
   <header class="rfq-workbench__intro">
     <div class="rfq-workbench__headline">
@@ -5,14 +25,14 @@
         <span class="rfq-pill-badge__dot"></span>
         <span>Fast Factory Inquiry</span>
       </div>
-      <h2 id="rfq-title">Request a B2B Quote</h2>
-      <p>Share your basic contact and product needs below. Our factory team replies within 24 business hours.</p>
+      <h2 id="rfq-title">{formHeading}</h2>
+      <p>Share your target quantity, custom logo/packaging needs, and destination market. Our Dongguan factory team replies within 24 business hours.</p>
     </div>
     <div class="rfq-direct-card">
       <span class="rfq-direct-card__label">Prefer instant chat?</span>
       <a
         class="rfq-direct-card__wa"
-        href="https://wa.me/8613613046291?text=Hi%20YBD%20Global%2C%20I%20would%20like%20to%20request%20a%20B2B%20quote."
+        href={`https://wa.me/8613613046291?text=${encodeURIComponent(waDirectText)}`}
         target="_blank"
         rel="noopener noreferrer"
         data-whatsapp-cta
@@ -66,11 +86,11 @@
         <span class="label-title">Product Category <strong class="req-star" aria-hidden="true">*</strong></span>
         <select name="family" required>
           <option value="">Select a category</option>
-          <option>USB Cable</option>
-          <option>HDMI Cable</option>
-          <option>DisplayPort Cable</option>
-          <option>Hub / Dock</option>
-          <option>Charger</option>
+          <option selected={preselectedFamily === 'USB Cable'}>USB Cable</option>
+          <option selected={preselectedFamily === 'HDMI Cable'}>HDMI Cable</option>
+          <option selected={preselectedFamily === 'DisplayPort Cable'}>DisplayPort Cable</option>
+          <option selected={preselectedFamily === 'Hub / Dock'}>Hub / Dock</option>
+          <option selected={preselectedFamily === 'Charger'}>Charger</option>
           <option>Multiple Categories</option>
         </select>
       </label>
@@ -93,7 +113,7 @@
       <div class="rfq-optional__grid">
         <label>
           <span class="label-title">Reference SKU / Model</span>
-          <input name="product" autocomplete="off" placeholder="e.g. Model name or link" />
+          <input name="product" autocomplete="off" value={productName} placeholder="e.g. Model name or link" />
         </label>
         <label>
           <span class="label-title">Estimated Quantity</span>

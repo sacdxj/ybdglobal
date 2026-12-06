@@ -1,76 +1,284 @@
 ---
-import type {Product} from '../data/products';
-interface Props{product:Product} const {product}=Astro.props;
-const specs=[['Interface',product.interface],['Power',product.power],['Data',product.dataRate],['Video',product.video],['Material',product.material],['Lengths',product.lengths]];
-const summaryFacts=product.cardFacts??specs.filter(item=>item[1]!=='Not applicable').slice(0,3).map(item=>({label:item[0],value:item[1]}));
-const quoteHref=`/get-a-quote/?program=${encodeURIComponent('Direct product sourcing')}&family=${encodeURIComponent(product.family)}&product=${encodeURIComponent(product.model)}`;
-const customizationQuoteHref=`/get-a-quote/?program=${encodeURIComponent('OEM customization')}&family=${encodeURIComponent(product.family)}&product=${encodeURIComponent(product.model)}`;
-const whatsappNumber='8613613046291';
-const whatsappText=`Hi YBD Global, I am interested in ${product.model}${product.family?' ('+product.family+')':''}. Please share specifications, MOQ and lead time.`;
-const whatsappHref=`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
-const hasSource=Boolean(product.supplierClaims?.length);
-const allClaims=product.supplierClaims??[];
-const claimPriority=(label:string,index:number)=>{const value=label.toLowerCase();if(value.includes('connector')||value==='port')return 0;if(value.includes('bandwidth')||value.includes('power'))return 1;if(value.includes('resolution')||value.includes('data rate')||value==='function')return 2;if(value.includes('length'))return 3;if(value.includes('model')||value.includes('brand'))return 4;return 10+index;};
-const primaryClaims=allClaims.map((claim,index)=>({claim,index})).sort((a,b)=>claimPriority(a.claim[0],a.index)-claimPriority(b.claim[0],b.index)).slice(0,4).map(item=>item.claim);
-const secondaryClaims=allClaims.filter(claim=>!primaryClaims.includes(claim));
-const allPackagingClaims=product.packagingClaims??[];
-const packagingPriority=(label:string,index:number)=>{const value=label.toLowerCase();if(value.includes('price')||value.includes('moq'))return 0;if(value.includes('lead time'))return 1;if(value.includes('selling units'))return 2;return 10+index;};
-const primaryPackagingClaims=allPackagingClaims.map((claim,index)=>({claim,index})).sort((a,b)=>packagingPriority(a.claim[0],a.index)-packagingPriority(b.claim[0],b.index)).slice(0,2).map(item=>item.claim);
-const secondaryPackagingClaims=allPackagingClaims.filter(claim=>!primaryPackagingClaims.includes(claim));
-const galleryImages=product.variantGroups?.length?product.images?.slice(2,4):product.images?.slice(1,4);
-const galleryThumbs=galleryImages??[];
-const finalVisual=product.images?.[product.images.length-1]??product.images?.[0];
+import { products, type Product } from '../data/products';
+import RFQForm from './RFQForm.astro';
+import ProductGrid from './ProductGrid.astro';
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+
+const specs = [
+  ['Interface', product.interface],
+  ['Power', product.power],
+  ['Data Rate', product.dataRate],
+  ['Video Output', product.video],
+  ['Housing / Material', product.material],
+  ['Cable / Dimensions', product.lengths],
+].filter((item) => item[1] && item[1] !== 'Not applicable' && !item[1].toLowerCase().startsWith('not positioned'));
+
+const summaryFacts = (
+  product.cardFacts ??
+  specs.slice(0, 4).map((item) => ({ label: item[0], value: item[1] }))
+).slice(0, 4);
+
+const whatsappNumber = '8613613046291';
+const whatsappText = `Hi YBD Global, I am interested in ${product.model}${product.family ? ' (' + product.family + ')' : ''}. Please share FOB pricing, MOQ and sample lead time.`;
+const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
+
+const hiddenLabels = new Set(['listing title cue', 'brand cue', 'specification note']);
+const cleanTechClaims = (product.supplierClaims ?? []).filter(
+  (c) => !hiddenLabels.has(c[0].trim().toLowerCase())
+);
+const techRows = cleanTechClaims.length > 0 ? cleanTechClaims : specs;
+const commercialRows = product.packagingClaims ?? [];
+
+const allImages = product.images ?? [];
+const primaryImage = allImages[0];
+const relatedProducts = products
+  .filter((p) => p.family === product.family && p.slug !== product.slug)
+  .slice(0, 4);
 ---
-<section class="product-detail">
-  <div class:list={['product-gallery',{'product-gallery--real':product.images?.length}]}>
-    <figure class="product-photo product-photo--main">
-      {product.images?.[0]&&<img src={product.images[0].src} alt={product.images[0].alt}/>} 
-      <figcaption class="product-photo__label"><span>{product.images?.[0]?.label??'Product view'}</span><small>Reference configuration · OEM/ODM customizable</small></figcaption>
-    </figure>
-    {galleryThumbs.length>0&&<div class="product-thumbs">{galleryThumbs.map(image=><figure><img src={image.src} alt={image.alt} loading="lazy"/><figcaption>{image.label}</figcaption></figure>)}</div>}
-  </div>
-  <aside class="purchase-panel"><p class="eyebrow">B2B OEM/ODM Reference</p><h2>{product.model}</h2><p>{product.bestFor}</p><div class="purchase-panel__facts">{summaryFacts.map(fact=><div><span>{fact.label}</span><strong>{fact.value}</strong></div>)}</div><div class="purchase-actions"><a class="button button-primary" href={quoteHref}>Request a Quote</a><a class="button button-secondary" href="/request-sample/">Request Sample</a><a class="button button-whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer" data-whatsapp-cta data-whatsapp-source="product-detail">Chat on WhatsApp</a></div><div class="purchase-checklist"><span>Confirm the exact model and configuration</span><span>Review branding and packaging by project</span><span>Reconfirm quantity, sample and timing</span></div><p class="purchase-panel__evidence">Final specifications, compliance documents and pricing are confirmed per project quotation.</p></aside>
-</section>
-<section class="spec-strip" aria-label="Key product facts">{summaryFacts.map(fact=><div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</section>
-{product.variantGroups?.length&&<section class="variant-selector" aria-labelledby="variant-title">
-  <header><div><p class="section-label">Choose the exact build</p><h2 id="variant-title">One series, five connector formats</h2></div><p>Start with the model and connector. Performance ratings are confirmed per selected cable, extension or adapter variant.</p></header>
-  <div class="variant-selector__visual"><img src={product.images?.[1]?.src} alt={product.images?.[1]?.alt}/><span>Model & connector matrix · confirm exact SKU in RFQ</span></div>
-  <div class="variant-selector__grid">{product.variantGroups.map((variant,index)=><article><span class="variant-selector__index">{String(index+1).padStart(2,'0')}</span><div><h3>{variant.model}</h3><p>{variant.format}</p></div><dl><div><dt>Connector</dt><dd>{variant.connector}</dd></div><div><dt>Length</dt><dd>{variant.length}</dd></div></dl><small>{variant.capability}</small></article>)}</div>
-</section>}
-{product.featureHighlights?.length&&<section class="performance-story" aria-labelledby="performance-title">
-  <header><p class="section-label">Key performance targets</p><h2 id="performance-title">Core specification highlights</h2><p>Reference configuration targets for project shortlisting; model-specific test reports are provided upon RFQ.</p></header>
-  <div class="performance-story__grid">{product.featureHighlights.map(feature=><article><div class="performance-story__image"><img src={feature.image} alt={feature.alt} loading="lazy"/></div><div><span>{feature.title}</span><h3>{feature.value}</h3><p>{feature.note}</p></div></article>)}</div>
-</section>}
-{product.media&&<section class="product-video-panel" aria-labelledby="product-video-title">
-  <div class="product-video-panel__copy"><p class="section-label">Product media</p><h2 id="product-video-title">{product.media.title}</h2><p>{product.media.note}</p></div>
-  <video controls preload="metadata" poster={product.media.poster} aria-label={product.media.title}>
-    <source src={product.media.videoSrc} type="video/mp4" />
-  </video>
-</section>}
-{hasSource&&<section class="source-spec-panel" aria-labelledby="source-spec-title">
-  <header><div><p class="section-label">Technical specification overview</p><h2 id="source-spec-title">Reference specifications</h2></div><p>Key configuration details for initial sourcing review. Confirm the selected SKU before ordering.</p></header>
-  <div class="source-spec-panel__facts"><p class="source-spec-panel__hint">Key specifications</p><dl>{primaryClaims.map(claim=><div><dt>{claim[0]}</dt><dd>{claim[1]}</dd></div>)}</dl>{secondaryClaims.length>0&&<details><summary>View complete technical attributes <span>{secondaryClaims.length} additional fields</span></summary><dl>{secondaryClaims.map(claim=><div><dt>{claim[0]}</dt><dd>{claim[1]}</dd></div>)}</dl></details>}</div>
-  {product.packagingClaims?.length&&<div class="source-spec-panel__subsection"><div><p class="section-label">Packaging and delivery</p><h3>Commercial & logistics overview</h3></div><div class="source-spec-panel__logistics"><dl>{primaryPackagingClaims.map(claim=><div><dt>{claim[0]}</dt><dd>{claim[1]}</dd></div>)}</dl>{secondaryPackagingClaims.length>0&&<details><summary>View complete logistics details <span>{secondaryPackagingClaims.length} additional fields</span></summary><dl>{secondaryPackagingClaims.map(claim=><div><dt>{claim[0]}</dt><dd>{claim[1]}</dd></div>)}</dl></details>}</div></div>}
-  <div class="source-spec-panel__gate"><strong>Quotation & sample confirmation</strong><p>Electrical ratings, data/display behavior, materials, destination compliance, MOQ, unit pricing and customization details are finalized against your approved sample and formal quotation.</p></div>
-</section>}
-<section class="product-customization" aria-labelledby="product-customization-title">
-  <header>
-    <p class="section-label">OEM customization</p>
-    <h2 id="product-customization-title">Branding, packaging and configuration can be reviewed for this product.</h2>
-    <p>Use the listed product as the starting reference. Logo, packaging and construction changes move through feasibility review, sample approval and locked artwork before mass production terms are treated as final.</p>
-  </header>
-  <div class="product-customization__grid">
-    <article><span>01</span><strong>Product build</strong><small>Color, cable length, connector orientation, housing finish, port mix or charger plug format by selected model.</small></article>
-    <article><span>02</span><strong>Logo application</strong><small>Silk screen, laser marking, label, sleeve or molded brand mark depending on material and available tooling.</small></article>
-    <article><span>03</span><strong>Retail packaging</strong><small>Color box, kraft box, hang card, insert, manual, barcode, SKU label and carton mark reviewed by project.</small></article>
-    <article><span>04</span><strong>Approval record</strong><small>Reference sample, revised sample, packed sample and claim list are separated so changes stay traceable.</small></article>
-  </div>
-  <div class="product-customization__actions">
-    <a class="button button-primary" href={customizationQuoteHref}>Quote with customization</a>
-    <a class="button button-secondary" href="/oem-odm/">Review customization path</a>
-  </div>
-</section>
-<section class="product-final-cta" aria-labelledby="product-final-title">
-  <div class="product-final-cta__visual">{finalVisual&&<img src={finalVisual.src} alt={finalVisual.alt} loading="lazy"/>}<span>OEM/ODM customization & sample evaluation available</span></div>
-  <div class="product-final-cta__content"><p class="section-label">Ready for review</p><h2 id="product-final-title">Turn this product into an RFQ.</h2><ol><li><span>01</span><strong>Define the connection</strong></li><li><span>02</span><strong>Confirm the specifications</strong></li><li><span>03</span><strong>Add quantity and market</strong></li></ol><a class="button button-primary" href={quoteHref}>Prepare this RFQ</a></div>
-</section>
+
+<div class="pdp-shell">
+  <!-- 1. ABOVE-THE-FOLD B2B COMMERCE HERO -->
+  <section class="pdp-hero" aria-label="Product overview">
+    <div class="pdp-gallery" data-pdp-gallery>
+      <div class="pdp-gallery__stage">
+        {primaryImage && (
+          <img
+            src={primaryImage.src}
+            alt={primaryImage.alt}
+            data-pdp-main-img
+            loading="eager"
+            decoding="async"
+          />
+        )}
+      </div>
+      {allImages.length > 1 && (
+        <div class="pdp-gallery__thumbs" role="list" aria-label="Product gallery thumbnails">
+          {allImages.map((img, idx) => (
+            <button
+              type="button"
+              class:list={['pdp-thumb', { 'is-active': idx === 0 }]}
+              data-pdp-thumb
+              data-src={img.src}
+              data-alt={img.alt}
+              aria-label={`View ${img.label || `image ${idx + 1}`}`}
+            >
+              <img src={img.src} alt={img.alt} loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <div class="pdp-buybox">
+      <div class="pdp-badges">
+        <span class="pdp-badge pdp-badge--factory">Dongguan Direct Factory</span>
+        <span class="pdp-badge pdp-badge--family">{product.family}</span>
+        <span class="pdp-badge pdp-badge--oem">OEM / ODM</span>
+      </div>
+
+      <h1 class="pdp-title">{product.model}</h1>
+      <p class="pdp-lead">{product.bestFor}</p>
+
+      {summaryFacts.length > 0 && (
+        <dl class="pdp-facts">
+          {summaryFacts.map((fact) => (
+            <div class="pdp-fact">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      <ul class="pdp-highlights">
+        <li><strong>Customization:</strong> {product.customization.slice(0, 3).join(' · ')}</li>
+        <li><strong>Sample Lead Time:</strong> 3–5 business days for standard / logo proof samples</li>
+        <li><strong>Quality Control:</strong> 100% port continuity, aging &amp; visual inspection before shipment</li>
+      </ul>
+
+      <div class="pdp-cta-group">
+        <a class="button button-primary pdp-cta-main" href="#pdp-rfq">Get Factory Quote</a>
+        <a class="button button-secondary pdp-cta-sec" href="/request-sample/">Order Sample</a>
+      </div>
+
+      <a
+        class="pdp-wa-bar"
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-whatsapp-cta
+        data-whatsapp-source="product-detail"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.15 1.6 5.96L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.4ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.88 9.88 0 0 1-1.52-5.23c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.84-9.91 9.84Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+        </svg>
+        <span>Chat Directly on WhatsApp (+86 136 1304 6291)</span>
+      </a>
+
+      <div class="pdp-trust-strip">
+        <span>✓ Direct Manufacturer</span>
+        <span>✓ CE / FCC / RoHS Ready</span>
+        <span>✓ Custom Logo &amp; Box</span>
+        <span>✓ 24h Quote Reply</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. OPTIONAL VARIANT MATRIX -->
+  {product.variantGroups?.length && (
+    <section class="variant-selector" aria-labelledby="variant-title">
+      <header>
+        <div>
+          <p class="section-label">Model Matrix</p>
+          <h2 id="variant-title">Available Connector &amp; Length Configurations</h2>
+        </div>
+        <p>Select the target model code and connector format for quotation and sample preparation.</p>
+      </header>
+      <div class="variant-selector__grid">
+        {product.variantGroups.map((variant, index) => (
+          <article>
+            <span class="variant-selector__index">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{variant.model}</h3>
+              <p>{variant.format}</p>
+            </div>
+            <dl>
+              <div><dt>Connector</dt><dd>{variant.connector}</dd></div>
+              <div><dt>Length</dt><dd>{variant.length}</dd></div>
+            </dl>
+            <small>{variant.capability}</small>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- 3. OPTIONAL PRODUCT VIDEO -->
+  {product.media && (
+    <section class="product-video-panel" aria-labelledby="product-video-title">
+      <div class="product-video-panel__copy">
+        <p class="section-label">Product Inspection Video</p>
+        <h2 id="product-video-title">{product.media.title}</h2>
+        <p>{product.media.note}</p>
+      </div>
+      <video controls preload="metadata" poster={product.media.poster} aria-label={product.media.title}>
+        <source src={product.media.videoSrc} type="video/mp4" />
+      </video>
+    </section>
+  )}
+
+  <!-- 4. FULL OPEN TECHNICAL SPECIFICATIONS & COMMERCIAL TERMS -->
+  <section class="pdp-specs" aria-labelledby="pdp-specs-title">
+    <header class="pdp-section-head">
+      <p class="section-label">Specifications &amp; Commercial Terms</p>
+      <h2 id="pdp-specs-title">Technical Parameters &amp; Order Details</h2>
+    </header>
+
+    <div class="pdp-specs-grid">
+      <div class="pdp-spec-card">
+        <h3>Technical Specifications</h3>
+        <dl class="pdp-spec-table">
+          {techRows.map((row) => (
+            <div class="pdp-spec-row">
+              <dt>{row[0]}</dt>
+              <dd>{row[1]}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="pdp-spec-card">
+        <h3>Commercial, Packaging &amp; OEM Terms</h3>
+        <dl class="pdp-spec-table">
+          {commercialRows.map((row) => (
+            <div class="pdp-spec-row">
+              <dt>{row[0]}</dt>
+              <dd>{row[1]}</dd>
+            </div>
+          ))}
+          <div class="pdp-spec-row">
+            <dt>OEM / Private Label</dt>
+            <dd>{product.customization.join(' · ')}</dd>
+          </div>
+          <div class="pdp-spec-row">
+            <dt>Origin &amp; Quality Control</dt>
+            <dd>Dongguan, China direct factory · 100% electrical continuity, port &amp; aging tested before shipment</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OEM / ODM CUSTOMIZATION CAPABILITIES -->
+  <section class="pdp-oem" aria-labelledby="pdp-oem-title">
+    <header class="pdp-section-head">
+      <p class="section-label">OEM / ODM Factory Support</p>
+      <h2 id="pdp-oem-title">Customize This Model for Your Brand or Channel</h2>
+    </header>
+    <div class="pdp-oem-grid">
+      <article class="pdp-oem-card">
+        <span class="pdp-oem-num">01</span>
+        <h3>Logo &amp; Laser Engraving</h3>
+        <p>Silk-screen printing, laser engraving on aluminum alloy housings, or molded connector logos matched to your brand guidelines.</p>
+      </article>
+      <article class="pdp-oem-card">
+        <span class="pdp-oem-num">02</span>
+        <h3>Retail &amp; Neutral Packaging</h3>
+        <p>Custom color boxes, eco kraft boxes, blister hang cards, user inserts, EAN/UPC barcodes, and FBA-ready outer cartons.</p>
+      </article>
+      <article class="pdp-oem-card">
+        <span class="pdp-oem-num">03</span>
+        <h3>Hardware &amp; Finish Tuning</h3>
+        <p>Tailor housing color (space gray, silver, matte black), integrated cable length, jacket braid, or port mix by volume.</p>
+      </article>
+      <article class="pdp-oem-card">
+        <span class="pdp-oem-num">04</span>
+        <h3>Pre-Shipment QC &amp; Docs</h3>
+        <p>Golden sample sign-off before mass production, 100% functional testing, and destination-market CE/FCC/RoHS documentation support.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. EMBEDDED IN-PAGE FAST RFQ FORM -->
+  <section class="pdp-rfq-wrap" id="pdp-rfq" aria-label="In-page factory quote form">
+    <RFQForm productName={product.model} productFamily={product.family} />
+  </section>
+
+  <!-- 7. RELATED PRODUCTS IN SAME CATEGORY -->
+  {relatedProducts.length > 0 && (
+    <section class="pdp-related" aria-label="Related products">
+      <ProductGrid
+        products={relatedProducts}
+        sourceRoute={product.slug}
+        title={`Compare More ${product.family} Models`}
+        compact={true}
+      />
+    </section>
+  )}
+</div>
+
+<script is:inline>
+  (() => {
+    const gallery = document.querySelector('[data-pdp-gallery]');
+    if (!gallery) return;
+    const mainImg = gallery.querySelector('[data-pdp-main-img]');
+    const thumbs = gallery.querySelectorAll('[data-pdp-thumb]');
+    if (!mainImg || !thumbs.length) return;
+    thumbs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-src');
+        const alt = btn.getAttribute('data-alt') || '';
+        if (src) {
+          mainImg.setAttribute('src', src);
+          mainImg.setAttribute('alt', alt);
+        }
+        thumbs.forEach((t) => t.classList.remove('is-active'));
+        btn.classList.add('is-active');
+      });
+    });
+  })();
+</script>

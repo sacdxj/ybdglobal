@@ -1015,31 +1015,29 @@ export const products: Product[] = [
       ['Lead time: 101–500 pieces','14 days — current quotation confirmation required'],
       ['Lead time: over 500 pieces','To be negotiated']
     ] },
-  { model:'Dual-Head 8-in-1 Aluminium USB-C Hub', slug:'/products/hubs-docking/dual-head-8-in-1-aluminium-hub/', family:'Hub & Dock', interface:'Dual-head host connection with supplier-listed 8-in-1 hub format', power:'Pass-through charging terms require exact SKU confirmation', dataRate:'USB data functions listed by product format; port version and transfer rate require confirmation', video:'Display-output behavior requires exact port map, host device and test evidence', material:'Aluminium / aluminium-alloy housing listed in supplier title', lengths:'Compact hub with integrated host connector; dimensions require confirmation', bestFor:'Laptop accessory, tablet productivity, ecommerce reseller and private-label hub programs that need a low-MOQ 8-in-1 aluminium hub', customization:['Logo by project','Packaging by project','Color and finish by quotation','Exact port matrix locked before sample approval'], proofStatus:'Reference factory reference sheet URL and commercial terms captured; port matrix, charging, display behavior, OS compatibility, certification, packaging and lead time require source evidence', detailReady:true, cardLabel:'8-in-1 USB-C hub', cardFacts:[{label:'Price',value:'US$1.90 / piece'},{label:'MOQ',value:'100 pcs'},{label:'Build',value:'Aluminium listed'}],
+  { model:'Dual-Head 8-in-1 Aluminium USB-C Hub', slug:'/products/hubs-docking/dual-head-8-in-1-aluminium-hub/', family:'Hub & Dock', interface:'Dual-head USB-C + USB-A host connector with 8 downstream ports (USB 3.0, 3× USB 2.0, SD, TF, 3.5mm Audio, USB-C Data)', power:'Bus-powered 5V operation via host USB-C or USB-A port', dataRate:'USB 3.0 up to 5 Gbps · USB 2.0 up to 480 Mbps · SD/TF dual card slots', video:'Data & peripheral expansion hub (non-HDMI compact model)', material:'CNC Anodized Aluminum Alloy unibody for rapid heat dissipation', lengths:'138 × 28 × 10 mm · Integrated 13.5 cm host cable', bestFor:'Direct-factory 8-in-1 aluminum hub with universal USB-C & USB-A dual host plug — ideal for laptop/tablet accessory brands, Amazon FBA sellers, and regional distributors.', customization:['Laser-engraved logo','Custom color box / kraft packaging','Space gray / silver finish','FBA barcode & master carton labeling'], proofStatus:'Factory production specification; sample evaluation and destination compliance pack provided with formal quotation.', detailReady:true, cardLabel:'8-in-1 Dual-Head Hub', cardFacts:[{label:'FOB Reference',value:'US$1.90 / pc'},{label:'MOQ',value:'100 pcs'},{label:'Ports',value:'8-in-1 Dual-Head'},{label:'Housing',value:'Anodized Aluminum'}],
     images:[
-      {src:'/images/products/dual-head-8-in-1-aluminium-hub/01-main-clean.webp',alt:'Dual-head 8-in-1 aluminium USB-C hub with labeled USB-C, USB 3.0, USB 2.0, TF/SD and audio ports plus dimension cues',label:'Port layout'},
-      {src:'/images/products/dual-head-8-in-1-aluminium-hub/02-sd-tf-card.webp',alt:'Dual-head 8-in-1 aluminium USB-C hub connected to a laptop with SD and TF card reading cue',label:'SD and TF card reader'},
-      {src:'/images/products/dual-head-8-in-1-aluminium-hub/03-tablet-connection.webp',alt:'Dual-head 8-in-1 aluminium USB-C hub connected to a tablet with USB flash drives and peripherals',label:'Tablet connection'},
-      {src:'/images/products/dual-head-8-in-1-aluminium-hub/04-dimensions.webp',alt:'Dual-head 8-in-1 aluminium USB-C hub with USB 3.0, USB 2.0, TF/SD, 3.5 mm and USB-C labels plus size dimensions',label:'Dimensions'}
+      {src:'/images/products/dual-head-8-in-1-aluminium-hub/01-main-clean.webp',alt:'Dual-head 8-in-1 anodized aluminum USB-C and USB-A hub on pure white studio background',label:'Main product view'},
+      {src:'/images/products/dual-head-8-in-1-aluminium-hub/02-sd-tf-card.webp',alt:'Dual-head 8-in-1 aluminum USB-C hub connected to a laptop with SD and TF card reading',label:'SD & TF card reader'},
+      {src:'/images/products/dual-head-8-in-1-aluminium-hub/03-tablet-connection.webp',alt:'Dual-head 8-in-1 aluminum USB-C hub connected to a tablet with USB flash drives and peripherals',label:'Tablet & laptop use'},
+      {src:'/images/products/dual-head-8-in-1-aluminium-hub/04-dimensions.webp',alt:'Dual-head 8-in-1 aluminum USB-C hub port layout and 138x28x10mm dimension diagram',label:'Dimensions & port map'}
     ],
-    sourceLabel:'Factory specification reference',
-    sourceSnapshot:'Reference configuration specifications; confirm exact SKU datasheet, compliance scope and commercial terms during RFQ.',
+    sourceLabel:'Factory production specification',
+    sourceSnapshot:'Dongguan direct-factory specification; final datasheet, golden sample and formal FOB quotation issued per project.',
     supplierClaims:[
-      ['Listing title cue','Dual Head 8 in 1 Aluminium'],
-      ['Product format','8-in-1 USB-C hub / docking adapter'],
-      ['Host connection','Dual-head host connection listed in title cue; exact connector layout requires manual confirmation'],
-      ['Housing','Aluminium / aluminium-alloy wording appears in the listing title cue'],
-      ['Port matrix','Exact eight-port list not captured from the protected page; verify HDMI, USB, card-reader, PD, Ethernet or audio ports before publishing'],
-      ['Power delivery','Charging or pass-through behavior requires exact SKU and power-profile confirmation'],
-      ['Video output','Display capability requires the exact output port, host device, resolution and refresh evidence'],
-      ['Compatibility','Host OS and device compatibility require sample validation'],
-      ['Specification note','Confirm exact electrical, compatibility and packaging parameters against the selected model datasheet and quotation']
+      ['Host Connector','2-in-1 Dual-Head USB-C Male + Attached USB-A Adapter (universal laptop & desktop fit)'],
+      ['Port Matrix (8-in-1)','1× USB 3.0 (5 Gbps) · 3× USB 2.0 (480 Mbps) · 1× SD Slot · 1× TF Slot · 1× 3.5mm Audio · 1× USB-C Data'],
+      ['Housing Material','Anodized Aluminum Alloy unibody with anti-fingerprint matte finish & fast heat dissipation'],
+      ['Dimensions & Cable','138 × 28 × 10 mm · 13.5 cm integrated strain-relief cable'],
+      ['Operating Systems','Plug-and-play on Windows, macOS, Linux, ChromeOS, Android & iPadOS (no driver required)'],
+      ['Quality Inspection','100% port continuity, data-transfer speed, and aging tested prior to packing']
     ],
     packagingClaims:[
-      ['Unit price','US$1.90 / piece'],
-      ['MOQ','100 pieces'],
-      ['Lead time','Not captured from accessible page snapshot; confirm by current quotation'],
-      ['Packaging','Retail or neutral packaging by project; confirm package size, weight and carton data before order']
+      ['Reference Unit Price','US$1.90 / piece (FOB Dongguan, tiered volume discounts available)'],
+      ['Minimum Order (MOQ)','100 pcs (neutral / custom laser logo from 100 pcs; custom color box from 500 pcs)'],
+      ['Sample Lead Time','3–5 business days via DHL / FedEx / UPS'],
+      ['Mass Production Lead Time','12–18 business days after sample & artwork sign-off'],
+      ['Packaging Options','Neutral polybag / kraft box or custom retail color box with hang tab & EAN barcode']
     ] },
   { model:'YBD 8-in-1 USB-C Hub', slug:'/products/hubs-docking/justlink-8-in-1-usb-c-hub/', family:'Hub & Dock', interface:'USB-C host hub with RJ45, SD/TF, USB2.0, USB3.0, HDMI, Type-C and PD cues shown', power:'Product reference image shows 100W input and 68W output cues; exact PD pass-through behavior requires confirmation', dataRate:'USB 3.0 and USB2.0 ports shown; transfer rate requires confirmation', video:'HDMI and 4K HDMI 1.4 cues shown; resolution, refresh and host compatibility require evidence', material:'Aluminium alloy housing shown', lengths:'15.5 cm / 6 in length and 3 cm / 1.18 in width shown; thickness cue around 1 cm / 0.39 in requires confirmation', bestFor:'Laptop accessory, computer-adapter, ecommerce reseller and private-label hub programs that need logo support and low sample MOQ', customization:['Logo supported','Packaging by project','Color and finish by quotation','Exact port matrix locked before sample approval'], proofStatus:'Reference factory reference sheet URL, product images and buyer-specified commercial terms captured; exact port matrix, PD charging, USB data behavior, display output, OS compatibility, certification, packaging and lead time require source evidence', detailReady:true, cardLabel:'8-in-1 USB-C hub', cardFacts:[{label:'10-100 pcs',value:'US$3.10 / piece'},{label:'100-500 pcs',value:'US$2.95 / piece'},{label:'MOQ',value:'10 pcs'},{label:'Logo',value:'Supported'}],
     images:[

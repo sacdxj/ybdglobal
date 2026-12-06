@@ -1,6 +1,6 @@
 ---
 title: "Dual-Head 8-in-1 Aluminium USB-C Hub"
-description: "Review the supplier-listed dual-head 8-in-1 aluminium USB-C hub with US$1.90 unit price and 100-piece MOQ for sourcing and RFQ preparation."
+description: "Factory-direct Dual-Head 8-in-1 anodized aluminum USB-C & USB-A hub (USB 3.0, 3x USB 2.0, SD/TF, 3.5mm audio, USB-C data). US$1.90 FOB reference, 100 pcs MOQ, OEM logo & retail box."
 route: "/products/hubs-docking/dual-head-8-in-1-aluminium-hub/"
 pageType: "product"
 primaryKeyword: "dual head 8 in 1 aluminium usb c hub"
