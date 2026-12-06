@@ -37,11 +37,13 @@ const heroImageByRoute:Record<string,string>={
   '/oem/displayport-cable-manufacturer/':'/images/brand-visuals/oem/oem-displayport-factory-hero.webp',
   '/oem/usb-hub-docking-station-manufacturer/':'/images/brand-visuals/oem/oem-usb-hub-factory-hero.webp',
   '/oem/usb-c-charger-manufacturer/':'/images/brand-visuals/oem/oem-gan-charger-factory-hero.webp',
+  '/case-studies/':'/images/brand-visuals/trust/case-studies-hero.webp',
+  '/resources/':'/images/brand-visuals/trust/resources-guides-hero.webp',
   '/quality-factory/':'/images/editorial/ybd-quality-factory-hero-20260914.png',
-  '/about-us/':'/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp',
-  '/contact/':'/images/editorial/rfq-preparation-desk.webp',
-  '/get-a-quote/':'/images/editorial/rfq-preparation-desk.webp',
-  '/request-sample/':'/images/editorial/product-evidence-review.webp'
+  '/about-us/':'/images/brand-visuals/trust/about-us-showroom-hero.webp',
+  '/contact/':'/images/brand-visuals/trust/contact-inquiry-hero.webp',
+  '/get-a-quote/':'/images/brand-visuals/trust/contact-inquiry-hero.webp',
+  '/request-sample/':'/images/brand-visuals/trust/contact-sample-evaluation-kit.webp'
 };
 const heroImage=product?.images?.[0]?.src??heroImageByRoute[page.route]??(page.route.startsWith('/solutions/')||page.route.startsWith('/resources/')?'/images/editorial/connectivity-range-hero.webp':null);
 const heroEyebrow=isHome?'Connectivity & charging supply':isSample?'Product evaluation':page.pageType.replaceAll('-',' ');

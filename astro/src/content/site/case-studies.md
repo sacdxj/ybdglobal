@@ -20,15 +20,15 @@ proofStatus: "Illustrative OEM/ODM project workflows and separate customer deliv
   </header>
   <div class="case-study-board__gallery">
     <a class="case-study-tile case-study-tile--primary" href="/case-studies/private-label-usb-c-cable-packaging/">
-      <img src="/images/editorial/usb-c-cable-customization-options.webp" alt="USB-C cable customization illustration for the packaging workflow, not a completed customer project" loading="lazy" />
+      <img src="/images/brand-visuals/trust/case-oem-cable-packaging.webp" alt="Illustrative OEM USB-C cable private-label retail box packaging workflow" width="1264" height="848" loading="lazy" decoding="async" />
       <span><b>Workflow 01</b><strong>USB-C cable packaging</strong><small>Illustrative retail-pack approval path.</small></span>
     </a>
     <a class="case-study-tile" href="/case-studies/custom-logo-usb-c-hub-project/">
-      <img src="/images/catalog/usb-c-hub-category.webp" alt="USB-C hub reference for the illustrative logo customization workflow" loading="lazy" />
+      <img src="/images/brand-visuals/trust/case-distributor-aluminum-hub.webp" alt="Illustrative aluminum USB-C hub wholesale distributor shipment and custom logo workflow" width="1264" height="848" loading="lazy" decoding="async" />
       <span><b>Workflow 02</b><strong>Custom logo hub</strong><small>Illustrative logo and sample review.</small></span>
     </a>
     <a class="case-study-tile" href="/case-studies/pd-charger-private-label-packaging/">
-      <img src="/images/products/jl-p150-dual-port-charger/01-main.webp" alt="Charger reference for the illustrative private-label packaging workflow" loading="lazy" />
+      <img src="/images/brand-visuals/trust/case-retail-compliance-qc.webp" alt="Illustrative retail charger and cable compliance check and pre-shipment QC workflow" width="1264" height="848" loading="lazy" decoding="async" />
       <span><b>Workflow 03</b><strong>PD charger private label</strong><small>Illustrative plug and packaging review.</small></span>
     </a>
     <a class="case-study-tile" href="/case-studies/wholesale-cable-delivery-tested-good-quality/">
@@ -36,7 +36,7 @@ proofStatus: "Illustrative OEM/ODM project workflows and separate customer deliv
       <span><b>Customer feedback</b><strong>Wholesale cable feedback</strong><small>Delivery and testing comments; see source limits.</small></span>
     </a>
     <a class="case-study-tile" href="/case-studies/oem-data-cable-logo-packaging-shipment/">
-      <img src="/images/editorial/oem-customization-review.webp" alt="Illustrative OEM customization review desk, not a customer project photograph" loading="lazy" />
+      <img src="/images/brand-visuals/trust/case-studies-hero.webp" alt="Illustrative OEM customization review desk with packaging and sample approval workflow" width="1376" height="768" loading="lazy" decoding="async" />
       <span><b>OEM project</b><strong>Logo, packaging and shipment</strong><small>Artwork approval and pre-shipment photo workflow.</small></span>
     </a>
   </div>
@@ -44,7 +44,7 @@ proofStatus: "Illustrative OEM/ODM project workflows and separate customer deliv
 
 <section class="case-proof-system" aria-labelledby="case-proof-title">
   <figure>
-    <img src="/images/editorial/oem-customization-review.webp" alt="Customization review desk with product reference, artwork and packaging approval notes" loading="lazy" />
+    <img src="/images/brand-visuals/trust/case-studies-hero.webp" alt="Customization review desk with product reference, artwork and packaging approval notes" width="1376" height="768" loading="lazy" decoding="async" />
     <figcaption>Illustrative planning scene, not a customer project photograph.</figcaption>
   </figure>
   <div>

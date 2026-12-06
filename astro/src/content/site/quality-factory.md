@@ -51,7 +51,7 @@ proofStatus: "Model-specific test reports and compliance documents provided upon
 
 <section class="evidence-playbook" aria-labelledby="evidence-playbook-title">
   <figure>
-    <img src="/images/editorial/product-evidence-review.webp" alt="Product evidence review desk with cable sample and compliance records" loading="lazy" />
+    <img src="/images/brand-visuals/trust/quality-compliance-inspection-desk.webp" alt="B2B factory compliance archive, specification binder and outgoing QC inspection desk" width="1264" height="848" loading="lazy" decoding="async" />
   </figure>
   <div>
     <p class="section-label">Evidence request</p>

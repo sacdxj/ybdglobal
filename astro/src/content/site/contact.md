@@ -17,8 +17,8 @@ proofStatus: "Direct B2B sales contact in Dongguan, China — email, WhatsApp an
     <p class="section-label">Inquiry router</p>
     <h2 id="contact-router-title">Choose the right inquiry path.</h2>
     <div class="contact-router__products">
-      <figure><img src="/images/products/jl-l421d/01-main.webp" alt="USB cable product inquiry reference" loading="lazy" /></figure>
-      <figure><img src="/images/products/jl-p150-dual-port-charger/01-main.webp" alt="Wall charger product inquiry reference" loading="lazy" /></figure>
+      <figure><img src="/images/brand-visuals/trust/contact-sample-evaluation-kit.webp" alt="B2B sample evaluation kit box for cable, hub and charger sourcing inquiries" width="1264" height="848" loading="lazy" decoding="async" /></figure>
+      <figure><img src="/images/brand-visuals/trust/contact-business-desk.webp" alt="YBD Global B2B account engineering desk for quotation and specification review" width="1264" height="848" loading="lazy" decoding="async" /></figure>
     </div>
   </div>
   <nav class="contact-router__choices" aria-label="Inquiry types">
