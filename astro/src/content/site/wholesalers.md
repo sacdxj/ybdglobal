@@ -18,7 +18,7 @@ Define the product families, range logic, target channels, destination markets, 
 
 <section class="buyer-playbook buyer-playbook--wholesale" aria-labelledby="wholesale-playbook-title">
   <figure>
-    <img src="/images/editorial/rfq-preparation-desk.webp" alt="Wholesale connectivity assortment planning desk with RFQ notes" loading="lazy" />
+    <img src="/images/brand-visuals/home/b2b-wholesale-connectivity-assortment-range.webp" alt="B2B wholesale connectivity product range including braided USB-C, HDMI, DisplayPort cables, GaN chargers and USB-C hubs" width="1264" height="848" loading="lazy" decoding="async" />
   </figure>
   <div>
     <p class="section-label">Distributor playbook</p>

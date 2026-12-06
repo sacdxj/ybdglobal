@@ -81,7 +81,7 @@ proofStatus: "OEM/ODM project scope, tooling, MOQ and sample plan confirmed by q
 
 <section class="decision-showcase decision-showcase--oem" aria-labelledby="oem-decision-title">
   <figure>
-    <img src="/images/editorial/ybd-global-oem-odm-cable-customization-process.png" alt="YBD Global OEM and ODM cable customization process infographic" loading="lazy" />
+    <img src="/images/brand-visuals/oem/oem-golden-sample-qc-delivery.webp" alt="OEM golden sample approval, revision control checklist and pre-shipment quality inspection desk" width="1200" height="896" loading="lazy" decoding="async" />
     <figcaption>Controlled changes reduce sample and production drift.</figcaption>
   </figure>
   <div class="decision-showcase__copy">

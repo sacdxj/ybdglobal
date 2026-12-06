@@ -18,7 +18,7 @@ Product titles, performance statements, package icons, manuals, and compatibilit
 
 <section class="buyer-playbook buyer-playbook--brand" aria-labelledby="brand-playbook-title">
   <figure>
-    <img src="/images/editorial/oem-customization-review.webp" alt="Private-label connectivity packaging artwork and approval materials" loading="lazy" />
+    <img src="/images/brand-visuals/home/oem-private-label-packaging-samples.webp" alt="OEM private-label retail packaging boxes, finish swatch cards, braided USB-C cable and GaN charger samples" width="1264" height="848" loading="lazy" decoding="async" />
   </figure>
   <div>
     <p class="section-label">Private-label control</p>
