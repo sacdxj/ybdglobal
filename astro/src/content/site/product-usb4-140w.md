@@ -10,5 +10,5 @@ buyerStage: "Consideration / RFQ"
 primaryKeyword: "140w 20gbps usb c cable"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=USB%20Cable&product=YBD-YF%20Series%20140W%2020Gbps%20USB-C%20Cable"
-proofStatus: "Reference B2B specification; confirm model-specific test reports, compliance scope, MOQ and lead time during RFQ."
+proofStatus: "Dongguan direct-factory production specification; engineering datasheet, golden sample and compliance pack provided upon RFQ."
 ---

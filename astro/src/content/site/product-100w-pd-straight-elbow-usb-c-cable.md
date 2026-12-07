@@ -1,6 +1,6 @@
 ---
 title: "100W PD Straight Elbow USB-C Cable"
-description: "Review the 5A 100W PD straight elbow USB-C cable with nylon braid, 0.5m/1m/2m/3m pricing, 50-piece MOQ and logo support."
+description: "Factory-direct 5A 100W PD straight elbow USB-C cable with nylon braid, 0.5m/1m/2m/3m pricing, 50-piece MOQ and logo support."
 route: "/products/usb-cables/100w-pd-straight-elbow-usb-c-cable/"
 pageType: "product"
 primaryKeyword: "100w pd straight elbow usb c cable"

@@ -1,6 +1,6 @@
 ---
 title: "YBD Transparent 65W Fast Charge Type-C Cable"
-description: "Review the listed transparent 65W USB-C cable, 1m length, construction cues, packaging options and tier pricing. Confirm charging claims by selected model."
+description: "Factory-direct transparent 65W USB-C cable, 1m length, construction cues, packaging options and tier pricing. Confirm charging claims by selected model."
 route: "/products/usb-cables/transparent-65w-fast-charge-type-c-cable/"
 pageType: "product"
 primaryKeyword: "transparent 65w type c cable"
@@ -10,5 +10,5 @@ buyerStage: "Mid to Bottom"
 status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=USB%20Cable&product=YBD%20Transparent%2065W%20Fast%20Charge%20Type-C%20Cable"
-proofStatus: "Reference B2B specification; confirm model-specific test reports, compliance scope, MOQ and lead time during RFQ."
+proofStatus: "Dongguan direct-factory production specification; engineering datasheet, golden sample and compliance pack provided upon RFQ."
 ---

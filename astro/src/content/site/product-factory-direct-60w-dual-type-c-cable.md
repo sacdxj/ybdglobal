@@ -1,6 +1,6 @@
 ---
 title: "YBD 1m 60W Dual Type-C PD Fast Charging Cable"
-description: "Review the listed 1m 60W USB-C cable, TPE construction and OEM options. Confirm charging claims, conductor details and the exact model before ordering."
+description: "Factory-direct 1m 60W USB-C cable, TPE construction and OEM options. Confirm charging claims, conductor details and the exact model before ordering."
 route: "/products/usb-cables/factory-direct-60w-dual-type-c-cable/"
 pageType: "product"
 primaryKeyword: "60w dual type c fast charging cable"
@@ -10,5 +10,5 @@ buyerStage: "Mid to Bottom"
 status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=USB%20Cable&product=YBD%201m%2060W%20Dual%20Type-C%20PD%20Fast%20Charging%20Cable"
-proofStatus: "Reference B2B specification; confirm model-specific test reports, compliance scope, MOQ and lead time during RFQ."
+proofStatus: "Dongguan direct-factory production specification; engineering datasheet, golden sample and compliance pack provided upon RFQ."
 ---

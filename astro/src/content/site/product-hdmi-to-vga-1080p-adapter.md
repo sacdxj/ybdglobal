@@ -1,6 +1,6 @@
 ---
 title: "HDMI to VGA 1080P Adapter Converter"
-description: "Review the HDMI to VGA 1080P plug-and-play video adapter with 500-piece MOQ, US$0.68 pricing, customization and logo support."
+description: "Factory-direct HDMI to VGA 1080P plug-and-play video adapter with 500-piece MOQ, US$0.68 pricing, customization and logo support."
 route: "/products/hdmi-cables/hdmi-to-vga-1080p-adapter/"
 pageType: "product"
 primaryKeyword: "hdmi to vga 1080p adapter converter"

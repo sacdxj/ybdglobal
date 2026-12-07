@@ -1,6 +1,6 @@
 ---
 title: "Wii to HDMI 1080P Adapter Converter"
-description: "Review the Wii to HDMI-compatible 1080P adapter converter with 3.5mm audio output, 100-piece MOQ and tier pricing."
+description: "Factory-direct Wii to HDMI-compatible 1080P adapter converter with 3.5mm audio output, 100-piece MOQ and tier pricing."
 route: "/products/hdmi-cables/wii-to-hdmi-1080p-adapter/"
 pageType: "product"
 primaryKeyword: "wii to hdmi 1080p adapter converter"

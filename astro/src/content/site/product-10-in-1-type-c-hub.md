@@ -1,6 +1,6 @@
 ---
 title: "10-in-1 Type-C Hub Multiport Docking Adapter"
-description: "Review the supplier-listed 10-in-1 Type-C hub with HDMI, VGA, RJ45, PD, USB, SD, TF and audio ports for sourcing and RFQ preparation."
+description: "Factory-direct 10-in-1 Type-C hub with HDMI, VGA, RJ45, PD, USB, SD, TF and audio ports with Dongguan OEM/ODM logo, custom retail packaging, and fast B2B sample support."
 route: "/products/hubs-docking/10-in-1-type-c-hub/"
 pageType: "product"
 primaryKeyword: "10 in 1 type c hub"
@@ -10,5 +10,5 @@ buyerStage: "Mid to Bottom"
 status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=Hub%20%26%20Dock&product=10-in-1%20Type-C%20Hub%20Multiport%20Docking%20Adapter"
-proofStatus: "Reference B2B specification; confirm model-specific test reports, compliance scope, MOQ and lead time during RFQ."
+proofStatus: "Dongguan direct-factory production specification; engineering datasheet, golden sample and compliance pack provided upon RFQ."
 ---

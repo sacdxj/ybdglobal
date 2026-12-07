@@ -26,18 +26,24 @@ const whatsappNumber = '8613613046291';
 const whatsappText = `Hi YBD Global, I am interested in ${product.model}${product.family ? ' (' + product.family + ')' : ''}. Please share FOB pricing, MOQ and sample lead time.`;
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
 
-const hiddenLabels = new Set(['listing title cue', 'brand cue', 'specification note']);
-const cleanTechClaims = (product.supplierClaims ?? []).filter(
-  (c) => !hiddenLabels.has(c[0].trim().toLowerCase())
-);
+const hiddenLabels = new Set(['listing title', 'listing title cue', 'brand cue', 'specification note', 'source boundary']);
+const cleanLabel = (label: string) =>
+  label
+    .replace(/\s+cues?$/i, '')
+    .replace(/^Visible port map$/i, 'Port Matrix')
+    .replace(/^Use$/i, 'Applications')
+    .trim();
+const cleanTechClaims = (product.supplierClaims ?? [])
+  .filter((c) => !hiddenLabels.has(c[0].trim().toLowerCase()))
+  .map((c): [string, string] => [cleanLabel(c[0]), c[1]]);
 const techRows = cleanTechClaims.length > 0 ? cleanTechClaims : specs;
-const commercialRows = product.packagingClaims ?? [];
+const commercialRows = (product.packagingClaims ?? []).map((c): [string, string] => [cleanLabel(c[0]), c[1]]);
 
 const allImages = product.images ?? [];
 const primaryImage = allImages[0];
 const relatedProducts = products
   .filter((p) => p.family === product.family && p.slug !== product.slug)
-  .slice(0, 4);
+  .slice(0, 3);
 ---
 
 <div class="pdp-shell">

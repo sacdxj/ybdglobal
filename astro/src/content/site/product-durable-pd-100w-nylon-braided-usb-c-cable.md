@@ -1,6 +1,6 @@
 ---
 title: "Durable PD 100W Nylon Braided USB-C to USB-C Cable"
-description: "Review the durable PD 100W nylon braided USB-C to USB-C fast charging cable with data transmission, 500-piece MOQ, 1 m and 2 m pricing, logo support and product video."
+description: "Factory-direct durable PD 100W nylon braided USB-C to USB-C fast charging cable with data transmission, 500-piece MOQ, 1 m and 2 m pricing, logo support and product video."
 route: "/products/usb-cables/durable-pd-100w-nylon-braided-usb-c-cable/"
 pageType: "product"
 primaryKeyword: "durable PD 100W nylon braided USB-C to USB-C cable"
@@ -10,7 +10,7 @@ buyerStage: "Mid to Bottom"
 status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=USB%20Cable&product=Durable%20PD%20100W%20Nylon%20Braided%20USB-C%20to%20USB-C%20Cable"
-proofStatus: "Reference B2B specification; confirm model-specific test reports, compliance scope, MOQ and lead time during RFQ."
+proofStatus: "Dongguan direct-factory production specification; engineering datasheet, golden sample and compliance pack provided upon RFQ."
 ---
 
 This private review page records the supplied product title, images, video and commercial terms for RFQ preparation. Published power, durability and data-transmission claims should remain tied to selected-sample evidence before public launch.

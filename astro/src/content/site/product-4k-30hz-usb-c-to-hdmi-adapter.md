@@ -1,6 +1,6 @@
 ---
 title: "4K 30Hz USB-C to HDMI Adapter"
-description: "Review the 0.15 m USB-C to HDMI female adapter cable with 4K 30Hz, 1080P 60Hz cues, 100-piece MOQ, logo support and tier pricing."
+description: "Factory-direct 0.15 m USB-C to HDMI female adapter cable with 4K 30Hz, 1080P 60Hz cues, 100-piece MOQ, logo support and tier pricing."
 route: "/products/hdmi-cables/4k-30hz-usb-c-to-hdmi-adapter/"
 pageType: "product"
 primaryKeyword: "4K 30Hz USB-C to HDMI adapter"

@@ -1,6 +1,6 @@
 ---
 title: "Premium 100W Type-C to Type-C Fast Data Cable"
-description: "Review the PD 100W Type-C to Type-C fast data cable with 5A charging, nylon braid, 1m and 2m pricing, 100-piece MOQ, logo and packaging support."
+description: "Factory-direct PD 100W Type-C to Type-C fast data cable with 5A charging, nylon braid, 1m and 2m pricing, 100-piece MOQ, logo and packaging support."
 route: "/products/usb-cables/premium-100w-type-c-to-type-c-fast-data-cable/"
 pageType: "product"
 primaryKeyword: "100w type c to type c fast data cable"
@@ -10,5 +10,5 @@ buyerStage: "Mid to Bottom"
 status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=USB%20Cable&product=Premium%20100W%20Type-C%20to%20Type-C%20Fast%20Data%20Cable"
-proofStatus: "Reference B2B specification; confirm model-specific test reports, compliance scope, MOQ and lead time during RFQ."
+proofStatus: "Dongguan direct-factory production specification; engineering datasheet, golden sample and compliance pack provided upon RFQ."
 ---

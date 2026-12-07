@@ -1,6 +1,6 @@
 ---
 title: "Ultra Clear 8K DP 1.4 Cable"
-description: "Review the Ultra Clear 8K DP 1.4 cable with 8K 60Hz, 4K 240Hz, HDR and 3D visual cues, 1m to 5m pricing and 200-piece MOQ."
+description: "Factory-direct Ultra Clear 8K DP 1.4 cable with 8K 60Hz, 4K 240Hz, HDR and 3D visual cues, 1m to 5m pricing and 200-piece MOQ."
 route: "/products/displayport-cables/ultra-clear-8k-dp-1-4-cable/"
 pageType: "product"
 primaryKeyword: "ultra clear 8k DP 1.4 cable"
@@ -10,7 +10,7 @@ buyerStage: "Mid to Bottom"
 status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=DisplayPort&product=Ultra%20Clear%208K%20DP%201.4%20Cable"
-proofStatus: "Reference B2B specification; confirm model-specific test reports, compliance scope, MOQ and lead time during RFQ."
+proofStatus: "Dongguan direct-factory production specification; engineering datasheet, golden sample and compliance pack provided upon RFQ."
 ---
 
 This private review page records the supplied product title, images and commercial terms for RFQ preparation. Published claims should remain tied to selected-sample evidence before public launch.

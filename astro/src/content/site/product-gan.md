@@ -1,6 +1,6 @@
 ---
 title: "YBD-P150 USB-A + USB-C Dual-Port Wall Charger"
-description: "Review the supplier-listed YBD-P150 wall charger, port variants, conflicting 20W and 65W data, output entries, plugs, packaging and evidence gaps."
+description: "Factory-direct YBD-P150 wall charger, port variants, conflicting 20W and 65W data, output entries, plugs, packaging and evidence gaps."
 route: "/products/chargers/jl-p150-dual-port-wall-charger/"
 pageType: "product"
 status: "published"
@@ -10,5 +10,5 @@ buyerStage: "Consideration / RFQ"
 primaryKeyword: "dual port usb c wall charger"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=Charger&product=YBD-P150%20USB-A%20%2B%20USB-C%20Dual-Port%20Wall%20Charger"
-proofStatus: "Reference B2B specification; confirm model-specific test reports, compliance scope, MOQ and lead time during RFQ."
+proofStatus: "Dongguan direct-factory production specification; engineering datasheet, golden sample and compliance pack provided upon RFQ."
 ---

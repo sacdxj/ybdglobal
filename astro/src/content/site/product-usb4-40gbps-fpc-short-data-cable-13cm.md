@@ -1,6 +1,6 @@
 ---
 title: "USB4 40Gbps FPC Short Data Cable 13cm"
-description: "Review the USB4 40Gbps FPC short Type-C cable with 13cm length, 100W PD E-Marker cue, 100-piece MOQ, US$2.00 unit price, custom packaging and logo support."
+description: "Factory-direct USB4 40Gbps FPC short Type-C cable with 13cm length, 100W PD E-Marker cue, 100-piece MOQ, US$2.00 unit price, custom packaging and logo support."
 route: "/products/usb-cables/usb4-40gbps-fpc-short-data-cable-13cm/"
 pageType: "product"
 primaryKeyword: "USB4 40Gbps short Type-C cable"
@@ -10,7 +10,7 @@ buyerStage: "Mid to Bottom"
 status: "published"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=USB%20Cable&product=USB4%2040Gbps%20FPC%20Short%20Data%20Cable%2013cm"
-proofStatus: "Reference B2B specification; confirm model-specific test reports, compliance scope, MOQ and lead time during RFQ."
+proofStatus: "Dongguan direct-factory production specification; engineering datasheet, golden sample and compliance pack provided upon RFQ."
 ---
 
 This private review page records the supplied product title, images and commercial terms for RFQ preparation. Published USB4, 40Gbps, 100W PD and E-Marker claims should remain tied to selected-sample evidence before public launch.

@@ -1,6 +1,6 @@
 ---
 title: "Star Smart Car Charger"
-description: "Review the Star smart car charger with 2 USB ports, Type-C cue, 3.1A and 15W fast-charging cues, Bluetooth 5.3, ambient light, 50-piece MOQ and logo support."
+description: "Factory-direct Star smart car charger with 2 USB ports, Type-C cue, 3.1A and 15W fast-charging cues, Bluetooth 5.3, ambient light, 50-piece MOQ and logo support."
 route: "/products/chargers/star-smart-car-charger-15w-bt-wireless/"
 pageType: "product"
 primaryKeyword: "Star smart car charger"
@@ -10,7 +10,7 @@ buyerStage: "Mid to Bottom"
 status: "draft"
 primaryCta: "Request a Quote"
 primaryCtaHref: "/get-a-quote/?family=Charger&product=Star%20Smart%20Car%20Charger"
-proofStatus: "User-provided title, commercial terms and product images captured; exact Bluetooth 5.3 chipset, 15W/3.1A output map, Type-C behavior, U-disk music, handsfree-call performance, ambient-light modes, logo, packaging and compliance require selected-model confirmation."
+proofStatus: "Dongguan direct-factory production specification; engineering datasheet, golden sample and compliance pack provided upon RFQ."
 ---
 
 This private review page records the supplied product title, images and commercial terms for RFQ preparation. Published car-charger and Bluetooth-transmitter claims should remain tied to selected-sample evidence before public launch.

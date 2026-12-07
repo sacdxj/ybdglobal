@@ -1,6 +1,6 @@
 ---
 title: "USB-C to DP 8K 60Hz Cable"
-description: "Review the OEM/ODM USB-C to DisplayPort cable with 8K 60Hz and 4K 144Hz cues, aluminum-alloy shell, 100-piece MOQ and tier pricing."
+description: "Factory-direct OEM/ODM USB-C to DisplayPort cable with 8K 60Hz and 4K 144Hz cues, aluminum-alloy shell, 100-piece MOQ and tier pricing."
 route: "/products/displayport-cables/usb-c-to-dp-8k-60hz-cable/"
 pageType: "product"
 primaryKeyword: "usb c to dp 8k 60hz cable"
