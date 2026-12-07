@@ -19194,3 +19194,12 @@ body .content-body > ol li {
   max-height: 220px !important;
   object-fit: contain !important;
 }
+
+/* Global v58: unify header, breadcrumb, and footer shell width identically to homepage across ALL pages */
+.site-header__inner,
+.page-breadcrumb,
+.footer-inner,
+.footer-bottom {
+  width: min(var(--ybd-shell), calc(100% - var(--ybd-gutter))) !important;
+  max-width: var(--ybd-shell) !important;
+}
