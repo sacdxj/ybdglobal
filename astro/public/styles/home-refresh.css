@@ -19203,3 +19203,92 @@ body .content-body > ol li {
   width: min(var(--ybd-shell), calc(100% - var(--ybd-gutter))) !important;
   max-width: var(--ybd-shell) !important;
 }
+
+/* Global v59: embedded RFQ on /contact/ & /request-sample/ + USB category instant filter pills */
+.embedded-rfq-band {
+  width: min(var(--ybd-shell, 1560px), calc(100% - var(--ybd-gutter, 64px)));
+  margin: 0 auto 56px;
+}
+
+.embedded-rfq-band .rfq-workbench,
+.embedded-rfq-band .rfq-workbench.rfq-workbench--streamlined {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.embedded-rfq-band .rfq-submit-btn {
+  background: #178a47 !important;
+  color: #ffffff !important;
+  border: 1px solid #178a47 !important;
+}
+
+.embedded-rfq-band .rfq-submit-btn:hover {
+  background: #126d38 !important;
+}
+
+.usb-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 28px;
+}
+
+.usb-filter-pill {
+  appearance: none;
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 0.86rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.usb-filter-pill:hover {
+  border-color: #178a47;
+  color: #15803d;
+}
+
+.usb-filter-pill.is-active {
+  background: #178a47;
+  color: #ffffff;
+  border-color: #178a47;
+  box-shadow: 0 4px 12px rgba(23, 138, 71, 0.22);
+}
+
+@media (max-width: 640px) {
+  .embedded-rfq-band {
+    width: calc(100% - 28px);
+    margin-bottom: 36px;
+  }
+  .usb-filter-bar {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .usb-filter-pill {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Global v59 polish: place USB filter bar ABOVE the product grid & keep 4 mobile PDP thumbs on 1 row */
+.product-section--usb .usb-filter-bar {
+  grid-column: 1 / -1 !important;
+  grid-row: 3 !important;
+  margin: 4px 0 24px !important;
+}
+
+.product-section--usb .product-grid {
+  grid-column: 1 / -1 !important;
+  grid-row: 4 !important;
+}
+
+@media (max-width: 640px) {
+  .pdp-gallery__thumbs {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
