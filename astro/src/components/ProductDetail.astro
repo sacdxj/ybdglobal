@@ -1,12 +1,15 @@
 ---
 import { products, type Product } from '../data/products';
+import sampleCatalog from '../data/sample-catalog.json';
 import RFQForm from './RFQForm.astro';
 import ProductGrid from './ProductGrid.astro';
+import SampleCheckout, { type SampleOrderConfig } from './SampleCheckout.astro';
 
 interface Props {
   product: Product;
 }
 const { product } = Astro.props;
+const sampleConfig = (sampleCatalog.products as Record<string, SampleOrderConfig>)[product.slug];
 
 const specs = [
   ['Interface', product.interface],
@@ -108,7 +111,9 @@ const relatedProducts = products
 
       <div class="pdp-cta-group">
         <a class="button button-primary pdp-cta-main" href="#pdp-rfq">Get Factory Quote</a>
-        <a class="button button-secondary pdp-cta-sec" href="/request-sample/">Order Sample</a>
+        <a class="button button-secondary pdp-cta-sec" href={sampleConfig ? '#pdp-sample-checkout' : '/request-sample/'}>
+          {sampleConfig ? 'Order Sample (PayPal)' : 'Order Sample'}
+        </a>
       </div>
 
       <a
@@ -133,6 +138,11 @@ const relatedProducts = products
       </div>
     </div>
   </section>
+
+  <!-- 1.5 OPTIONAL ONLINE SAMPLE CHECKOUT (PAYPAL) -->
+  {sampleConfig && (
+    <SampleCheckout productSlug={product.slug} config={sampleConfig} />
+  )}
 
   <!-- 2. OPTIONAL VARIANT MATRIX -->
   {product.variantGroups?.length && (

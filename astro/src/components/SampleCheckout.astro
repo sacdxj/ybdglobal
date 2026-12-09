@@ -1,0 +1,743 @@
+---
+export interface SampleVariant {
+  id: string;
+  label: string;
+  unitPrice: number;
+}
+
+export interface SampleOrderConfig {
+  sku: string;
+  name: string;
+  currency: string;
+  minQty: number;
+  maxQty: number;
+  baseShipping: number;
+  additionalPieceShipping: number;
+  leadTime: string;
+  shippingNote: string;
+  variants: SampleVariant[];
+}
+
+interface Props {
+  productSlug: string;
+  config: SampleOrderConfig;
+}
+
+const { productSlug, config } = Astro.props;
+const defaultVariant = config.variants[0];
+const initialSubtotal = defaultVariant ? defaultVariant.unitPrice : 0;
+const initialShipping = config.baseShipping;
+const initialTotal = initialSubtotal + initialShipping;
+const fmt = (n: number) => n.toFixed(2);
+---
+
+<section
+  class="sample-checkout"
+  id="pdp-sample-checkout"
+  aria-labelledby="sample-checkout-title"
+  data-sample-checkout
+  data-slug={productSlug}
+  data-config={JSON.stringify(config)}
+>
+  <header class="sample-checkout__head">
+    <div>
+      <p class="section-label">Direct Factory Sample</p>
+      <h2 id="sample-checkout-title">Order Evaluation Samples Online via PayPal</h2>
+      <p class="sample-checkout__sub">
+        Select cable length and sample quantity below. Shipping address is confirmed securely inside PayPal checkout; standard sample dispatch is {config.leadTime}.
+      </p>
+    </div>
+    <div class="sample-checkout__badge-box">
+      <span class="sample-checkout__badge">PayPal Buyer Protection</span>
+      <small>PayPal balance &amp; credit/debit cards supported</small>
+    </div>
+  </header>
+
+  <div class="sample-checkout__grid">
+    <div class="sample-checkout__controls">
+      <div class="sample-field">
+        <span class="sample-field__label">1. Select Length / Specification</span>
+        <div class="sample-variants" role="radiogroup" aria-label="Sample length">
+          {config.variants.map((variant, idx) => (
+            <button
+              type="button"
+              class:list={['sample-variant-btn', { 'is-active': idx === 0 }]}
+              data-sample-variant={variant.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <strong>{variant.label}</strong>
+              <span>US${fmt(variant.unitPrice)} / pc</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="sample-field">
+        <label class="sample-field__label" for="sample-qty-input">
+          2. Sample Quantity ({config.minQty}–{config.maxQty} pcs)
+        </label>
+        <div class="sample-qty-row">
+          <div class="sample-stepper">
+            <button type="button" class="sample-stepper__btn" data-qty-dec aria-label="Decrease quantity">−</button>
+            <input
+              id="sample-qty-input"
+              type="number"
+              min={config.minQty}
+              max={config.maxQty}
+              step="1"
+              value={config.minQty}
+              inputmode="numeric"
+              data-sample-qty
+            />
+            <button type="button" class="sample-stepper__btn" data-qty-inc aria-label="Increase quantity">+</button>
+          </div>
+          <span class="sample-qty-note">{config.shippingNote}</span>
+        </div>
+      </div>
+
+      <div class="sample-field">
+        <span class="sample-field__label">3. Contact Details for Dispatch &amp; Tracking (Optional)</span>
+        <div class="sample-contact-grid">
+          <label>
+            <span>Name</span>
+            <input type="text" autocomplete="name" placeholder="Full name" data-sample-buyer-name />
+          </label>
+          <label>
+            <span>Work Email</span>
+            <input type="email" autocomplete="email" placeholder="name@company.com" data-sample-buyer-email />
+          </label>
+          <label>
+            <span>Company</span>
+            <input type="text" autocomplete="organization" placeholder="Company name" data-sample-company />
+          </label>
+          <label>
+            <span>Phone / WhatsApp</span>
+            <input type="text" autocomplete="tel" placeholder="+1 / +44 / WhatsApp" data-sample-phone />
+          </label>
+          <label class="sample-contact-grid__full">
+            <span>Sample Notes (e.g. target device, connector color, courier request)</span>
+            <input type="text" placeholder="Optional engineering or shipping note" data-sample-notes />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sample-checkout__summary" aria-label="Sample order summary">
+      <h3>Sample Order Summary</h3>
+      <dl class="sample-summary-list">
+        <div>
+          <dt>Model</dt>
+          <dd>{config.sku}</dd>
+        </div>
+        <div>
+          <dt>Specification</dt>
+          <dd data-summary-variant>{defaultVariant?.label}</dd>
+        </div>
+        <div>
+          <dt>Sample Subtotal (<span data-summary-qty>{config.minQty}</span> × US$<span data-summary-unit>{fmt(initialSubtotal)}</span>)</dt>
+          <dd>US$<span data-summary-subtotal>{fmt(initialSubtotal)}</span></dd>
+        </div>
+        <div>
+          <dt>International Express Shipping</dt>
+          <dd>US$<span data-summary-shipping>{fmt(initialShipping)}</span></dd>
+        </div>
+        <div class="sample-summary-total">
+          <dt>Total ({config.currency})</dt>
+          <dd>US$<span data-summary-total>{fmt(initialTotal)}</span></dd>
+        </div>
+      </dl>
+
+      <div class="sample-paypal-status" data-sample-status role="status" aria-live="polite"></div>
+
+      <div class="sample-paypal-mount" data-paypal-buttons>
+        <p class="sample-paypal-loading">Loading PayPal checkout...</p>
+      </div>
+
+      <div class="sample-receipt" data-sample-receipt hidden>
+        <h4>Sample Payment Confirmed</h4>
+        <p>Thank you. Our Dongguan factory team has received your sample order and will email your tracking number once dispatched.</p>
+        <dl>
+          <div><dt>PayPal Order ID</dt><dd data-receipt-order></dd></div>
+          <div><dt>Transaction ID</dt><dd data-receipt-capture></dd></div>
+          <div><dt>Amount Paid</dt><dd data-receipt-total></dd></div>
+          <div><dt>Shipping To</dt><dd data-receipt-shipping></dd></div>
+        </dl>
+      </div>
+
+      <p class="sample-bulk-hint">
+        Need 50+ pcs bulk FOB pricing, custom logo or retail packaging?
+        <a href="#pdp-rfq">Request a Factory Quote</a>.
+      </p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .sample-checkout {
+    margin: 2.25rem 0;
+    padding: 1.75rem;
+    border-radius: 18px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  }
+  .sample-checkout__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    margin-bottom: 1.5rem;
+  }
+  .sample-checkout__head h2 {
+    margin: 0.25rem 0 0.45rem;
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+    line-height: 1.25;
+  }
+  .sample-checkout__sub {
+    margin: 0;
+    max-width: 62ch;
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .sample-checkout__badge-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    text-align: right;
+  }
+  .sample-checkout__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+  .sample-checkout__badge-box small {
+    color: #64748b;
+    font-size: 0.78rem;
+  }
+  .sample-checkout__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.95fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+  .sample-checkout__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+  .sample-field__label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #0f172a;
+    margin-bottom: 0.6rem;
+  }
+  .sample-variants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .sample-variant-btn {
+    flex: 1 1 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    text-align: left;
+  }
+  .sample-variant-btn strong {
+    font-size: 0.98rem;
+  }
+  .sample-variant-btn span {
+    font-size: 0.86rem;
+    color: #475569;
+  }
+  .sample-variant-btn.is-active {
+    border-color: #0f172a;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.12);
+  }
+  .sample-qty-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .sample-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sample-stepper__btn {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sample-stepper__btn:hover {
+    background: #e2e8f0;
+  }
+  .sample-stepper input {
+    width: 64px;
+    height: 38px;
+    border: 0;
+    text-align: center;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #0f172a;
+    background: #ffffff;
+  }
+  .sample-qty-note {
+    font-size: 0.85rem;
+    color: #475569;
+    flex: 1 1 220px;
+    line-height: 1.45;
+  }
+  .sample-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .sample-contact-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sample-contact-grid label span {
+    font-size: 0.8rem;
+    color: #475569;
+    font-weight: 500;
+  }
+  .sample-contact-grid input {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.9rem;
+    color: #0f172a;
+    background: #ffffff;
+  }
+  .sample-contact-grid__full {
+    grid-column: 1 / -1;
+  }
+  .sample-checkout__summary {
+    padding: 1.35rem;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+  }
+  .sample-checkout__summary h3 {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+  }
+  .sample-summary-list {
+    margin: 0 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .sample-summary-list > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+  }
+  .sample-summary-list dt {
+    color: #475569;
+  }
+  .sample-summary-list dd {
+    margin: 0;
+    font-weight: 600;
+    color: #0f172a;
+    text-align: right;
+  }
+  .sample-summary-total {
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(15, 23, 42, 0.12);
+    font-size: 1.05rem !important;
+  }
+  .sample-summary-total dt,
+  .sample-summary-total dd {
+    color: #0f172a !important;
+    font-weight: 700 !important;
+  }
+  .sample-paypal-status {
+    margin-bottom: 0.75rem;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    min-height: 0;
+  }
+  .sample-paypal-status.is-error {
+    padding: 0.65rem 0.8rem;
+    border-radius: 9px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+  }
+  .sample-paypal-status.is-info {
+    padding: 0.65rem 0.8rem;
+    border-radius: 9px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+  }
+  .sample-paypal-mount {
+    min-height: 52px;
+  }
+  .sample-paypal-loading {
+    margin: 0;
+    padding: 0.75rem;
+    text-align: center;
+    font-size: 0.86rem;
+    color: #64748b;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+  }
+  .sample-receipt {
+    margin-top: 0.75rem;
+    padding: 1rem;
+    border-radius: 12px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+  }
+  .sample-receipt h4 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+  }
+  .sample-receipt p {
+    margin: 0 0 0.75rem;
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+  .sample-receipt dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.84rem;
+  }
+  .sample-receipt dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .sample-receipt dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    word-break: break-word;
+  }
+  .sample-bulk-hint {
+    margin: 0.9rem 0 0;
+    font-size: 0.82rem;
+    color: #475569;
+    line-height: 1.45;
+  }
+  .sample-bulk-hint a {
+    color: #0f172a;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  @media (max-width: 900px) {
+    .sample-checkout {
+      padding: 1.25rem;
+    }
+    .sample-checkout__grid {
+      grid-template-columns: 1fr;
+    }
+    .sample-checkout__badge-box {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+  @media (max-width: 560px) {
+    .sample-contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-sample-checkout]');
+    if (!root) return;
+
+    const slug = root.getAttribute('data-slug') || '';
+    const config = JSON.parse(root.getAttribute('data-config') || '{}');
+    if (!config.variants || !config.variants.length) return;
+
+    let selectedVariant = config.variants[0];
+    let quantity = Number(config.minQty || 1);
+
+    const variantBtns = root.querySelectorAll('[data-sample-variant]');
+    const qtyInput = root.querySelector('[data-sample-qty]');
+    const decBtn = root.querySelector('[data-qty-dec]');
+    const incBtn = root.querySelector('[data-qty-inc]');
+    const statusEl = root.querySelector('[data-sample-status]');
+    const mountEl = root.querySelector('[data-paypal-buttons]');
+    const receiptEl = root.querySelector('[data-sample-receipt]');
+
+    const summaryVariantEl = root.querySelector('[data-summary-variant]');
+    const summaryQtyEl = root.querySelector('[data-summary-qty]');
+    const summaryUnitEl = root.querySelector('[data-summary-unit]');
+    const summarySubtotalEl = root.querySelector('[data-summary-subtotal]');
+    const summaryShippingEl = root.querySelector('[data-summary-shipping]');
+    const summaryTotalEl = root.querySelector('[data-summary-total]');
+
+    const getFieldVal = (selector) => {
+      const el = root.querySelector(selector);
+      return el ? String(el.value || '').trim() : '';
+    };
+
+    const setStatus = (message, kind) => {
+      if (!statusEl) return;
+      statusEl.textContent = message || '';
+      statusEl.className = 'sample-paypal-status' + (kind ? ` is-${kind}` : '');
+    };
+
+    const calcPricing = () => {
+      const unitCents = Math.round(Number(selectedVariant.unitPrice) * 100);
+      const baseShipCents = Math.round(Number(config.baseShipping) * 100);
+      const extraShipCents = Math.round(Number(config.additionalPieceShipping) * 100);
+      const subtotalCents = unitCents * quantity;
+      const shippingCents = baseShipCents + Math.max(0, quantity - 1) * extraShipCents;
+      const totalCents = subtotalCents + shippingCents;
+      return {
+        unit: (unitCents / 100).toFixed(2),
+        subtotal: (subtotalCents / 100).toFixed(2),
+        shipping: (shippingCents / 100).toFixed(2),
+        total: (totalCents / 100).toFixed(2),
+      };
+    };
+
+    const updateSummary = () => {
+      const p = calcPricing();
+      if (summaryVariantEl) summaryVariantEl.textContent = selectedVariant.label;
+      if (summaryQtyEl) summaryQtyEl.textContent = String(quantity);
+      if (summaryUnitEl) summaryUnitEl.textContent = p.unit;
+      if (summarySubtotalEl) summarySubtotalEl.textContent = p.subtotal;
+      if (summaryShippingEl) summaryShippingEl.textContent = p.shipping;
+      if (summaryTotalEl) summaryTotalEl.textContent = p.total;
+    };
+
+    const clampQty = (val) => {
+      const min = Number(config.minQty || 1);
+      const max = Number(config.maxQty || 50);
+      const parsed = Math.floor(Number(val));
+      if (!Number.isFinite(parsed) || parsed < min) return min;
+      if (parsed > max) return max;
+      return parsed;
+    };
+
+    variantBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-sample-variant');
+        const found = config.variants.find((v) => v.id === id);
+        if (!found) return;
+        selectedVariant = found;
+        variantBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        updateSummary();
+      });
+    });
+
+    if (decBtn) {
+      decBtn.addEventListener('click', () => {
+        quantity = clampQty(quantity - 1);
+        if (qtyInput) qtyInput.value = String(quantity);
+        updateSummary();
+      });
+    }
+
+    if (incBtn) {
+      incBtn.addEventListener('click', () => {
+        quantity = clampQty(quantity + 1);
+        if (qtyInput) qtyInput.value = String(quantity);
+        updateSummary();
+      });
+    }
+
+    if (qtyInput) {
+      qtyInput.addEventListener('input', () => {
+        quantity = clampQty(qtyInput.value);
+        updateSummary();
+      });
+      qtyInput.addEventListener('blur', () => {
+        quantity = clampQty(qtyInput.value);
+        qtyInput.value = String(quantity);
+        updateSummary();
+      });
+    }
+
+    updateSummary();
+
+    const loadPayPalSdk = (clientId, currency) =>
+      new Promise((resolve, reject) => {
+        if (window.paypal && typeof window.paypal.Buttons === 'function') {
+          resolve(window.paypal);
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(clientId)}&currency=${encodeURIComponent(currency || 'USD')}&intent=capture`;
+        script.async = true;
+        script.onload = () => {
+          if (window.paypal) resolve(window.paypal);
+          else reject(new Error('PayPal SDK loaded without window.paypal'));
+        };
+        script.onerror = () => reject(new Error('Failed to load PayPal SDK script'));
+        document.head.appendChild(script);
+      });
+
+    const getOrderMetadata = () => ({
+      slug,
+      variantId: selectedVariant.id,
+      quantity,
+      buyerName: getFieldVal('[data-sample-buyer-name]'),
+      buyerEmail: getFieldVal('[data-sample-buyer-email]'),
+      company: getFieldVal('[data-sample-company]'),
+      phone: getFieldVal('[data-sample-phone]'),
+      notes: getFieldVal('[data-sample-notes]'),
+    });
+
+    const initPayPal = async () => {
+      try {
+        const res = await fetch('/api/paypal/config', { cache: 'no-store' });
+        if (!res.ok) throw new Error('PayPal API unavailable');
+        const cfg = await res.json();
+        if (!cfg.configured || !cfg.clientId) {
+          if (mountEl) {
+            mountEl.innerHTML =
+              '<p class="sample-paypal-loading">Online PayPal checkout is being finalized. Please use the quote form below or WhatsApp (+86 136 1304 6291) to arrange your sample order.</p>';
+          }
+          return;
+        }
+
+        const paypal = await loadPayPalSdk(cfg.clientId, cfg.currency || config.currency || 'USD');
+        if (mountEl) mountEl.innerHTML = '';
+
+        paypal
+          .Buttons({
+            style: {
+              layout: 'vertical',
+              color: 'gold',
+              shape: 'rect',
+              label: 'paypal',
+            },
+            createOrder: async () => {
+              setStatus('', '');
+              const response = await fetch('/api/paypal/create-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(getOrderMetadata()),
+              });
+              const data = await response.json().catch(() => ({}));
+              if (!response.ok || !data.id) {
+                const msg = data.error || 'Could not initialize PayPal order. Please try again.';
+                setStatus(msg, 'error');
+                throw new Error(msg);
+              }
+              return data.id;
+            },
+            onApprove: async (data) => {
+              setStatus('Confirming your PayPal payment...', 'info');
+              const response = await fetch('/api/paypal/capture-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  orderId: data.orderID,
+                  ...getOrderMetadata(),
+                }),
+              });
+              const result = await response.json().catch(() => ({}));
+              if (!response.ok || result.status !== 'COMPLETED') {
+                setStatus(result.error || 'Payment could not be completed. Please try again.', 'error');
+                return;
+              }
+
+              setStatus('', '');
+              if (mountEl) mountEl.hidden = true;
+              if (receiptEl) {
+                receiptEl.hidden = false;
+                const setTxt = (sel, txt) => {
+                  const el = receiptEl.querySelector(sel);
+                  if (el) el.textContent = txt || '—';
+                };
+                setTxt('[data-receipt-order]', result.orderId);
+                setTxt('[data-receipt-capture]', result.captureId);
+                setTxt('[data-receipt-total]', `${result.currency || 'USD'} ${result.total}`);
+                setTxt(
+                  '[data-receipt-shipping]',
+                  [result.shippingName, result.shippingAddress].filter(Boolean).join(' · ') || 'Confirmed in PayPal'
+                );
+              }
+
+              if (Array.isArray(window.dataLayer)) {
+                window.dataLayer.push({
+                  event: 'sample_order_completed',
+                  ecommerce: {
+                    transaction_id: result.captureId || result.orderId,
+                    value: Number(result.total || 0),
+                    currency: result.currency || 'USD',
+                    items: [
+                      {
+                        item_id: `${config.sku}-${selectedVariant.id}`,
+                        item_name: config.name,
+                        item_variant: selectedVariant.label,
+                        quantity,
+                        price: Number(selectedVariant.unitPrice),
+                      },
+                    ],
+                  },
+                });
+              }
+            },
+            onCancel: () => {
+              setStatus('PayPal checkout was cancelled. You can adjust quantity or try again anytime.', 'info');
+            },
+            onError: (err) => {
+              console.error('PayPal button error:', err);
+              setStatus('PayPal encountered an error. Please refresh or contact us via WhatsApp / RFQ below.', 'error');
+            },
+          })
+          .render(mountEl);
+      } catch (err) {
+        if (mountEl) {
+          mountEl.innerHTML =
+            '<p class="sample-paypal-loading">Online PayPal checkout is currently unavailable in this preview. Please use the quote form below or WhatsApp (+86 136 1304 6291) to order samples.</p>';
+        }
+      }
+    };
+
+    initPayPal();
+  })();
+</script>

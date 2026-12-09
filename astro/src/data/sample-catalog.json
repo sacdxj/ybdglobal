@@ -1,0 +1,28 @@
+{
+  "currency": "USD",
+  "products": {
+    "/products/usb-cables/100w-smart-auto-cutoff-usb-a-to-type-c-cable/": {
+      "sku": "YBD-100W-AUTOCUTOFF-AC",
+      "name": "100W Smart Auto-Cutoff USB-A to USB-C Fast Charging Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        {
+          "id": "1m",
+          "label": "1 m",
+          "unitPrice": 0.7
+        },
+        {
+          "id": "2m",
+          "label": "2 m",
+          "unitPrice": 0.88
+        }
+      ]
+    }
+  }
+}

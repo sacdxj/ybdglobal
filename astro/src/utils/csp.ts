@@ -70,15 +70,15 @@ export const devCSP = generateCSP({
  * 这些内联脚本内容是静态的，风险较低
  */
 export const prodCSP = generateCSP({
-  'script-src': "'self' 'unsafe-inline' https://unpkg.com/decap-cms@3.1.0/ https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com",
+  'script-src': "'self' 'unsafe-inline' https://unpkg.com/decap-cms@3.1.0/ https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.paypal.com https://www.sandbox.paypal.com https://www.paypalobjects.com",
   'style-src': "'self' 'unsafe-inline' https://fonts.googleapis.com",
-  'connect-src': "'self' https://formspree.io https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com",
+  'connect-src': "'self' https://formspree.io https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.paypal.com https://www.sandbox.paypal.com https://api-m.paypal.com https://api-m.sandbox.paypal.com",
   'img-src': "'self' data: https: blob:",
   'font-src': "'self' https://fonts.gstatic.com",
-  'frame-src': "'self' https://challenges.cloudflare.com https://www.googletagmanager.com", // Allow GTM and Turnstile iframe
+  'frame-src': "'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://www.paypal.com https://www.sandbox.paypal.com", // Allow GTM, Turnstile, and PayPal checkout iframe
   'object-src': "'none'",
   'base-uri': "'self'",
-  'form-action': "'self' https://formspree.io",
+  'form-action': "'self' https://formspree.io https://www.paypal.com https://www.sandbox.paypal.com",
   'upgrade-insecure-requests': true
 });
 
