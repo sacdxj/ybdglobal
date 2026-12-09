@@ -56,8 +56,8 @@ const fmt = (n: number) => n.toFixed(2);
     <div class="sample-modal__body">
       <div class="sample-modal__controls">
         <div class="sample-field">
-          <span class="sample-field__label">1. Select Length</span>
-          <div class="sample-variants" role="radiogroup" aria-label="Sample length">
+          <span class="sample-field__label">1. Select Option</span>
+          <div class="sample-variants" role="radiogroup" aria-label="Sample option">
             {config.variants.map((variant, idx) => (
               <button
                 type="button"
@@ -139,7 +139,7 @@ const fmt = (n: number) => n.toFixed(2);
             <dd>{config.sku}</dd>
           </div>
           <div>
-            <dt>Length</dt>
+            <dt>Option</dt>
             <dd data-summary-variant>{defaultVariant?.label}</dd>
           </div>
           <div>

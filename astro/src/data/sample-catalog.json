@@ -1,6 +1,128 @@
 {
   "currency": "USD",
   "products": {
+    "/products/usb-cables/usb4-40gbps-fpc-short-data-cable-13cm/": {
+      "sku": "YBD-USB4-FPC-13CM",
+      "name": "USB4 40Gbps 100W PD Short FPC Cable (13cm, E-Marker)",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "13cm", "label": "13 cm", "unitPrice": 2.0 }
+      ]
+    },
+    "/products/usb-cables/usb-c-fast-charging-cable/": {
+      "sku": "YBD-L421D",
+      "name": "YBD-L421D USB-A to USB-C Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "1m", "label": "1 m", "unitPrice": 0.36 },
+        { "id": "2m", "label": "2 m", "unitPrice": 0.42 }
+      ]
+    },
+    "/products/usb-cables/usb-c-to-usb-c-pd-cable/": {
+      "sku": "YBD-PD60W-TPE-CC",
+      "name": "PD 60W USB-C to USB-C Eco-Friendly TPE Cable (1m / 2m)",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "standard", "label": "Standard Sample (1m / 2m)", "unitPrice": 0.35 }
+      ]
+    },
+    "/products/usb-cables/premium-100w-type-c-to-type-c-fast-data-cable/": {
+      "sku": "YBD-PD100W-CC-PREM",
+      "name": "Premium Quality PD 100W Type C to Type C Fast Data Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "1m", "label": "1 m", "unitPrice": 0.85 },
+        { "id": "2m", "label": "2 m", "unitPrice": 1.2 }
+      ]
+    },
+    "/products/usb-cables/100w-pd-double-elbow-usb-c-to-c-cable/": {
+      "sku": "YBD-100W-DBL-ELBOW",
+      "name": "100W 5A Double 90° Elbow USB-C to USB-C Braided Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "0.5m", "label": "0.5 m", "unitPrice": 1.3 },
+        { "id": "1m", "label": "1 m", "unitPrice": 1.45 },
+        { "id": "2m", "label": "2 m", "unitPrice": 1.8 }
+      ]
+    },
+    "/products/usb-cables/pd-100w-usb-c-to-c-braided-cable/": {
+      "sku": "YBD-PD100W-BRAID-CC",
+      "name": "PD 100W 5A QC4.0 USB-C to USB-C Nylon Braided Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "0.5m", "label": "0.5 m", "unitPrice": 1.1 },
+        { "id": "1m", "label": "1 m", "unitPrice": 1.35 },
+        { "id": "2m", "label": "2 m", "unitPrice": 1.75 },
+        { "id": "3m", "label": "3 m", "unitPrice": 2.1 }
+      ]
+    },
+    "/products/usb-cables/durable-pd-100w-nylon-braided-usb-c-cable/": {
+      "sku": "YBD-PD100W-DURABLE",
+      "name": "Durable PD 100W USB-C to USB-C Nylon Braided Data Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "1m", "label": "1 m", "unitPrice": 0.67 },
+        { "id": "2m", "label": "2 m", "unitPrice": 0.98 }
+      ]
+    },
+    "/products/usb-cables/smart-power-off-100w-breathing-light-usb-c-cable/": {
+      "sku": "YBD-100W-LED-CUTOFF",
+      "name": "100W Smart Power-Off USB-C Braided Cable with LED Indicator",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "1m", "label": "1 m", "unitPrice": 1.28 },
+        { "id": "1.5m", "label": "1.5 m", "unitPrice": 1.5 },
+        { "id": "2m", "label": "2 m", "unitPrice": 1.6 }
+      ]
+    },
     "/products/usb-cables/100w-smart-auto-cutoff-usb-a-to-type-c-cable/": {
       "sku": "YBD-100W-AUTOCUTOFF-AC",
       "name": "100W Smart Auto-Cutoff USB-A to USB-C Fast Charging Cable",
@@ -12,16 +134,426 @@
       "leadTime": "3-5 business days",
       "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
       "variants": [
-        {
-          "id": "1m",
-          "label": "1 m",
-          "unitPrice": 0.7
-        },
-        {
-          "id": "2m",
-          "label": "2 m",
-          "unitPrice": 0.88
-        }
+        { "id": "1m", "label": "1 m", "unitPrice": 0.7 },
+        { "id": "2m", "label": "2 m", "unitPrice": 0.88 }
+      ]
+    },
+    "/products/usb-cables/6a-100w-usb-a-to-usb-c-braided-cable/": {
+      "sku": "YBD-6A-100W-AC-BRAID",
+      "name": "6A 100W USB-A to USB-C Nylon Braided Fast Charging Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "0.5m", "label": "0.5 m", "unitPrice": 0.8 },
+        { "id": "1m", "label": "1 m", "unitPrice": 1.0 },
+        { "id": "2m", "label": "2 m", "unitPrice": 1.35 },
+        { "id": "3m", "label": "3 m", "unitPrice": 1.7 }
+      ]
+    },
+    "/products/usb-cables/100w-pd-straight-elbow-usb-c-cable/": {
+      "sku": "YBD-100W-STR-ELBOW",
+      "name": "100W 5A Straight-to-Elbow USB-C Braided Fast Charging Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "0.5m", "label": "0.5 m", "unitPrice": 1.1 },
+        { "id": "1m", "label": "1 m", "unitPrice": 1.3 },
+        { "id": "2m", "label": "2 m", "unitPrice": 1.65 },
+        { "id": "3m", "label": "3 m", "unitPrice": 2.0 }
+      ]
+    },
+    "/products/usb-cables/20gbps-pd-100w-type-c-to-type-c-usb3-2-cable/": {
+      "sku": "YBD-USB32-20G-100W",
+      "name": "USB 3.2 Gen2 20Gbps 100W PD USB-C to USB-C Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "1m", "label": "1 m", "unitPrice": 1.7 },
+        { "id": "2m", "label": "2 m", "unitPrice": 2.3 }
+      ]
+    },
+    "/products/usb-cables/thunderbolt-5-usb-c-80gbps-240w-cable/": {
+      "sku": "YBD-TB5-80G-240W",
+      "name": "Thunderbolt 5 USB-C Cable — 80Gbps, 240W PD 3.1, 8K 120Hz",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "0.5m", "label": "0.5 m", "unitPrice": 3.1 },
+        { "id": "1m", "label": "1 m", "unitPrice": 3.4 },
+        { "id": "1.5m", "label": "1.5 m", "unitPrice": 3.85 },
+        { "id": "2m", "label": "2 m", "unitPrice": 5.1 }
+      ]
+    },
+    "/products/usb-cables/pd-60w-usb-a-to-type-c-usb3-2-10gbps-cable/": {
+      "sku": "YBD-USB32-10G-60W",
+      "name": "USB 3.2 10Gbps 60W PD USB-A to USB-C Braided Data Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "0.2m", "label": "0.2 m", "unitPrice": 0.95 },
+        { "id": "0.5m", "label": "0.5 m", "unitPrice": 1.1 },
+        { "id": "1m", "label": "1 m", "unitPrice": 1.35 },
+        { "id": "1.5m", "label": "1.5 m", "unitPrice": 1.52 },
+        { "id": "2m", "label": "2 m", "unitPrice": 1.75 },
+        { "id": "3m", "label": "3 m", "unitPrice": 2.39 }
+      ]
+    },
+    "/products/usb-cables/transparent-65w-fast-charge-type-c-cable/": {
+      "sku": "YBD-TRANS-65W-CC",
+      "name": "YBD Transparent 65W Fast Charge Type-C Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "1m", "label": "1 m", "unitPrice": 0.6 }
+      ]
+    },
+    "/products/usb-cables/factory-direct-60w-dual-type-c-cable/": {
+      "sku": "YBD-60W-DUAL-CC",
+      "name": "YBD 1m 60W Dual Type-C PD Fast Charging Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "1m", "label": "1 m", "unitPrice": 0.3 }
+      ]
+    },
+    "/products/usb-cables/1m-5a-pd-type-c-to-type-c-cable/": {
+      "sku": "YBD-1M-5A-TPE-CC",
+      "name": "1m 5A PD Fast Charging USB-C to USB-C TPE Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "1m", "label": "1 m", "unitPrice": 0.28 }
+      ]
+    },
+    "/products/usb-cables/folding-bracket-braided-fast-charging-cable/": {
+      "sku": "YBD-240W-STAND-CC",
+      "name": "240W 5A Folding Phone-Stand USB-C Braided Fast Charging Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "standard", "label": "Standard Sample", "unitPrice": 1.35 }
+      ]
+    },
+    "/products/usb-cables/usb-3-2-20gbps-100w-cable/": {
+      "sku": "YBD-USB32-20G-FF",
+      "name": "100W USB 3.2 20Gbps USB-C Full-Feature Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "standard", "label": "Standard Sample", "unitPrice": 1.89 }
+      ]
+    },
+    "/products/hdmi-cables/4k-30hz-usb-c-to-hdmi-adapter/": {
+      "sku": "YBD-USBC-HDMI-4K30",
+      "name": "4K 30Hz USB-C Male to HDMI Female Adapter Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "0.15m", "label": "0.15 m", "unitPrice": 1.8 }
+      ]
+    },
+    "/products/hdmi-cables/high-quality-8k-uhd-hdmi-2-1-cable/": {
+      "sku": "YBD-HDMI21-8K-BRAID",
+      "name": "8K 60Hz 48Gbps HDMI 2.1 Braided Video Cable (4K 120Hz)",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "1m", "label": "1 m", "unitPrice": 0.9 },
+        { "id": "1.5m", "label": "1.5 m", "unitPrice": 1.0 },
+        { "id": "2m", "label": "2 m", "unitPrice": 1.2 },
+        { "id": "3m", "label": "3 m", "unitPrice": 1.5 },
+        { "id": "5m", "label": "5 m", "unitPrice": 2.0 }
+      ]
+    },
+    "/products/hdmi-cables/ultra-clear-8k-hdmi-2-1-cable/": {
+      "sku": "YBD-HDMI21-8K-ULTRA",
+      "name": "Ultra-Clear 8K 60Hz HDMI 2.1 Cable (48Gbps, 4K 240Hz)",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "1m", "label": "1 m", "unitPrice": 0.9 },
+        { "id": "1.5m", "label": "1.5 m", "unitPrice": 1.15 },
+        { "id": "2m", "label": "2 m", "unitPrice": 1.35 },
+        { "id": "3m", "label": "3 m", "unitPrice": 1.7 },
+        { "id": "5m", "label": "5 m", "unitPrice": 2.3 }
+      ]
+    },
+    "/products/hdmi-cables/4k-hdmi-v2-0-cable/": {
+      "sku": "YBD-HDMI20-4K60",
+      "name": "4K 60Hz High-Speed HDMI 2.0 Video Cable (3D Ready)",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "1m", "label": "1 m", "unitPrice": 0.6 },
+        { "id": "1.5m", "label": "1.5 m", "unitPrice": 0.7 },
+        { "id": "2m", "label": "2 m", "unitPrice": 0.8 },
+        { "id": "3m", "label": "3 m", "unitPrice": 1.0 },
+        { "id": "5m", "label": "5 m", "unitPrice": 1.2 },
+        { "id": "10m", "label": "10 m", "unitPrice": 2.3 },
+        { "id": "15m", "label": "15 m", "unitPrice": 3.5 },
+        { "id": "20m", "label": "20 m", "unitPrice": 4.5 },
+        { "id": "25m", "label": "25 m", "unitPrice": 5.6 },
+        { "id": "30m", "label": "30 m", "unitPrice": 6.8 }
+      ]
+    },
+    "/products/displayport-cables/usb-c-to-dp-8k-60hz-cable/": {
+      "sku": "YBD-USBC-DP14-8K",
+      "name": "8K 60Hz USB-C to DisplayPort 1.4 Cable (4K 144Hz, Aluminum)",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "standard", "label": "Standard Sample", "unitPrice": 2.48 }
+      ]
+    },
+    "/products/displayport-cables/ultra-clear-8k-dp-1-4-cable/": {
+      "sku": "YBD-DP14-8K-ULTRA",
+      "name": "Ultra-Clear 8K 60Hz DisplayPort 1.4 Cable (4K 240Hz)",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "1m", "label": "1 m", "unitPrice": 0.95 },
+        { "id": "1.5m", "label": "1.5 m", "unitPrice": 1.2 },
+        { "id": "2m", "label": "2 m", "unitPrice": 1.38 },
+        { "id": "3m", "label": "3 m", "unitPrice": 1.7 },
+        { "id": "5m", "label": "5 m", "unitPrice": 2.2 }
+      ]
+    },
+    "/products/displayport-cables/dp21-type-c-to-dp-16k-bidirectional-cable/": {
+      "sku": "YBD-DP21-USBC-16K",
+      "name": "16K 60Hz Bidirectional DisplayPort 2.1 to USB-C Braided Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "2m", "label": "2 m", "unitPrice": 4.3 }
+      ]
+    },
+    "/products/displayport-cables/displayport-2-1-cable/": {
+      "sku": "YBD-DP21-16K-80G",
+      "name": "DP 2.1 16K 80Gbps DisplayPort Cable",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "standard", "label": "Standard Sample (1m / 2m / 3m)", "unitPrice": 2.5 }
+      ]
+    },
+    "/products/hubs-docking/dual-head-8-in-1-aluminium-hub/": {
+      "sku": "YBD-HUB-8IN1-DUAL",
+      "name": "Dual-Head 8-in-1 Aluminium USB-C Hub",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "standard", "label": "Standard Sample", "unitPrice": 1.9 }
+      ]
+    },
+    "/products/hubs-docking/justlink-8-in-1-usb-c-hub/": {
+      "sku": "YBD-HUB-8IN1",
+      "name": "YBD 8-in-1 USB-C Hub",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "standard", "label": "Standard Sample", "unitPrice": 3.1 }
+      ]
+    },
+    "/products/hubs-docking/jl-cx11-11-in-1-usb-c-hub/": {
+      "sku": "YBD-CX11-11IN1",
+      "name": "YBD-CX11 11-in-1 USB-C Hub 3.0 Multiport Adapter",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "standard", "label": "Standard Sample", "unitPrice": 5.8 }
+      ]
+    },
+    "/products/hubs-docking/10-in-1-type-c-hub/": {
+      "sku": "YBD-HUB-10IN1",
+      "name": "10-in-1 Type-C Hub Multiport Docking Adapter",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "standard", "label": "Standard Sample", "unitPrice": 13.0 }
+      ]
+    },
+    "/products/chargers/jl-p150-dual-port-wall-charger/": {
+      "sku": "YBD-P150",
+      "name": "YBD-P150 USB-A + USB-C Dual-Port Wall Charger",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "us", "label": "US Plug", "unitPrice": 1.55 },
+        { "id": "eu", "label": "EU Plug", "unitPrice": 1.55 }
+      ]
+    },
+    "/products/chargers/jl-s5-3-in-1-wireless-charger/": {
+      "sku": "YBD-S5-3IN1",
+      "name": "YBD-S5 15W 3-in-1 Magnetic Wireless Charger",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "standard", "label": "Standard Sample", "unitPrice": 9.9 }
+      ]
+    },
+    "/products/chargers/gan-25w-usb-c-wall-charger/": {
+      "sku": "YBD-GAN-25W",
+      "name": "GaN 25W PD 3.0 Compact USB-C Travel Wall Charger",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "standard", "label": "Standard Sample", "unitPrice": 3.0 }
+      ]
+    },
+    "/products/chargers/20w-usb-c-fast-wall-adapter/": {
+      "sku": "YBD-PD20W-WALL",
+      "name": "20W PD USB-C Fast Wall Charger Adapter (US / EU / UK Plug)",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "us", "label": "US Plug", "unitPrice": 1.5 },
+        { "id": "eu", "label": "EU Plug", "unitPrice": 1.5 },
+        { "id": "uk", "label": "UK Plug", "unitPrice": 1.5 }
+      ]
+    },
+    "/products/chargers/45w-pd-usb-c-wall-charger/": {
+      "sku": "YBD-PD45W-WALL",
+      "name": "45W PD USB-C Wall Charger with OTP Protection (US / EU / UK / AU)",
+      "currency": "USD",
+      "minQty": 1,
+      "maxQty": 50,
+      "baseShipping": 20.0,
+      "additionalPieceShipping": 0.5,
+      "leadTime": "3-5 business days",
+      "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
+      "variants": [
+        { "id": "with-cable", "label": "45W with Type-C Cable", "unitPrice": 3.5 },
+        { "id": "without-cable", "label": "45W without Cable", "unitPrice": 3.2 }
       ]
     }
   }
