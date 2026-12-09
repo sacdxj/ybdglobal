@@ -17,6 +17,7 @@ export default defineConfig({
     '/products/chargers/dual-usb-31a-bt53-fm-transmitter-car-charger/': '/products/chargers/',
     '/products/chargers/star-smart-car-charger-15w-bt-wireless/': '/products/chargers/',
     '/products/usb-cables/1m-usb-to-l-2a-fast-charging-iphone-cable/': '/products/usb-cables/',
+    '/products/usb-cables/usb4-140w-20gbps-full-function-cable/': '/products/usb-cables/',
   },
   image: {
     service: {

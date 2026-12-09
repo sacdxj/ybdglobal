@@ -1369,62 +1369,6 @@ export const products: Product[] = [
       ['Lead time: 1–500 pieces','7 days — current quotation confirmation required'],
       ['Lead time: over 500 pieces','To be negotiated']
     ] },
-  { model:'YBD-YF Series 140W 20Gbps USB-C Full-Function Cable', slug:'/products/usb-cables/usb4-140w-20gbps-full-function-cable/', family:'USB Cable', interface:'USB-C male-to-male and male-to-female cable variants; YBD-YF23 is a USB-A male to USB-C female adapter', power:'Cable-family content lists 28V/5A and 140W; adapter-family content lists 120W', dataRate:'Cable-family content lists 20 Gbps; adapter-family content lists 10 Gbps; USB4 protocol compliance is not yet evidenced', video:'Cable-family content lists up to 8K at 60Hz', material:'Aluminum / aluminum-alloy / zinc-alloy housings with a supplier-described pseudo-silicone jacket', lengths:'0.2 m / 1 m / 1.8 m / 2 m, depending on model', bestFor:'High-power USB-C, dock, display, storage and extension-cable sourcing programs that require a defined model matrix', customization:['Yellow cable family','Straight or spring cable','Male-to-male or male-to-female','Customized OEM logo and packaging require quotation'], proofStatus:'Factory reference captured', detailReady:true, cardFacts:[{label:'Power',value:'140W'},{label:'Data',value:'20 Gbps'},{label:'Display',value:'8K / 60Hz'}],
-    images:[
-      {src:'/images/products/usb4-140w-20gbps/01-main.webp',alt:'Yellow coiled USB-C male-to-male cable with 20Gbps markings on the connector housings',label:'Spring-cable product view'},
-      {src:'/images/products/usb4-140w-20gbps/02-feature.webp',alt:'Supplier model matrix showing USB-C male and female straight and spring cable variants plus a USB adapter',label:'Model and connector matrix'},
-      {src:'/images/products/usb4-140w-20gbps/03-feature.webp',alt:'the yellow USB-C cable family and 140W 20Gbps and 8K60Hz functions',label:'Listed cable-family functions'},
-      {src:'/images/products/usb4-140w-20gbps/05-feature.webp',alt:'Product illustration of the 8K at 60Hz display function',label:'Listed cable display function'},
-      {src:'/images/products/usb4-140w-20gbps/06-feature.webp',alt:'Product illustration of the 20Gbps transfer function for a USB-C cable',label:'Listed cable data function'}
-    ],
-    variantGroups:[
-      {model:'YBD-YF21',format:'Spring cable',connector:'USB-C male to male',length:'1.8 m',capability:'Cable-family claims: 140W · 20Gbps · 8K60Hz'},
-      {model:'YBD-YF21F',format:'Spring extension',connector:'USB-C male to female',length:'1.8 m',capability:'Confirm pass-through behavior by sample'},
-      {model:'YBD-YF22',format:'Straight cable',connector:'USB-C male to male',length:'0.2 / 1 / 2 m',capability:'Cable-family claims: 140W · 20Gbps · 8K60Hz'},
-      {model:'YBD-YF22F',format:'Straight extension',connector:'USB-C male to female',length:'0.2 / 1 m',capability:'Confirm pass-through behavior by sample'},
-      {model:'YBD-YF23',format:'Compact adapter',connector:'USB-A male to USB-C female',length:'Adapter',capability:'Separately: 120W · 10Gbps; video unclear'}
-    ],
-    featureHighlights:[
-      {title:'Power',value:'Up to 140W',note:'Cable family lists 28V/5A. Confirm E-marker, charging profile and exact model.',image:'/images/products/usb4-140w-20gbps/03-feature.webp',alt:'the 140W cable family'},
-      {title:'Data',value:'Up to 20Gbps',note:'Cable family claim only. USB4 protocol compliance and test report are confirmed during RFQ.',image:'/images/products/usb4-140w-20gbps/06-feature.webp',alt:'Product illustration of 20Gbps data transfer'},
-      {title:'Display',value:'Up to 8K60Hz',note:'Confirm source, display, mode, cable length and validation record.',image:'/images/products/usb4-140w-20gbps/05-feature.webp',alt:'Product illustration of 8K60Hz display output'}
-    ],
-    sourceLabel:'Factory production specification',
-    sourceSnapshot:'Dongguan direct-factory specification; formal datasheet, golden sample and FOB quotation provided per project.',
-    supplierClaims:[
-      ['Listing title','8K UHD Type-C Cable, 140W, 20Gbps, 8K 60Hz and adapter-cable family'],
-      ['Brand name','YBD Global'],
-      ['Model numbers','YBD-YF21; YBD-YF21F; YBD-YF22; YBD-YF22F; YBD-YF23'],
-      ['Product name','8K60Hz Type-C UHD cable'],
-      ['USB type','Type-C to Type-C'],
-      ['Connectors','USB4 connector — protocol compliance confirmed by selected SKU'],
-      ['Listed cable models','YBD-YF21: USB-C male-to-male spring cable, 1.8 m; YBD-YF21F: USB-C male-to-female spring cable, 1.8 m; YBD-YF22: USB-C male-to-male straight cable, 0.2/1/2 m; YBD-YF22F: USB-C male-to-female straight cable, 0.2/1 m'],
-      ['Listed adapter model','YBD-YF23: USB-A male to USB-C female adapter'],
-      ['Cable-family function','Up to 28V/5A, 140W, 20 Gbps and 8K60Hz — model-level confirmed by selected SKU'],
-      ['Adapter-family function','120W and 10 Gbps are separately; video support is not clearly specified'],
-      ['Function attribute','5A Fast Charging; 140W; 20Gbps; 8K60Hz'],
-      ['Type','USB Cable; type-c usb cable; Adapter Cable; USB Cable for iPhone; Fast charging cable'],
-      ['Material','Aluminum; aluminum alloy; silicone; zinc alloy'],
-      ['Jacket','Pseudo silicone'],
-      ['Use','MP3/MP4 player; video-game player; mobile phone; computer; multimedia; Android; iOS; tablet; power bank; earphone'],
-      ['Private mold','Yes'],
-      ['Color / variants','Yellow male-to-male; yellow male-to-female; yellow spring-cable male-to-male; yellow spring-cable male-to-female'],
-      ['Cable lengths','0.2 m; 1 m; 1.8 m; 2 m — availability depends on model'],
-      ['Packing','Polybag'],
-      ['Logo','Customized OEM logo'],
-      ['Warranty','12 months — confirmed by quotation'],
-      ['Certification listings','FCC; RoHS; CE; EN 55032 — exact model scope and available upon RFQ'],
-      ['Source boundary','The listing combines multiple cable and adapter models; capability must be confirmed against the ordered model before quotation']
-    ],
-    packagingClaims:[
-      ['Listing price / MOQ snapshot','US$3.60–5.60; minimum order 100 pieces — reconfirm by quotation'],
-      ['Selling units','Single item'],
-      ['Single package size','16 × 8 × 2 cm'],
-      ['Single gross weight','0.099 kg'],
-      ['Packaging customization','From +US$0.30/piece; minimum 500 pieces — reconfirm by quotation'],
-      ['Lead time: 1–10 pieces','7 days — current quotation confirmation required'],
-      ['Lead time: over 10 pieces','To be negotiated']
-    ] },
 ];
 
 const CURATED_ROUTES: Record<string, string[]> = {
@@ -1445,7 +1389,6 @@ const CURATED_ROUTES: Record<string, string[]> = {
   ],
   '/solutions/brands-private-label/': [
     '/products/usb-cables/thunderbolt-5-usb-c-80gbps-240w-cable/',
-    '/products/usb-cables/usb4-140w-20gbps-full-function-cable/',
     '/products/displayport-cables/dp21-type-c-to-dp-16k-bidirectional-cable/',
     '/products/hubs-docking/dual-head-8-in-1-aluminium-hub/',
     '/products/chargers/gan-25w-usb-c-wall-charger/',
@@ -1469,7 +1412,6 @@ const CURATED_ROUTES: Record<string, string[]> = {
   '/oem/usb-cable-manufacturer/': [
     '/products/usb-cables/thunderbolt-5-usb-c-80gbps-240w-cable/',
     '/products/usb-cables/usb4-40gbps-fpc-short-data-cable-13cm/',
-    '/products/usb-cables/usb4-140w-20gbps-full-function-cable/',
     '/products/usb-cables/pd-100w-usb-c-to-c-braided-cable/',
     '/products/usb-cables/100w-pd-double-elbow-usb-c-to-c-cable/',
     '/products/usb-cables/factory-direct-60w-dual-type-c-cable/',
@@ -1502,7 +1444,6 @@ const CURATED_ROUTES: Record<string, string[]> = {
   '/products/usb-cables/usb4/': [
     '/products/usb-cables/thunderbolt-5-usb-c-80gbps-240w-cable/',
     '/products/usb-cables/usb4-40gbps-fpc-short-data-cable-13cm/',
-    '/products/usb-cables/usb4-140w-20gbps-full-function-cable/',
     '/products/usb-cables/usb-3-2-20gbps-100w-cable/',
     '/products/usb-cables/20gbps-pd-100w-type-c-to-type-c-usb3-2-cable/',
   ],
