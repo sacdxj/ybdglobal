@@ -25,6 +25,17 @@ const summaryFacts = (
   specs.slice(0, 4).map((item) => ({ label: item[0], value: item[1] }))
 ).slice(0, 4);
 
+const summaryFactValues = new Set(summaryFacts.map((f) => f.value.toLowerCase()));
+const customizationHighlights = (
+  sampleConfig
+    ? product.customization.filter((item) => {
+        const lower = item.toLowerCase();
+        return !lower.startsWith('moq ') && !summaryFactValues.has(lower) && !/us\$\d/i.test(lower);
+      })
+    : product.customization
+).slice(0, 3);
+const customizationLine = (customizationHighlights.length > 0 ? customizationHighlights : product.customization.slice(0, 3)).join(' · ');
+
 const whatsappNumber = '8613613046291';
 const whatsappText = `Hi YBD Global, I am interested in ${product.model}${product.family ? ' (' + product.family + ')' : ''}. Please share FOB pricing, MOQ and sample lead time.`;
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
@@ -104,16 +115,20 @@ const relatedProducts = products
       )}
 
       <ul class="pdp-highlights">
-        <li><strong>Customization:</strong> {product.customization.slice(0, 3).join(' · ')}</li>
+        <li><strong>Customization:</strong> {customizationLine}</li>
         <li><strong>Sample Lead Time:</strong> 3–5 business days for standard / logo proof samples</li>
         <li><strong>Quality Control:</strong> 100% port continuity, aging &amp; visual inspection before shipment</li>
       </ul>
 
       <div class="pdp-cta-group">
         <a class="button button-primary pdp-cta-main" href="#pdp-rfq">Get Factory Quote</a>
-        <a class="button button-secondary pdp-cta-sec" href={sampleConfig ? '#pdp-sample-checkout' : '/request-sample/'}>
-          {sampleConfig ? 'Order Sample (PayPal)' : 'Order Sample'}
-        </a>
+        {sampleConfig ? (
+          <button type="button" class="button button-secondary pdp-cta-sec" data-open-sample-modal>
+            Order Sample (PayPal)
+          </button>
+        ) : (
+          <a class="button button-secondary pdp-cta-sec" href="/request-sample/">Order Sample</a>
+        )}
       </div>
 
       <a
