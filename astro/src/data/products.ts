@@ -26,6 +26,29 @@ export interface Product {
 }
 
 export const products: Product[] = [
+  { model:'USB-C Female to USB 3.1 Male Adapter with Keychain, Aluminum Casing, OTG Adapter', slug:'/products/usb-cables/usb-c-female-usb-3-1-male-keychain-adapter/', family:'USB Cable', interface:'USB-A male to USB-C female adapter', power:'Supplier image lists up to 3A and 60W; confirm on selected sample and connected devices', dataRate:'USB 3.1 claim in seller title and image; transfer speed requires selected-sample verification', video:'Not positioned for display output', material:'Aluminum casing as stated by seller', lengths:'Compact adapter; dimensions not supplied', bestFor:'Wholesale USB-A to USB-C adapter programs needing a portable keychain attachment; verify OTG and device compatibility on the selected sample', customization:['MOQ 50 pieces','50–499 pieces: US$0.60/piece','500–999 pieces: US$0.58/piece','1,000+ pieces: US$0.56/piece'], proofStatus:'Seller-supplied title, six images, MOQ and tier prices; electrical, data and OTG claims require selected-sample verification', detailReady:true, cardLabel:'USB-C female keychain adapter', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'50–499 pcs',value:'US$0.60/pc'},{label:'500–999 pcs',value:'US$0.58/pc'},{label:'1,000+ pcs',value:'US$0.56/pc'}],
+    images:[
+      {src:'/images/products/usb-c-female-usb-3-1-male-keychain-adapter/01-main.webp',alt:'Four USB-A male to USB-C female keychain adapters with lanyards in black, red, gray and silver',label:'Keychain color options'},
+      {src:'/images/products/usb-c-female-usb-3-1-male-keychain-adapter/02-keyrings.webp',alt:'Four USB-A male to USB-C female adapters with key rings in black, gray, red and silver',label:'Key ring options'},
+      {src:'/images/products/usb-c-female-usb-3-1-male-keychain-adapter/03-colors.webp',alt:'Four USB-A to USB-C female adapters in red, black, pink and silver',label:'Adapter colors'},
+      {src:'/images/products/usb-c-female-usb-3-1-male-keychain-adapter/04-gray.webp',alt:'Gray USB-A male to USB-C female adapter with attached lanyard',label:'Gray adapter view'},
+      {src:'/images/products/usb-c-female-usb-3-1-male-keychain-adapter/05-specifications.webp',alt:'Supplier infographic showing USB-A male to USB-C female connector and listed electrical and data claims',label:'Supplier specifications'},
+      {src:'/images/products/usb-c-female-usb-3-1-male-keychain-adapter/06-anti-loss.webp',alt:'Supplier infographic showing adapter colors and keychain attachment design',label:'Anti-loss design'}
+    ],
+    supplierClaims:[
+      ['Connector format','USB-A male to USB-C female'],
+      ['Housing','Aluminum casing as stated by seller'],
+      ['Attachment','Key ring or lanyard attachment shown in supplied images'],
+      ['Listed version','USB 3.1; speed depends on port and selected sample'],
+      ['Listed current / power','Up to 3A / 60W in supplier image; verify actual supported configuration'],
+      ['OTG','Stated in seller title; verify connected-device compatibility']
+    ],
+    packagingClaims:[
+      ['MOQ','50 pieces'],
+      ['50–499 pieces','US$0.60/piece'],
+      ['500–999 pieces','US$0.58/piece'],
+      ['1,000+ pieces','US$0.56/piece']
+    ] },
   { model:'USB 2.0 Male to Type-C Female Adapter – Charging Converter for Apple iPhone 15', slug:'/products/usb-cables/usb-2-0-male-to-type-c-female-adapter-iphone-15/', family:'USB Cable', interface:'USB-A male to USB-C female adapter', power:'Charging support; output depends on the connected charger and cable', dataRate:'USB 2.0; image states 480 Mbps, pending selected-sample verification', video:'Not positioned for display output', material:'Metal-look housing; exact material requires confirmation', lengths:'20 × 14 × 6 mm shown in supplied dimension image', bestFor:'USB-A chargers or computer ports connecting to USB-C cables for iPhone 15 accessory programs; confirm charger, cable and device compatibility before ordering', customization:['Large stock available, quantity subject to confirmation','1–99 pieces: US$0.45/piece reference price only; orders below 100 pieces are not accepted','100–499 pieces: US$0.42/piece','500+ pieces: US$0.39/piece'], proofStatus:'Title, six images, dimensions, tier prices and stock statement supplied by seller; performance and device compatibility require sample verification', detailReady:true, cardLabel:'USB-A to USB-C adapter', cardFacts:[{label:'1–99 pcs',value:'US$0.45/pc*'},{label:'100–499 pcs',value:'US$0.42/pc'},{label:'500+ pcs',value:'US$0.39/pc'},{label:'Stock',value:'Large stock available'}],
     images:[
       {src:'/images/products/usb-a-male-usb-c-female-adapter/01-silver.webp',alt:'Silver USB-A male to USB-C female adapter shown from two angles',label:'Silver product view'},
