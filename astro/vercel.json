@@ -28,7 +28,9 @@
     { "source": "/products/usb-cables/usb4-40gbps-fpc-", "destination": "/products/usb-cables/usb4-40gbps-fpc-short-data-cable-13cm/", "permanent": true },
     { "source": "/products/usb-cables/usb4-40gbps-fpc-/", "destination": "/products/usb-cables/usb4-40gbps-fpc-short-data-cable-13cm/", "permanent": true },
     { "source": "/products/usb-cables/usb4-140w-20gbps-full-function-cable", "destination": "/products/usb-cables/", "permanent": true },
-    { "source": "/products/usb-cables/usb4-140w-20gbps-full-function-cable/", "destination": "/products/usb-cables/", "permanent": true }
+    { "source": "/products/usb-cables/usb4-140w-20gbps-full-function-cable/", "destination": "/products/usb-cables/", "permanent": true },
+    { "source": "/products/usb-cables/usb-3-2-type-a-male-to-type-c-female-10gbps-extension-cable", "destination": "/products/hubs-docking/usb-3-2-type-a-male-to-type-c-female-10gbps-extension-cable/", "permanent": true },
+    { "source": "/products/usb-cables/usb-3-2-type-a-male-to-type-c-female-10gbps-extension-cable/", "destination": "/products/hubs-docking/usb-3-2-type-a-male-to-type-c-female-10gbps-extension-cable/", "permanent": true }
   ],
   "headers": [
     {
