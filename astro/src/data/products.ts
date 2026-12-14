@@ -26,6 +26,25 @@ export interface Product {
 }
 
 export const products: Product[] = [
+  { model:'Mini HDMI Male to HDMI Male 8K High-Definition Adapter Cable – For Connecting Cameras and Portable Monitors to TVs or Displays', slug:'/products/hdmi-cables/mini-hdmi-male-to-hdmi-male-8k-cable/', family:'HDMI Cable', interface:'Mini HDMI male to HDMI male', power:'Not applicable', dataRate:'Audio and video transmission; bandwidth not independently verified', video:'Seller image lists up to 8K/60Hz, 4K/240Hz and 2K/240Hz; verify selected length with source and display', material:'Gold-tone connectors, aluminum alloy housing and braided nylon jacket per seller image', lengths:'1 m / 2 m', bestFor:'Connecting a Mini HDMI camera or portable monitor to an HDMI TV or display, subject to port and signal direction compatibility', customization:['MOQ 50 pieces','1 m: US$1.87/piece','2 m: US$2.45/piece'], proofStatus:'Seller-supplied title, four images, MOQ and length prices; resolution and materials require selected-sample confirmation', detailReady:true, cardLabel:'Mini HDMI to HDMI 8K cable', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'1 m',value:'US$1.87/pc'},{label:'2 m',value:'US$2.45/pc'}],
+    images:[
+      {src:'/images/products/mini-hdmi-male-to-hdmi-male-8k-cable/01-features.webp',alt:'Mini HDMI to HDMI braided cable with 8K supplier claim and metal connector housings',label:'Feature image'},
+      {src:'/images/products/mini-hdmi-male-to-hdmi-male-8k-cable/02-connectors.webp',alt:'Gold-tone Mini HDMI and HDMI male connectors on braided cable',label:'Connector view'},
+      {src:'/images/products/mini-hdmi-male-to-hdmi-male-8k-cable/03-cable.webp',alt:'Mini HDMI to HDMI cable with silver connector housings and black braided jacket',label:'Product view'},
+      {src:'/images/products/mini-hdmi-male-to-hdmi-male-8k-cable/04-specifications.webp',alt:'Supplier specifications and connector dimension diagram for Mini HDMI to HDMI cable',label:'Supplier specifications'}
+    ],
+    supplierClaims:[
+      ['Connector format','Mini HDMI male to HDMI male'],
+      ['Listed resolution','8K/60Hz, 4K/240Hz and 2K/240Hz in seller image; verify on selected cable length and devices'],
+      ['Connector finish','Gold plated per seller image'],
+      ['Housing','Aluminum alloy per seller image'],
+      ['Cable jacket','Braided nylon per seller image']
+    ],
+    packagingClaims:[
+      ['MOQ','50 pieces'],
+      ['1 m','US$1.87/piece'],
+      ['2 m','US$2.45/piece']
+    ] },
   { model:'USB-C Female to USB 3.1 Male Adapter with Keychain, Aluminum Casing, OTG Adapter', slug:'/products/usb-cables/usb-c-female-usb-3-1-male-keychain-adapter/', family:'USB Cable', interface:'USB-A male to USB-C female adapter', power:'Supplier image lists up to 3A and 60W; confirm on selected sample and connected devices', dataRate:'USB 3.1 claim in seller title and image; transfer speed requires selected-sample verification', video:'Not positioned for display output', material:'Aluminum casing as stated by seller', lengths:'Compact adapter; dimensions not supplied', bestFor:'Wholesale USB-A to USB-C adapter programs needing a portable keychain attachment; verify OTG and device compatibility on the selected sample', customization:['MOQ 50 pieces','50–499 pieces: US$0.60/piece','500–999 pieces: US$0.58/piece','1,000+ pieces: US$0.56/piece'], proofStatus:'Seller-supplied title, six images, MOQ and tier prices; electrical, data and OTG claims require selected-sample verification', detailReady:true, cardLabel:'USB-C female keychain adapter', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'50–499 pcs',value:'US$0.60/pc'},{label:'500–999 pcs',value:'US$0.58/pc'},{label:'1,000+ pcs',value:'US$0.56/pc'}],
     images:[
       {src:'/images/products/usb-c-female-usb-3-1-male-keychain-adapter/01-main.webp',alt:'Four USB-A male to USB-C female keychain adapters with lanyards in black, red, gray and silver',label:'Keychain color options'},
