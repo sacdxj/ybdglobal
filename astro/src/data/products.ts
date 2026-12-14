@@ -47,6 +47,28 @@ export const products: Product[] = [
       ['Unit price','US$1.68 / piece'],
       ['Commercial note','Confirm price and display mode on selected sample before order']
     ] },
+  { model:'USB 3.2 Type-A Male to Type-C Female Adapter Cable – 10Gbps Data Extension Cable for Computers (Reversible Connector, High Quality)', slug:'/products/usb-cables/usb-3-2-type-a-male-to-type-c-female-10gbps-extension-cable/', family:'USB Cable', interface:'USB 3.2 Type-A male to USB-C female', power:'Supplier image lists up to 3A; verify selected sample and connected equipment', dataRate:'Seller lists 10 Gbps two-way transfer; confirm selected sample and device port capability', video:'Not positioned for display output', material:'Black and white braided jacket with black connector housings as shown in seller images', lengths:'0.15 m / 1.5 m / 2 m', bestFor:'Connecting USB-C accessories to a computer USB-A port for data or charging; verify accessory and host compatibility on a sample', customization:['MOQ 50 pieces for standard orders','Sample orders supported; sample terms by quotation','0.15 m: US$2.63/piece','1.5 m: US$3.57/piece','2 m: US$4.52/piece'], proofStatus:'Seller-supplied title, five images, MOQ, sample availability and length prices; performance and compatibility require selected-sample verification', detailReady:true, cardLabel:'USB-A to USB-C 10 Gbps cable', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'Samples',value:'Available'},{label:'0.15 m',value:'US$2.63/pc'},{label:'1.5 m',value:'US$3.57/pc'},{label:'2 m',value:'US$4.52/pc'}],
+    images:[
+      {src:'/images/products/usb-3-2-type-a-male-to-type-c-female-10gbps-extension-cable/01-features.webp',alt:'USB-A male to USB-C female braided adapter cable with supplier 10 Gbps and feature claims',label:'Feature image'},
+      {src:'/images/products/usb-3-2-type-a-male-to-type-c-female-10gbps-extension-cable/02-product.webp',alt:'USB-A male to USB-C female braided adapter cable on a white background',label:'Product view'},
+      {src:'/images/products/usb-3-2-type-a-male-to-type-c-female-10gbps-extension-cable/03-use-cases.webp',alt:'USB-A male to USB-C female cable shown with laptop, desktop, charger, phone, drive and earphones',label:'Use cases'},
+      {src:'/images/products/usb-3-2-type-a-male-to-type-c-female-10gbps-extension-cable/04-specifications.webp',alt:'USB-A to USB-C cable supplier image with 10 Gbps and 3A claims',label:'Supplier specifications'},
+      {src:'/images/products/usb-3-2-type-a-male-to-type-c-female-10gbps-extension-cable/05-data.webp',alt:'USB-A to USB-C cable shown connecting a laptop and external drive',label:'Data transfer'}
+    ],
+    supplierClaims:[
+      ['Connector format','USB 3.2 Type-A male to USB-C female'],
+      ['Listed data rate','10 Gbps two-way transfer in seller image; verify selected sample and host port'],
+      ['Reversible connector','USB-C female connection in seller title'],
+      ['Listed current','Up to 3A in seller image; verify selected configuration'],
+      ['Functions','Data transfer, charging, audio and USB drive use are stated in supplier images; confirm accessory compatibility']
+    ],
+    packagingClaims:[
+      ['Standard MOQ','50 pieces'],
+      ['Samples','Sample orders supported; sample terms by quotation'],
+      ['0.15 m','US$2.63/piece'],
+      ['1.5 m','US$3.57/piece'],
+      ['2 m','US$4.52/piece']
+    ] },
   { model:'Mini HDMI Male to HDMI Male 8K High-Definition Adapter Cable – For Connecting Cameras and Portable Monitors to TVs or Displays', slug:'/products/hdmi-cables/mini-hdmi-male-to-hdmi-male-8k-cable/', family:'HDMI Cable', interface:'Mini HDMI male to HDMI male', power:'Not applicable', dataRate:'Audio and video transmission; bandwidth not independently verified', video:'Seller image lists up to 8K/60Hz, 4K/240Hz and 2K/240Hz; verify selected length with source and display', material:'Gold-tone connectors, aluminum alloy housing and braided nylon jacket per seller image', lengths:'1 m / 2 m', bestFor:'Connecting a Mini HDMI camera or portable monitor to an HDMI TV or display, subject to port and signal direction compatibility', customization:['MOQ 50 pieces','1 m: US$1.87/piece','2 m: US$2.45/piece'], proofStatus:'Seller-supplied title, four images, MOQ and length prices; resolution and materials require selected-sample confirmation', detailReady:true, cardLabel:'Mini HDMI to HDMI 8K cable', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'1 m',value:'US$1.87/pc'},{label:'2 m',value:'US$2.45/pc'}],
     images:[
       {src:'/images/products/mini-hdmi-male-to-hdmi-male-8k-cable/01-features.webp',alt:'Mini HDMI to HDMI braided cable with 8K supplier claim and metal connector housings',label:'Feature image'},
