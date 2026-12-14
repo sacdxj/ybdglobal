@@ -26,6 +26,27 @@ export interface Product {
 }
 
 export const products: Product[] = [
+  { model:'Mini HDMI Male to HDMI Female 8K Adapter/Extension Cable – For Cameras, Portable Monitors, TVs, and Displays', slug:'/products/hdmi-cables/mini-hdmi-male-to-hdmi-female-8k-adapter/', family:'HDMI Cable', interface:'Mini HDMI male to standard HDMI female', power:'Not applicable', dataRate:'Audio and video transmission listed; bandwidth not independently verified', video:'Supplied images list 8K/60Hz, 4K/240Hz and 2K/240Hz; verify with the selected source, display and mode', material:'Gray aluminum-alloy-style housings, gold-tone connectors and braided jacket shown in supplied images; construction requires selected-sample confirmation', lengths:'0.2 m', bestFor:'Camera or portable-monitor Mini HDMI outputs connecting to a standard HDMI cable and TV or display, subject to device port and signal-mode confirmation', customization:['Product name: 8K Gray, 0.2 m','MOQ 50 pieces','US$1.68 / piece'], proofStatus:'User-provided title, six images, MOQ and price captured; 8K modes, HDMI 2.1 and material claims require selected-sample evidence', detailReady:true, cardLabel:'Mini HDMI to HDMI female adapter', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'Length',value:'0.2 m'},{label:'Price',value:'US$1.68/pc'}],
+    images:[
+      {src:'/images/products/mini-hdmi-male-to-hdmi-female-8k-adapter/01-feature.webp',alt:'Mini HDMI male to HDMI female 0.2 m adapter cable with 8K and gold-plated connector claims',label:'Product features'},
+      {src:'/images/products/mini-hdmi-male-to-hdmi-female-8k-adapter/02-product-angle.webp',alt:'Gray Mini HDMI male to HDMI female braided adapter cable on white background',label:'Product view'},
+      {src:'/images/products/mini-hdmi-male-to-hdmi-female-8k-adapter/03-port-compatibility.webp',alt:'Diagram comparing Mini HDMI Type C and standard HDMI Type A ports with incompatible smaller ports',label:'Port compatibility'},
+      {src:'/images/products/mini-hdmi-male-to-hdmi-female-8k-adapter/04-product-angle.webp',alt:'Mini HDMI male plug and standard HDMI female socket on short braided gray cable',label:'Connector view'},
+      {src:'/images/products/mini-hdmi-male-to-hdmi-female-8k-adapter/05-specifications.webp',alt:'Supplier specification and dimension diagram for Mini HDMI to HDMI female 0.2 m adapter',label:'Supplied specifications'},
+      {src:'/images/products/mini-hdmi-male-to-hdmi-female-8k-adapter/06-8k-visuals.webp',alt:'Promotional Mini HDMI to HDMI female adapter image with 8K visual claim and braided cable',label:'8K visual cue'}
+    ],
+    supplierClaims:[
+      ['Product name','8K Gray, 0.2 m'],
+      ['Connector format','Mini HDMI male to standard HDMI female'],
+      ['Length','0.2 m'],
+      ['Listed display modes','8K/60Hz, 4K/240Hz and 2K/240Hz in supplied image; verify on selected devices'],
+      ['Material cues','Gold-tone connectors, gray aluminum-alloy-style housing and braided jacket shown in supplied images']
+    ],
+    packagingClaims:[
+      ['MOQ','50 pieces'],
+      ['Unit price','US$1.68 / piece'],
+      ['Commercial note','Confirm price and display mode on selected sample before order']
+    ] },
   { model:'Mini HDMI Male to HDMI Male 8K High-Definition Adapter Cable – For Connecting Cameras and Portable Monitors to TVs or Displays', slug:'/products/hdmi-cables/mini-hdmi-male-to-hdmi-male-8k-cable/', family:'HDMI Cable', interface:'Mini HDMI male to HDMI male', power:'Not applicable', dataRate:'Audio and video transmission; bandwidth not independently verified', video:'Seller image lists up to 8K/60Hz, 4K/240Hz and 2K/240Hz; verify selected length with source and display', material:'Gold-tone connectors, aluminum alloy housing and braided nylon jacket per seller image', lengths:'1 m / 2 m', bestFor:'Connecting a Mini HDMI camera or portable monitor to an HDMI TV or display, subject to port and signal direction compatibility', customization:['MOQ 50 pieces','1 m: US$1.87/piece','2 m: US$2.45/piece'], proofStatus:'Seller-supplied title, four images, MOQ and length prices; resolution and materials require selected-sample confirmation', detailReady:true, cardLabel:'Mini HDMI to HDMI 8K cable', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'1 m',value:'US$1.87/pc'},{label:'2 m',value:'US$2.45/pc'}],
     images:[
       {src:'/images/products/mini-hdmi-male-to-hdmi-male-8k-cable/01-features.webp',alt:'Mini HDMI to HDMI braided cable with 8K supplier claim and metal connector housings',label:'Feature image'},
