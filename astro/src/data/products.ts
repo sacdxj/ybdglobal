@@ -26,6 +26,28 @@ export interface Product {
 }
 
 export const products: Product[] = [
+  { model:'USB 2.0 Male to Type-C Female Adapter – Charging Converter for Apple iPhone 15', slug:'/products/usb-cables/usb-2-0-male-to-type-c-female-adapter-iphone-15/', family:'USB Cable', interface:'USB-A male to USB-C female adapter', power:'Charging support; output depends on the connected charger and cable', dataRate:'USB 2.0; image states 480 Mbps, pending selected-sample verification', video:'Not positioned for display output', material:'Metal-look housing; exact material requires confirmation', lengths:'20 × 14 × 6 mm shown in supplied dimension image', bestFor:'USB-A chargers or computer ports connecting to USB-C cables for iPhone 15 accessory programs; confirm charger, cable and device compatibility before ordering', customization:['Large stock available, quantity subject to confirmation','1–99 pieces: US$0.45/piece reference price only; orders below 100 pieces are not accepted','100–499 pieces: US$0.42/piece','500+ pieces: US$0.39/piece'], proofStatus:'Title, six images, dimensions, tier prices and stock statement supplied by seller; performance and device compatibility require sample verification', detailReady:true, cardLabel:'USB-A to USB-C adapter', cardFacts:[{label:'1–99 pcs',value:'US$0.45/pc*'},{label:'100–499 pcs',value:'US$0.42/pc'},{label:'500+ pcs',value:'US$0.39/pc'},{label:'Stock',value:'Large stock available'}],
+    images:[
+      {src:'/images/products/usb-a-male-usb-c-female-adapter/01-silver.webp',alt:'Silver USB-A male to USB-C female adapter shown from two angles',label:'Silver product view'},
+      {src:'/images/products/usb-a-male-usb-c-female-adapter/02-features.webp',alt:'USB-A to USB-C adapter supplier image with charging and data feature claims',label:'Supplied feature image'},
+      {src:'/images/products/usb-a-male-usb-c-female-adapter/03-colors.webp',alt:'USB-A to USB-C female adapter shown in seven housing colors',label:'Color options'},
+      {src:'/images/products/usb-a-male-usb-c-female-adapter/04-use-cases.webp',alt:'USB-A to USB-C adapter use case illustration with computers and mobile devices',label:'Use cases'},
+      {src:'/images/products/usb-a-male-usb-c-female-adapter/05-black.webp',alt:'Black USB-A male to USB-C female adapter shown from two angles',label:'Black product view'},
+      {src:'/images/products/usb-a-male-usb-c-female-adapter/06-dimensions.webp',alt:'USB-A to USB-C adapter dimension illustration showing 20 mm by 14 mm by 6 mm',label:'Dimensions'}
+    ],
+    supplierClaims:[
+      ['Connector format','USB-A male to USB-C female'],
+      ['Listed USB version','USB 2.0; performance to be confirmed on selected sample'],
+      ['Dimensions','20 × 14 × 6 mm shown in supplied image'],
+      ['Color options','Seven colors shown in supplied image; availability by quotation'],
+      ['Compatibility','iPhone 15 charging application stated by seller; verify connected charger and cable']
+    ],
+    packagingClaims:[
+      ['1–99 pieces reference tier','US$0.45/piece; orders below 100 pieces are not accepted'],
+      ['100–499 pieces','US$0.42/piece'],
+      ['500+ pieces','US$0.39/piece'],
+      ['Stock','Large stock available; confirm current quantity before order']
+    ] },
   { model:'USB4 40Gbps 100W PD Short FPC Cable (13cm, E-Marker)', slug:'/products/usb-cables/usb4-40gbps-fpc-short-data-cable-13cm/', family:'USB Cable', interface:'USB-C to USB-C short FPC cable for laptop, power bank and phone accessory programs', power:'100W PD and E-Marker', dataRate:'USB4 40Gbps and product images', video:'Not positioned for display output in reference specification sheet', material:'FPC short cable format', lengths:'13 cm', bestFor:'Laptop, power-bank, phone, portable-device and private-label accessory programs needing a compact short USB-C cable with 40Gbps and 100W', customization:['MOQ 100 pcs','US$2.00 / piece','Custom packaging supported','Custom logo supported','Packaging artwork, logo method and carton details by quotation'], proofStatus:'Reference title, product images, MOQ and unit price captured', detailReady:true, cardLabel:'USB4 40Gbps short cable', cardFacts:[{label:'MOQ',value:'100 pcs'},{label:'Price',value:'US$2.00 / piece'},{label:'Length',value:'13 cm'},{label:'Logo',value:'Supported'}],
     images:[
       {src:'/images/products/usb4-40gbps-fpc-short-data-cable-13cm/01-main.webp',alt:'USB4 40Gbps Type-C short FPC cable product image with black flexible cable body and purple connector housings',label:'Product view'},
