@@ -203,13 +203,14 @@ export const products: Product[] = [
       ['Lead time: 1–300 pieces','7 days — current quotation confirmation required'],
       ['Lead time: over 300 pieces','To be negotiated']
     ] },
-  { model:'PD 60W USB-C to USB-C Eco-Friendly TPE Cable (1m / 2m)', slug:'/products/usb-cables/usb-c-to-usb-c-pd-cable/', family:'USB Cable', interface:'USB-C to USB-C', power:'Supplier lists PD60W charging; 100W option requires quotation confirmation', dataRate:'Supplier description lists charging + data transfer and 480 Mbps', video:'Not positioned for display output', material:'ABS / PVC connector construction, tinned-copper conductor, nylon / PVC braided jacket', lengths:'1 m / 2 m', bestFor:'iPhone 15/16, USB-C mobile-device, tablet, power-bank and private-label charging-cable programs', customization:['MOQ 100 pieces for standard order','100-500 pieces: US$0.35/piece','500+ pieces: US$0.30/piece','Custom logo supported','Custom packaging supported from 1,000 pieces'], proofStatus:'Factory reference captured; PD60W, data, durability, compliance, logo, packaging and current quotation claims require source documents or order confirmation', detailReady:true, cardFacts:[{label:'MOQ',value:'100 pcs'},{label:'100-500 pcs',value:'US$0.35/pc'},{label:'500+ pcs',value:'US$0.30/pc'}],
+  { model:'PD 60W USB-C to USB-C Eco-Friendly TPE Cable (1m / 2m)', slug:'/products/usb-cables/usb-c-to-usb-c-pd-cable/', family:'USB Cable', interface:'USB-C to USB-C', power:'Supplier lists PD60W charging; 100W option requires quotation confirmation', dataRate:'Supplier description lists charging + data transfer and 480 Mbps', video:'Not positioned for display output', material:'ABS / PVC connector construction, tinned-copper conductor, nylon / PVC braided jacket', lengths:'1 m / 2 m', bestFor:'iPhone 15/16, USB-C mobile-device, tablet, power-bank and private-label charging-cable programs', customization:['MOQ 100 pieces for standard order','1 m: US$0.32/piece','2 m: US$0.45/piece','Retail box packaging: add US$0.15/piece (from 1,000 pieces)','Custom logo supported'], proofStatus:'Factory reference captured; current length prices and packaging add-on supplied by seller; PD60W, data, durability, compliance and logo claims require source documents or order confirmation', detailReady:true, cardFacts:[{label:'MOQ',value:'100 pcs'},{label:'1 m',value:'US$0.32/pc'},{label:'2 m',value:'US$0.45/pc'},{label:'Retail box',value:'+$0.15/pc'}],
     images:[
       {src:'/images/products/pd60w-100w-braided/01-main.webp',alt:'White braided USB-C to USB-C cable on a white background',label:'Product view'},
       {src:'/images/products/pd60w-100w-braided/02-feature.webp',alt:'Product reference image illustrating the 60W charging option',label:'Listed 60W option'},
       {src:'/images/products/pd60w-100w-braided/03-detail.webp',alt:'Product reference image illustrating charging and data transfer',label:'Listed data function'},
       {src:'/images/products/pd60w-100w-braided/07-pastel-color-options.webp',alt:'Pastel braided USB-C to USB-C cable color options on a white background',label:'Pastel color options'},
-      {src:'/images/products/pd60w-100w-braided/08-coiled-color-set.webp',alt:'Coiled braided USB-C to USB-C cable color set arranged on a wood surface',label:'Coiled color set'}
+      {src:'/images/products/pd60w-100w-braided/08-coiled-color-set.webp',alt:'Coiled braided USB-C to USB-C cable color set arranged on a wood surface',label:'Coiled color set'},
+      {src:'/images/products/pd60w-100w-braided/09-retail-box-1m.png',alt:'Two white USB-C Charge Cable retail boxes labeled 1m, photographed in front of shipping cartons',label:'1 m retail box packaging'}
     ],
     sourceLabel:'Factory production specification',
     sourceSnapshot:'Dongguan direct-factory specification; formal datasheet, golden sample and FOB quotation provided per project.',
@@ -236,15 +237,15 @@ export const products: Product[] = [
       ['Usage','Mobile phone'],
       ['Keywords','Type-C to Type-C Fast Charging Cable; iPhone USB-C charging cable'],
       ['Place of origin','Guangdong, China'],
-      ['Package','Standard package; custom packaging supported from 1,000 pieces'],
+      ['Package','Retail box packaging shown for 1 m; add US$0.15/piece from 1,000 pieces'],
       ['Warranty','12 months / 1 year — confirmed by quotation'],
       ['Certificate listings','FCC; RoHS; CE; EN 55032 — model scope and available upon RFQ'],
       ['Durability description','Supplier description mentions braided durability and bend testing — report pending'],
       ['Custom logo','Supported'],
-      ['Custom packaging','Supported from 1,000 pieces; confirm artwork, box type, barcode and carton mark']
+      ['Custom packaging','Retail box add-on US$0.15/piece from 1,000 pieces; confirm artwork, box type, barcode and carton mark']
     ],
     packagingClaims:[
-      ['Current order terms','MOQ 100 pieces. 100-500 pieces: US$0.35/piece. 500+ pieces: US$0.30/piece. Custom packaging from 1,000 pieces.'],
+      ['Current order terms','MOQ 100 pieces. Cable only: 1 m US$0.32/piece; 2 m US$0.45/piece. Retail box packaging adds US$0.15/piece from 1,000 pieces.'],
       ['Selling units','Single item'],
       ['Single package size','10 × 10 × 5 cm'],
       ['Single gross weight','0.1 kg'],

@@ -41,7 +41,8 @@
       "leadTime": "3-5 business days",
       "shippingNote": "International express shipping: US$20.00 for the 1st piece, plus US$0.50 for each additional piece.",
       "variants": [
-        { "id": "standard", "label": "Standard Sample (1m / 2m)", "unitPrice": 0.35 }
+        { "id": "1m", "label": "1 m cable (without retail box)", "unitPrice": 0.32 },
+        { "id": "2m", "label": "2 m cable (without retail box)", "unitPrice": 0.45 }
       ]
     },
     "/products/usb-cables/premium-100w-type-c-to-type-c-fast-data-cable/": {
