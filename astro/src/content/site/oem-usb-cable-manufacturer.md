@@ -38,6 +38,8 @@ Instead of pushing generic retail listings, every OEM USB cable project starts f
 
 ## OEM USB Cable Order Workflow (Inquiry to Shipment)
 
+For a visual overview of material preparation, cable assembly, inspection and packing, see our [USB cable production process](/quality-factory/#usb-cable-process-title). The steps used for your order depend on the approved cable design and test specification.
+
 1. **Specification Brief**: Share connector ends, wattage (60W / 100W / 240W), data speed, cable length, outer jacket, target quantity and destination market.
 2. **Feasibility & Quotation**: Our engineering and sales desk reviews mold compatibility, E-Marker IC selection, packaging format, MOQ tiers and estimated lead time.
 3. **Sample & Artwork Lock**: Evaluate physical reference or customized samples alongside logo and retail-box artwork proofs before releasing production.

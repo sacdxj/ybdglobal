@@ -21,6 +21,23 @@ proofStatus: "Model-specific test reports and compliance documents provided upon
   </figure>
 </section>
 
+<section aria-labelledby="usb-cable-process-title">
+  <p class="section-label">USB cable production</p>
+  <h2 id="usb-cable-process-title">How a USB cable moves through production and inspection</h2>
+  <p>This 20-step visual shows a cable production workflow from material preparation to final packing. The exact sequence and equipment depend on the connector, electronics, construction and approved specification of the selected model.</p>
+  <figure>
+    <img src="/images/editorial/ybd-usb-cable-production-20-steps.png" alt="Illustrated 20-step USB cable production process, from raw materials and cutting through assembly, testing and packing" width="1185" height="837" loading="lazy" decoding="async" />
+    <figcaption>Confirm the applicable steps against your cable specification.</figcaption>
+  </figure>
+  <h3>Preparation and wiring</h3>
+  <p>Steps 1–6 cover material preparation, automatic cutting, pin assignment, wire-sequence checks, SR molding, and core-wire stripping and tinning.</p>
+  <h3>Assembly and protection</h3>
+  <p>Steps 7–14 show PCBA assembly and soldering, CCD tin inspection, programming and the first electrical test, internal molding, a second electrical test, heat-resistant tape, laser processing and shell molding. PCBA assembly and programming apply only when the selected design requires them.</p>
+  <h3>Testing and packing</h3>
+  <p>Steps 15–20 cover functional and power testing, appearance and connector-pin inspection, product packaging, weighing and final packing. Test methods and acceptance limits must be agreed for the selected model.</p>
+  <p>For a specific build, request the applicable process steps and inspection records with your <a href="/get-a-quote/?program=Evidence%20review&request=USB%20cable%20process%20and%20test%20records">USB cable project inquiry</a>.</p>
+</section>
+
 <section class="evidence-map" aria-labelledby="evidence-map-title">
   <div class="evidence-map__product">
     <p class="section-label">Factory & certification</p>
