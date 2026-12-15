@@ -19571,3 +19571,131 @@ body .content-body > ol li {
 .page-hero--blog .page-hero__panel li::before {
   background: #178a47 !important;
 }
+
+/* Global v62: match /blog/ Hero identically to /resources/ & /products/ dark-studio editorial standard */
+.page-hero--blog {
+  min-height: 440px !important;
+  padding-top: 64px !important;
+  padding-bottom: 64px !important;
+}
+
+.page-hero--blog .page-hero__content {
+  max-width: 780px !important;
+}
+
+.page-hero--blog .page-hero__content::before {
+  display: none !important;
+}
+
+.page-hero--blog .page-hero__content .eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 5px 13px !important;
+  margin-bottom: 16px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(110, 231, 183, 0.36) !important;
+  background: rgba(23, 138, 71, 0.22) !important;
+  color: #86efac !important;
+  font-size: 0.74rem !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.page-hero--blog .page-hero__content h1 {
+  max-width: 20ch !important;
+  font-size: clamp(2.35rem, 3.3vw, 3.35rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.025em !important;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.28) !important;
+}
+
+.page-hero--blog .page-hero__content p:not(.eyebrow) {
+  max-width: 58ch !important;
+  margin-top: 18px !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-size: clamp(1rem, 1.18vw, 1.1rem) !important;
+  line-height: 1.65 !important;
+}
+
+.page-hero--blog .hero-actions {
+  margin-top: 28px !important;
+  gap: 12px !important;
+}
+
+.page-hero--blog .hero-actions .button-secondary {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(8px);
+}
+
+.page-hero--blog .hero-actions .button-secondary:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #ffffff !important;
+}
+
+.page-hero--blog .page-hero__panel {
+  padding: 26px 26px 24px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28) !important;
+}
+
+.page-hero--blog .page-hero__panel h2 {
+  font-size: 1.32rem !important;
+  font-weight: 780 !important;
+  line-height: 1.25 !important;
+  color: #0f172a !important;
+  margin-bottom: 16px !important;
+  padding-bottom: 14px !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.page-hero--blog .page-hero__panel ul {
+  display: grid !important;
+  gap: 12px !important;
+  counter-reset: blog-hero-step;
+}
+
+.page-hero--blog .page-hero__panel li {
+  counter-increment: blog-hero-step;
+  position: relative !important;
+  padding-left: 34px !important;
+  color: #334155 !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+}
+
+.page-hero--blog .page-hero__panel li::before {
+  content: "0" counter(blog-hero-step) !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0.05em !important;
+  width: 24px !important;
+  height: 24px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 6px !important;
+  background: #ecfdf5 !important;
+  color: #15803d !important;
+  font-size: 0.7rem !important;
+  font-weight: 800 !important;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace !important;
+}
+
+.blog-index {
+  margin: 64px auto 96px !important;
+}
+
+.blog-card__media {
+  background: #f1f5f9 !important;
+}
+
+.blog-card__body {
+  padding: 26px 28px 28px !important;
+  gap: 13px !important;
+}

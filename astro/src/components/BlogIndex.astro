@@ -99,10 +99,10 @@ const categories = ['All', ...Array.from(new Set(articles.map((a) => a.category)
   </div>
 
   <div class="blog-grid">
-    {articles.map((post) => (
+    {articles.map((post, idx) => (
       <article class="blog-card" data-blog-cat={post.category}>
         <a class="blog-card__media" href={post.href} tabindex="-1" aria-hidden="true">
-          <img src={post.cover} alt={post.title} loading="lazy" decoding="async" />
+          <img src={post.cover} alt={post.title} loading={idx < 6 ? 'eager' : 'lazy'} decoding="async" />
           <span class="blog-card__cat">{post.category}</span>
         </a>
         <div class="blog-card__body">
