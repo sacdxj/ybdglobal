@@ -1,0 +1,141 @@
+---
+import { getCollection } from 'astro:content';
+
+const allPages = await getCollection('site');
+
+const blogPosts = allPages
+  .filter((p) => p.data.status === 'published' && p.data.pageType === 'blog-post')
+  .sort((a, b) => (b.data.publishedAt || '').localeCompare(a.data.publishedAt || ''))
+  .map((p) => ({
+    title: p.data.title,
+    description: p.data.description,
+    href: p.data.route,
+    category: p.data.category || 'OEM / Sourcing',
+    publishedAt: p.data.publishedAt || '2026-12-16',
+    readTime: p.data.readTime || '6 min read',
+    cover: p.data.coverImage || '/images/brand-visuals/trust/resources-guides-hero.webp',
+    isGuide: false,
+  }));
+
+const guideCovers: Record<string, { cover: string; category: string; readTime: string; date: string }> = {
+  '/resources/usb-c-pd-100w-240w-sourcing-guide/': {
+    cover: '/images/brand-visuals/trust/resources-cable-protocol-guide.webp',
+    category: 'USB-C & PD',
+    readTime: '7 min read',
+    date: '2026-11-28',
+  },
+  '/resources/usb4-vs-usb-3-2-cable-oem-guide/': {
+    cover: '/images/brand-visuals/products/usb-cables-category-hero.webp',
+    category: 'USB-C & PD',
+    readTime: '6 min read',
+    date: '2026-11-28',
+  },
+  '/resources/hdmi-2-1-vs-2-0-b2b-sourcing-guide/': {
+    cover: '/images/brand-visuals/products/hdmi-cables-category-hero.webp',
+    category: 'HDMI & Video',
+    readTime: '6 min read',
+    date: '2026-11-28',
+  },
+  '/resources/usb-c-hub-port-matrix-oem-guide/': {
+    cover: '/images/brand-visuals/trust/resources-hub-port-matrix-guide.webp',
+    category: 'Hubs & Docking',
+    readTime: '7 min read',
+    date: '2026-11-28',
+  },
+  '/resources/gan-pd-charger-oem-compliance-guide/': {
+    cover: '/images/brand-visuals/trust/resources-charger-compliance-guide.webp',
+    category: 'GaN Chargers',
+    readTime: '7 min read',
+    date: '2026-11-28',
+  },
+};
+
+const guideArticles = allPages
+  .filter((p) => p.data.status === 'published' && p.data.route.startsWith('/resources/') && p.data.route !== '/resources/')
+  .map((p) => {
+    const meta = guideCovers[p.data.route] || {
+      cover: '/images/brand-visuals/trust/resources-guides-hero.webp',
+      category: 'OEM / Sourcing',
+      readTime: '6 min read',
+      date: '2026-11-28',
+    };
+    return {
+      title: p.data.title,
+      description: p.data.description,
+      href: p.data.route,
+      category: p.data.category || meta.category,
+      publishedAt: p.data.publishedAt || meta.date,
+      readTime: p.data.readTime || meta.readTime,
+      cover: p.data.coverImage || meta.cover,
+      isGuide: true,
+    };
+  });
+
+const articles = [...blogPosts, ...guideArticles];
+const categories = ['All', ...Array.from(new Set(articles.map((a) => a.category)))];
+---
+
+<section class="blog-index" aria-labelledby="blog-index-title" data-blog-index>
+  <header class="blog-index__head">
+    <div>
+      <p class="section-label">YBD Global B2B Editorial &amp; Engineering Blog</p>
+      <h2 id="blog-index-title">Latest Articles &amp; Sourcing Guides</h2>
+    </div>
+    <p class="blog-index__sub">
+      Practical OEM/ODM engineering notes, cable &amp; charger protocol comparisons, and factory sourcing playbooks written for B2B importers and brand teams.
+    </p>
+  </header>
+
+  <div class="blog-filter-bar" role="toolbar" aria-label="Filter articles by topic" data-blog-filters>
+    {categories.map((cat, idx) => (
+      <button
+        type="button"
+        class:list={['blog-filter-pill', { 'is-active': idx === 0 }]}
+        data-blog-filter={cat === 'All' ? 'all' : cat}
+      >
+        {cat === 'All' ? `All Articles (${articles.length})` : cat}
+      </button>
+    ))}
+  </div>
+
+  <div class="blog-grid">
+    {articles.map((post) => (
+      <article class="blog-card" data-blog-cat={post.category}>
+        <a class="blog-card__media" href={post.href} tabindex="-1" aria-hidden="true">
+          <img src={post.cover} alt={post.title} loading="lazy" decoding="async" />
+          <span class="blog-card__cat">{post.category}</span>
+        </a>
+        <div class="blog-card__body">
+          <div class="blog-card__meta">
+            <time datetime={post.publishedAt}>{post.publishedAt}</time>
+            <span aria-hidden="true">·</span>
+            <span>{post.readTime}</span>
+          </div>
+          <h3><a href={post.href}>{post.title}</a></h3>
+          <p>{post.description}</p>
+          <a class="blog-card__more" href={post.href}>Read Article &rarr;</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-blog-index]');
+    if (!root) return;
+    const btns = [...root.querySelectorAll('[data-blog-filter]')];
+    const cards = [...root.querySelectorAll('.blog-card[data-blog-cat]')];
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-blog-filter') || 'all';
+        btns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-blog-cat') || '';
+          card.style.display = key === 'all' || cat === key ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>

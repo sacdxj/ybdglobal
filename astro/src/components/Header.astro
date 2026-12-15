@@ -67,6 +67,7 @@ const oemPrograms = [
 ];
 
 const sourcingGuides = [
+  { href: '/blog/', label: 'Blog & Articles', desc: 'Latest B2B connectivity, OEM & sourcing articles' },
   { href: '/resources/usb-c-pd-100w-240w-sourcing-guide/', label: '60W, 100W & 240W PD Cable Guide', desc: 'E-Marker ICs, wire gauge & PD 3.1 EPR' },
   { href: '/resources/usb4-vs-usb-3-2-cable-oem-guide/', label: 'USB4 vs USB 3.2 OEM Spec Guide', desc: '10G / 20G / 40G / 80G tiers & length limits' },
   { href: '/resources/hdmi-2-1-vs-2-0-b2b-sourcing-guide/', label: 'HDMI 2.1 vs 2.0 Sourcing Guide', desc: '18Gbps vs 48Gbps FRL & active optical' },
@@ -87,7 +88,7 @@ const mobileItems = [
 const isProductsActive = currentPath === '/products/' || currentPath.startsWith('/products/');
 const isOemActive = currentPath === '/oem-odm/' || currentPath.startsWith('/oem/') || currentPath.startsWith('/case-studies/') || currentPath.startsWith('/solutions/');
 const isQualityActive = currentPath === '/quality-factory/' || currentPath.startsWith('/quality-factory/');
-const isGuidesActive = currentPath === '/resources/' || currentPath.startsWith('/resources/');
+const isGuidesActive = currentPath === '/resources/' || currentPath.startsWith('/resources/') || currentPath === '/blog/' || currentPath.startsWith('/blog/') || currentPath === '/faq/';
 const isAboutActive = currentPath === '/about-us/' || currentPath.startsWith('/about-us/');
 const isContactActive = currentPath === '/contact/' || currentPath.startsWith('/contact/');
 ---

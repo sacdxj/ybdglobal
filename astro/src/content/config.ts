@@ -16,6 +16,11 @@ const site = defineCollection({
     primaryCtaHref: z.string().optional(),
     proofStatus: z.string().optional(),
     reviewers: z.array(z.string()).default([]),
+    category: z.string().optional(),
+    publishedAt: z.string().optional(),
+    readTime: z.string().optional(),
+    coverImage: z.string().optional(),
+    author: z.string().optional(),
   }),
 });
 
