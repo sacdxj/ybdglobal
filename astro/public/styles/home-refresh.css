@@ -19728,3 +19728,195 @@ body .content-body > ol li {
   padding: 26px 28px 28px !important;
   gap: 13px !important;
 }
+
+/* Global v64: /quality-factory/ 20-step USB Cable Production Process showcase */
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase {
+  display: grid;
+  gap: 28px;
+  margin: 0;
+  padding: 40px 44px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.05);
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px 48px;
+  align-items: end;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__title-wrap .section-label {
+  margin: 0 0 10px;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__title-wrap h2 {
+  max-width: none !important;
+  margin: 0;
+  font-size: clamp(1.75rem, 2.35vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__intro {
+  max-width: none !important;
+  margin: 0;
+  color: #475569;
+  font-size: 0.98rem;
+  line-height: 1.68;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__figure {
+  margin: 0;
+  padding: 24px 28px 18px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #edf2f7;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__media img {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__figure figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 26px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-stage:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-stage__step {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #ecfdf5;
+  color: #15803d;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-stage h3 {
+  max-width: none !important;
+  margin: 2px 0 0;
+  font-size: 1.12rem;
+  font-weight: 760;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-stage p {
+  max-width: none !important;
+  margin: 0;
+  color: #475569;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 20px 26px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #f0fdf4 0%, #f8fafc 100%);
+  border: 1px solid #d1fae5;
+}
+
+body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__cta p {
+  max-width: none !important;
+  margin: 0;
+  color: #1e293b;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+@media (max-width: 1080px) {
+  body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase {
+    padding: 28px 24px;
+  }
+  body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__head,
+  body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__stages {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase {
+    padding: 22px 18px;
+    gap: 20px;
+  }
+  body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__figure {
+    padding: 14px;
+  }
+  body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-process-showcase__media {
+    padding: 8px;
+  }
+}
