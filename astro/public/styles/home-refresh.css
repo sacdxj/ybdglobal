@@ -17574,6 +17574,11 @@ body .home-family-grid .home-family-card > img {
   background: #f2f5f8 !important;
 }
 
+body .home-family-grid .home-family-card--wide > img {
+  object-fit: contain !important;
+  background: #ffffff !important;
+}
+
 body .home-family-grid .home-family-card:nth-child(3) > img {
   object-fit: contain !important;
   background: #ffffff !important;
