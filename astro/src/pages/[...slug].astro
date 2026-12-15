@@ -59,20 +59,35 @@ if (product) {
   });
 }
 
-if (page.data.route.startsWith('/resources/') && page.data.route !== '/resources/') {
+if ((page.data.route.startsWith('/resources/') && page.data.route !== '/resources/') || page.data.pageType === 'blog-post') {
   extraSchemas.push({
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': page.data.pageType === 'blog-post' ? 'BlogPosting' : 'Article',
     headline: page.data.title,
     description: page.data.description,
     url: `${siteOrigin}${page.data.route}`,
     mainEntityOfPage: `${siteOrigin}${page.data.route}`,
-    datePublished: '2026-11-28',
-    dateModified: '2026-11-28',
+    datePublished: page.data.publishedAt || '2026-12-16',
+    dateModified: page.data.publishedAt || '2026-12-16',
     author: {
       '@type': 'Organization',
-      name: 'YBD Global Engineering & Sourcing Team',
+      name: page.data.author || 'YBD Global Engineering & Sourcing Team',
     },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Dongguan Youboda Technology Development Co., Ltd.',
+      alternateName: 'YBD Global',
+    },
+  });
+}
+
+if (page.data.pageType === 'blog-index') {
+  extraSchemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: page.data.title,
+    description: page.data.description,
+    url: `${siteOrigin}${page.data.route}`,
     publisher: {
       '@type': 'Organization',
       name: 'Dongguan Youboda Technology Development Co., Ltd.',
@@ -99,16 +114,18 @@ if (faqMatches.length > 0) {
 const isSupportPage = page.data.route.startsWith('/support/');
 const isStructuredPage =
   page.data.pageType === 'product' ||
+  page.data.pageType === 'blog-index' ||
   isSupportPage ||
   page.data.pageType.includes('collection') ||
   page.data.pageType.includes('pillar');
 
 let ContentComponent: any = null;
 const shouldRenderContentBody =
-  !isStructuredPage ||
+  (!isStructuredPage ||
   isSupportPage ||
   page.data.pageType.includes('collection') ||
-  page.data.pageType.includes('pillar');
+  page.data.pageType.includes('pillar')) &&
+  page.data.pageType !== 'blog-index';
 if (shouldRenderContentBody) {
   const rendered = await page.render();
   ContentComponent = rendered.Content;
