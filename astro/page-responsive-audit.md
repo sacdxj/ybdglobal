@@ -425,3 +425,9 @@ Any future visual issue should be recorded here with:
 - issue observed
 - fix applied
 - verification result
+
+## 2026-12-16 — homepage USB-C Chargers family card image
+
+- Replaced the homepage `USB-C Chargers` family-card image with the user-supplied white single-port USB-C wall charger. The new 1000 × 1000 PNG uses a new URL and is shown with `object-fit: contain` to preserve the full plug and port.
+- Desktop 1440 px: charger is centered and fully visible in the card. Tablet 768 px: charger is centered and fully visible. Phone 390 px: charger is visible in the stacked card. Local screenshots: `projects/ybdglobal/outputs/mini-hdmi-8k-20261214/charger-desktop-final.png`, `charger-tablet-final.png`, and `charger-phone-final.png`.
+- Local `npm run build`: Astro check 0 errors, 0 warnings, 0 hints; 88 pages built. Public readback after deployment is still required.

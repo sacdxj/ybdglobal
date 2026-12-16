@@ -17584,6 +17584,11 @@ body .home-family-grid .home-family-card:nth-child(3) > img {
   background: #ffffff !important;
 }
 
+body .home-family-grid .home-family-card:nth-child(4) > img {
+  object-fit: contain !important;
+  background: #ffffff !important;
+}
+
 body .home-buying-board__cards article > img {
   width: 100% !important;
   height: 260px !important;
