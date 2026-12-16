@@ -431,3 +431,9 @@ Any future visual issue should be recorded here with:
 - Replaced the homepage `USB-C Chargers` family-card image with the user-supplied white single-port USB-C wall charger. The new 1000 × 1000 PNG uses a new URL and is shown with `object-fit: contain` to preserve the full plug and port.
 - Desktop 1440 px: charger is centered and fully visible in the card. Tablet 768 px: charger is centered and fully visible. Phone 390 px: charger is visible in the stacked card. Local screenshots: `projects/ybdglobal/outputs/mini-hdmi-8k-20261214/charger-desktop-final.png`, `charger-tablet-final.png`, and `charger-phone-final.png`.
 - Local `npm run build`: Astro check 0 errors, 0 warnings, 0 hints; 88 pages built. Public readback after deployment is still required.
+
+## 2026-12-16 — homepage HDMI Cables family card image
+
+- Replaced the homepage `HDMI Cables` card image with the user-supplied pair of HDMI male connectors. The 800 × 800 PNG has a new asset URL; the card uses `object-fit: contain` to show both plugs and their cable leads without clipping.
+- Desktop 1440 px, tablet 768 px and phone 390 px local previews show the two connectors fully visible with card text unobstructed. Screenshots: `projects/ybdglobal/outputs/home-hdmi-card-20261216/desktop.png`, `tablet.png`, `phone.png`.
+- Local `npm run build`: Astro check 0 errors, 0 warnings, 0 hints; 88 pages built. Public readback follows deployment.
