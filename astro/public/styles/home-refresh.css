@@ -229,7 +229,7 @@ body:has(.intent-bar--home) main > .page-hero:first-child {
   background:
     linear-gradient(96deg, rgba(12, 17, 22, 0.94) 0%, rgba(12, 17, 22, 0.84) 44%, rgba(12, 17, 22, 0.28) 70%, rgba(12, 17, 22, 0.34) 100%),
     linear-gradient(180deg, rgba(12, 17, 22, 0.22) 0%, rgba(12, 17, 22, 0.06) 45%, rgba(12, 17, 22, 0.38) 100%),
-    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
+    url('/images/brand-visuals/home/workstation-hero-clean.webp') center bottom / cover no-repeat !important;
   background-color: var(--ybd-dark);
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 340px);
   gap: clamp(32px, 5vw, 80px);
@@ -17614,7 +17614,7 @@ body:has(.intent-bar--home) main > .page-hero:first-child {
   background:
     linear-gradient(96deg, rgba(12, 17, 22, 0.90) 0%, rgba(12, 17, 22, 0.72) 38%, rgba(12, 17, 22, 0.08) 66%, rgba(12, 17, 22, 0.14) 100%),
     linear-gradient(180deg, rgba(12, 17, 22, 0.16) 0%, rgba(12, 17, 22, 0.02) 48%, rgba(12, 17, 22, 0.30) 100%),
-    url('/images/brand-visuals/home/ybd-global-b2b-connectivity-hero.webp') center right / cover no-repeat !important;
+    url('/images/brand-visuals/home/workstation-hero-clean.webp') center bottom / cover no-repeat !important;
 }
 
 body:has(.page-hero--directory) .page-hero.page-hero--directory {
