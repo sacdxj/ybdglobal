@@ -19938,6 +19938,6 @@ body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-proce
 }
 
 /* Keep the complete docking hub in view on the homepage hero. */
-body:has(.intent-bar--home) main > .page-hero:first-child {
+body:has(.intent-bar--home) main > section.page-hero[style*="--hero-image"]:first-child:not(.page-hero--product):not(:has(.quality-hero-image)) {
   background-position: center center, center center, center bottom !important;
 }
