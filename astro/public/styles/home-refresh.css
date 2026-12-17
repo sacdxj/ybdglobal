@@ -19936,3 +19936,8 @@ body:has(.intent-bar--quality) .content-body.quality-evidence-content .usb-proce
     padding: 8px;
   }
 }
+
+/* Keep the complete docking hub in view on the homepage hero. */
+body:has(.intent-bar--home) main > .page-hero:first-child {
+  background-position: center center, center center, center bottom !important;
+}
