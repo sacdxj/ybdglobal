@@ -1,0 +1,110 @@
+---
+import type { Product } from '../data/products';
+interface Props {products:Product[]}
+const {products}=Astro.props;
+const models=['displayport-2-1-cable','dp21-type-c-to-dp-16k-bidirectional-cable'].map(slug=>{
+  const product=products.find(p=>p.slug.endsWith('/'+slug+'/'));
+  if(!product?.images?.[0])throw new Error('Missing DisplayPort 2.1 model '+slug);
+  return product;
+});
+const directions=[
+  ['DP → DP','Record the link rate at both DisplayPort sockets.'],
+  ['USB-C → DP','Confirm video output on the USB-C source and the DisplayPort input on the monitor.'],
+  ['DP → USB-C','Confirm the USB-C display accepts video input and check how it receives power.']
+];
+const modes=[
+  ['4K 240 Hz','Check color depth and compression at 240 Hz.'],
+  ['8K 120 Hz','Record the color format and compression settings at 120 Hz.'],
+  ['16K 60 Hz','Confirm the exact pixel dimensions, compression and number of display links.']
+];
+const initial='/get-a-quote/?'+new URLSearchParams({family:'DisplayPort Cable',program:'OEM / ODM',source:'/products/displayport-cables/dp-2-1/',product:models[0].model,connection:'DP → DP · 2 m',performance:'Test target: 4K 240 Hz. '+directions[0][1]+' '+modes[0][1],evidence:'Share a test record for this direction and length with the source and display models.'});
+---
+<section class="sample-tool" id="dp-link" aria-labelledby="dp-link-title">
+  <div class="choose">
+    <p class="overline">Source to display</p>
+    <h2 id="dp-link-title">Which DisplayPort 2.1 cable fits your setup?</h2>
+    <p>Follow the arrow from the video source to the screen. Choose the mode you want tested on that cable length.</p>
+    <div class="row" role="group" aria-label="Signal direction"><b>Signal path</b>
+      <div class="options">{directions.map(([name,check],i)=><button type="button" data-direction={name} data-check={check} aria-pressed={i===0?'true':'false'}>{name}</button>)}</div>
+    </div>
+    <div class="row" role="group" aria-label="Length"><b>Length</b>
+      <div class="options">{['1 m','2 m','3 m'].map(size=><button type="button" data-length={size} aria-pressed={size==='2 m'?'true':'false'}>{size}</button>)}</div>
+    </div>
+    <div class="row" role="group" aria-label="Test target"><b>Test target</b>
+      <div class="options">{modes.map(([label,check],i)=><button type="button" data-mode={label} data-check={check} aria-pressed={i===0?'true':'false'}>{label}</button>)}</div>
+    </div>
+    <p class="foot">The modes above are test requests. Confirm support on your equipment before printing a rating.</p>
+  </div>
+  <aside aria-live="polite">
+    {models.map((m,i)=><a class="model" data-model={m.model} data-lengths={m.lengths} href={m.slug} hidden={i!==0}>
+      <img src={m.images![0].src} alt="" width="82" height="82" loading="lazy"/>
+      <span><b>{i?'Bidirectional USB-C / DP':'Full-size DP to DP'}</b><small>Listed lengths · {m.lengths}</small><em>View reference model →</em></span>
+    </a>)}
+    <p class="overline" data-status>Listed length · Mode to verify</p>
+    <h3 data-summary>DP → DP · 2 m</h3>
+    <p data-note>Test target: 4K 240 Hz. {directions[0][1]} {modes[0][1]}</p>
+    <a class="go" href={initial}>Request a test record →</a>
+  </aside>
+</section>
+<script>
+  const review=document.querySelector<HTMLElement>('#dp-link');
+  if(review){
+    const models=Array.from(review.querySelectorAll<HTMLAnchorElement>('.model'));
+    const link=review.querySelector<HTMLAnchorElement>('.go')!;
+    const status=review.querySelector<HTMLElement>('[data-status]')!;
+    review.querySelectorAll<HTMLButtonElement>('button').forEach(button=>button.addEventListener('click',()=>{
+      button.parentElement!.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      const active=(key:string)=>review.querySelector<HTMLButtonElement>('[data-'+key+'][aria-pressed=true]')!.dataset;
+      const path=active('direction'),mode=active('mode'),length=active('length').length!;
+      const selected=models[path.direction==='DP → DP'?0:1];
+      models.forEach(m=>m.hidden=m!==selected);
+      const listed=selected.dataset.lengths!.split(' / ').includes(length);
+      const summary=path.direction+' · '+length;
+      const note='Test target: '+mode.mode+'. '+path.check+' '+mode.check;
+      status.textContent=listed?'Listed length · Mode to verify':'Length not listed · Check availability';
+      status.classList.toggle('warn',!listed);
+      review.querySelector('[data-summary]')!.textContent=summary;
+      review.querySelector('[data-note]')!.textContent=note;
+      const url=new URL(link.href);
+      if(listed)url.searchParams.set('product',selected.dataset.model!);
+      else url.searchParams.delete('product');
+      url.searchParams.set('connection',summary+(listed?'':' · Length to confirm'));
+      url.searchParams.set('performance',note);
+      url.searchParams.set('evidence',listed?'Share a test record for this direction and length with the source and display models.':'Check if the requested length is available before quoting or testing.');
+      link.textContent=listed?'Request a test record →':'Ask about this length →';
+      link.href=url.href;
+    }));
+  }
+</script>
+<style>
+  #dp-link{display:grid;grid-template-columns:1.55fr 1fr;background:#fff;border:1px solid #cedfd5;border-radius:18px;overflow:hidden}
+  .choose,aside{padding:clamp(22px,2.3vw,36px)}
+  .choose{align-self:center}
+  .row{display:flex;gap:10px;align-items:center;margin:17px 0}
+  .row b{font-size:14px;flex:0 0 92px}
+  #dp-link .foot{font-size:14px;border-top:1px solid #e1ebe6;padding-top:14px}
+  aside{background:#10372d;color:white;display:flex;flex-direction:column;justify-content:center}
+  .model{display:flex;align-items:center;gap:15px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #ffffff30;color:white;text-decoration:none}
+  .model img{width:82px;height:82px;border-radius:10px;object-fit:contain;background:white}
+  .model span{display:grid;gap:4px}
+  .model small{color:#d9eae4;font-size:14px}
+  .model em{color:#a5f5c9;font-size:14px;font-style:normal;font-weight:650}
+  .model:hover em{text-decoration:underline}
+  #dp-link .overline[data-status]{color:#a5f5c9}
+  #dp-link .overline.warn[data-status]{color:#ffdc93}
+  aside h3{font-weight:730;font-size:clamp(20px,2vw,26px);color:white;margin:5px 0 8px;line-height:1.18}
+  #dp-link [data-note]{color:#e0f0e9;margin-bottom:18px}
+  #dp-link .go{background:#f4fff8;color:#10372d}
+  #dp-link .go:hover{background:#cef9e2}
+  @media(min-width:760px){
+    #dp-link + :global(.product-section .product-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    #dp-link + :global(.product-section h2){max-width:100%!important}
+  }
+  @media(min-width:1100px){
+    #dp-link + :global(.product-section .product-card){display:grid!important;grid-template-columns:39% minmax(0,1fr);align-items:center}
+    #dp-link + :global(.product-section .product-card__visual){width:100%;aspect-ratio:1}
+  }
+  @media(max-width:1000px){.row{display:grid;gap:6px}.row button{padding-inline:9px}}
+  @media(max-width:860px){#dp-link{grid-template-columns:1fr}.choose,aside{padding:18px}}
+  @media(max-width:480px){.row .options{display:grid;grid-template-columns:repeat(3,1fr)}.row .options button{padding-inline:3px;font-size:12px}.model img{width:66px;height:66px}.model{gap:10px}}
+</style>

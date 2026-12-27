@@ -1,0 +1,98 @@
+---
+import { findProductByRoute } from '../data/products';
+const item=findProductByRoute('/products/chargers/gan-25w-usb-c-wall-charger/');
+if(!item?.images?.[0]) throw new Error('Missing 25W reference charger');
+const markets=[
+  ['Germany','EU-style plug','Match the EU declaration of conformity to the model on the German retail pack.'],
+  ['US','US plug','Ask for a US plug drawing and the safety listing requested by the retailer.'],
+  ['Canada','Canadian plug','Ask which Canadian market documents cover the model and review both label languages with the importer.'],
+  ['UK','UK plug','Ask for the UK plug drawing and a report that identifies the finished UK version.'],
+  ['Australia','Australian plug','Confirm the Australian supplier details and product identification with the importer.'],
+  ['New Zealand','NZ plug','Ask the New Zealand importer to check the model and supplier details on the proposed label.']
+];
+const checks=[
+  ['Plug & label','Send a plug photo and a readable rating label for the same sample.'],
+  ['PD output','Send the voltage and current table for the USB-C port. Identify any PPS range separately.'],
+  ['Market documents','Match the model suffix, manufacturer and plug revision across the report and packaging.']
+];
+const initial='/get-a-quote/?'+new URLSearchParams({family:'Charger',program:'OEM / ODM',product:item.model,destination:markets[0][0],connection:'25W GaN · One USB-C port · EU-style plug',performance:checks[0][1],evidence:markets[0][2],source:'/resources/gan-pd-charger-oem-compliance-guide/'});
+---
+<section class="sample-tool" id="gan-documents" aria-labelledby="gan-question" data-product={item.model}>
+  <div class="lead">
+    <p class="overline">Charger basics</p>
+    <h2 id="gan-question">What is a GaN charger?</h2>
+    <p>A GaN charger uses gallium nitride transistors to convert power in a compact adapter. USB Power Delivery (PD) is how the charger and device agree on power. The wattage on the box tells you the rated limit.</p>
+  </div>
+  <div class="review">
+    <div class="select">
+      <h3>Check a 25W sample for your market</h3>
+      <p>Use the single-port PD 3.0 model as a starting point. Its product sheet shows an EU-style plug.</p>
+      <div class="field" role="group" aria-label="Destination">
+        <b>Destination</b>
+        <div class="options">{markets.map(([name,plug,ask],i)=><button type="button" data-market={name} data-plug={plug} data-ask={ask} aria-pressed={i===0?'true':'false'}>{name}</button>)}</div>
+      </div>
+      <div class="field" role="group" aria-label="First check">
+        <b>Check first</b>
+        <div class="options">{checks.map(([label,task],i)=><button type="button" data-task={task} aria-pressed={i===0?'true':'false'}>{label}</button>)}</div>
+      </div>
+      <a class="product" href={item.slug}><img src={item.images[0].src} alt="" width="52" height="52" loading="lazy"/>View the 25W reference model →</a>
+    </div>
+    <aside aria-live="polite">
+      <p class="overline">Supplier checklist</p>
+      <h3 data-heading>Germany · EU-style plug</h3>
+      <p data-state>Listed plug style. Verify the exact model for this market.</p>
+      <ol><li data-check>{checks[0][1]}</li><li data-evidence>{markets[0][2]}</li></ol>
+      <a class="go" href={initial}>Request sample documents →</a>
+    </aside>
+  </div>
+</section>
+<script>
+  const guide=document.querySelector<HTMLElement>('#gan-documents');
+  if(guide){
+    const link=guide.querySelector<HTMLAnchorElement>('.go')!;
+    const state=guide.querySelector<HTMLElement>('[data-state]')!;
+    guide.querySelectorAll<HTMLButtonElement>('button').forEach(button=>button.addEventListener('click',()=>{
+      button.parentElement!.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      const market=guide.querySelector<HTMLButtonElement>('[data-market][aria-pressed=true]')!;
+      const task=guide.querySelector<HTMLButtonElement>('[data-task][aria-pressed=true]')!.dataset.task!;
+      const {market:country,plug,ask}=market.dataset;
+      const listed=plug==='EU-style plug';
+      guide.querySelector('[data-heading]')!.textContent=country+' · '+plug;
+      state.textContent=listed?'Listed plug style. Verify the exact model for this market.':'Plug variant to confirm. Ask for a matching model before ordering.';
+      state.classList.toggle('check',!listed);
+      guide.querySelector('[data-check]')!.textContent=task;
+      guide.querySelector('[data-evidence]')!.textContent=ask!;
+      const url=new URL(link.href);
+      url.searchParams.set('destination',country!);
+      url.searchParams.set('connection','25W GaN · One USB-C port · '+plug+(listed?'':' to confirm'));
+      url.searchParams.set('performance',task);
+      url.searchParams.set('evidence',ask!);
+      if(listed)url.searchParams.set('product',guide.dataset.product!);
+      else url.searchParams.delete('product');
+      link.href=url.href;
+      link.textContent=listed?'Request sample documents →':'Check plug availability →';
+    }));
+  }
+</script>
+<style>
+  .lead{max-width:940px;margin:0 0 20px}
+  .lead p:not(.overline){font-size:17px}
+  .review{display:grid;grid-template-columns:1.5fr 1fr;border:1px solid #cedeD6;border-radius:18px;overflow:hidden;background:white}
+  .select,aside{padding:clamp(20px,2.3vw,34px)}
+  .review h3{font-weight:730;color:#102b24;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.025em;line-height:1.2;margin:0 0 10px}
+  .field{margin-top:18px}
+  .field b{display:block;font-size:14px;margin-bottom:7px}
+  .field button{padding-inline:12px}
+  .product{display:inline-flex;gap:10px;align-items:center;color:#096743;margin-top:20px;font-weight:700;font-size:14px;text-decoration:none}
+  .product img{width:52px;height:52px;object-fit:contain;border:1px solid #dae8df;border-radius:9px}
+  .product:hover{text-decoration:underline}
+  aside{background:#edf7f2;display:flex;flex-direction:column;justify-content:center}
+  aside h3{margin-top:8px!important}
+  #gan-documents [data-state]{font-size:14px;color:#166844;font-weight:650}
+  #gan-documents [data-state].check{color:#8b4914}
+  ol{list-style:decimal;display:grid;gap:12px;margin:18px 0 22px;font-size:15px;line-height:1.5;padding-left:20px}
+  li{padding-left:5px}li::marker{color:#087344;font-weight:bold}
+  @media(max-width:870px){.review{grid-template-columns:1fr}}
+  @media(min-width:355px) and (max-width:600px){.field + .field .options{margin-right:38px;grid-template-columns:.9fr .9fr 1.2fr}}
+  @media(max-width:600px){.field .options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.field .options button{font-size:12px;padding-inline:3px}.select,aside{padding:17px}.lead p:not(.overline){font-size:16px}.field button{padding-inline:9px}.product{margin-top:15px}}
+</style>
