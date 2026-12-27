@@ -1,0 +1,122 @@
+---
+import type { Product } from '../data/products';
+interface Props {products:Product[]}
+const {products}=Astro.props;
+const sizes=['13 cm','25 cm','0.5 m','1 m','1.5 m','2 m'];
+const models=[
+  ['usb4-40gbps-fpc-short-data-cable-13cm','40Gbps USB4 cable','Short FPC','13 cm','Check the 13 cm fit and data rate. Display output is not listed.'],
+  ['20gbps-pd-100w-type-c-to-type-c-usb3-2-cable','Braided USB-C cable','USB 3.2','1 m|2 m','Check the host and storage device together at the requested length.'],
+  ['usb-3-2-20gbps-100w-cable','PVC USB-C cable','USB 3.2','25 cm|0.5 m|1 m|1.5 m|2 m','Confirm the jacket, conductor and shielding on the sample specification.'],
+  ['thunderbolt-5-usb-c-80gbps-240w-cable','80Gbps cable','Braided','0.5 m|1 m|1.5 m|2 m','Verify the protocol and any certification before approving a label.']
+].map(([slug,title,kind,lengths,test])=>{
+  const item=products.find(p=>p.slug.endsWith('/'+slug+'/'));
+  if(!item?.images?.[0]||!item.usbSelection?.gbps||!item.usbSelection.watts)throw new Error('Missing USB data '+slug);
+  const {gbps,watts}=item.usbSelection;
+  const href='/get-a-quote/?'+new URLSearchParams({
+    family:'USB Cable',source:'/products/usb-cables/usb4/',product:item.model,
+    connection:'USB-C to USB-C · Confirm length',performance:'Test '+gbps+' Gbps data and '+watts+'W charging separately. '+test,
+    evidence:'Request a test record for the selected length, host, device and power supply.'
+  });
+  return {item,title,kind,lengths,test,href,image:item.images[0],gbps,watts};
+});
+---
+<section id="usb-speed" class="sample-tool" aria-labelledby="speed-title">
+  <p class="overline">USB-C to USB-C</p>
+  <h2 id="speed-title">Compare data rates and cable lengths</h2>
+  <p>Choose the listed rate and the distance between your devices. Check charging power separately for each model.</p>
+  <div class="controls">
+    <div class="options" role="group" aria-label="Listed rate">
+      <strong>Data rate</strong>
+      {['','20','40','80'].map(v=><button type="button" data-rate={v} aria-pressed={v?'false':'true'}>{v?v+' Gbps':'All rates'}</button>)}
+    </div>
+    <div class="options" role="group" aria-label="Cable length">
+      <strong>Length</strong>
+      {['',...sizes].map(v=><button type="button" data-length={v} aria-pressed={v?'false':'true'}>{v||'All lengths'}</button>)}
+    </div>
+  </div>
+  <div class="result"><output aria-live="polite">4 models</output><button type="button" data-reset>Reset filters</button></div>
+  <div class="list">
+    {models.map(({item,title,kind,image,lengths,test,gbps,watts,href})=>
+      <article class="speed-row" data-speed={gbps} data-sizes={lengths}>
+        <div class="lead">
+          <a href={item.slug} aria-label={'View '+title}><img src={image.src} alt={image.alt} width="96" height="96"/></a>
+          <div><h3><a href={item.slug}>{title}</a></h3><span>{kind} · {gbps} Gbps · {watts}W</span><small>{lengths.split('|').join(' / ')}</small></div>
+        </div>
+        <div class="prices">{item.cardFacts?.filter(f=>!['Logo','Length'].includes(f.label)).map(f=><span><small>{f.label}</small><b>{f.value.replace('US$','$').replace(' / piece','/pc')}</b></span>)}</div>
+        <div class="request"><p>{test}</p><a class="go" href={href}>Request a sample →</a></div>
+      </article>)}
+  </div>
+  <div class="no-match" hidden>
+    <strong>No listed model matches both choices.</strong>
+    <p data-tip></p>
+    <a href="/get-a-quote/?family=USB%20Cable" data-review>Check a custom length →</a>
+  </div>
+  <p class="under">Prices are reference tiers. Confirm the length, quantity and unit price together. <a href="/oem/usb-cable-manufacturer/">Discuss custom branding →</a></p>
+</section>
+<script>
+  const root=document.querySelector<HTMLElement>('#usb-speed');
+  if(root){
+    const groups=root.querySelectorAll<HTMLElement>('.options');
+    const rows=root.querySelectorAll<HTMLElement>('.speed-row');
+    const set=(group:HTMLElement,button:Element)=>group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    const update=()=>{
+      const rate=root.querySelector<HTMLElement>('[data-rate][aria-pressed=true]')!.dataset.rate!;
+      const length=root.querySelector<HTMLElement>('[data-length][aria-pressed=true]')!.dataset.length!;
+      let count=0;
+      rows.forEach(row=>{
+        row.hidden=!!((rate&&rate!==row.dataset.speed)||(length&&!row.dataset.sizes!.split('|').includes(length)));
+        if(row.hidden)return;
+        count++;
+        const a=row.querySelector<HTMLAnchorElement>('.go')!;
+        const url=new URL(a.href);
+        url.searchParams.set('connection','USB-C to USB-C · '+(length||'Confirm length'));
+        a.href=url.href;
+        a.textContent='Request a '+(length?length+' ':'')+'sample →';
+      });
+      root.querySelector('output')!.textContent=[count+' model'+(count===1?'':'s'),rate&&rate+' Gbps',length].filter(Boolean).join(' · ');
+      root.querySelector<HTMLElement>('.no-match')!.hidden=count>0;
+      if(!count){
+        const options=new Set<string>();
+        rows.forEach(row=>{if(rate===row.dataset.speed)row.dataset.sizes!.split('|').forEach(s=>options.add(s));});
+        root.querySelector('[data-tip]')!.textContent='For '+rate+' Gbps, choose '+Array.from(options).join(' / ')+', or ask whether we can make and test a '+length+' sample.';
+        root.querySelector<HTMLAnchorElement>('[data-review]')!.href='/get-a-quote/?'+new URLSearchParams({
+          family:'USB Cable',source:'/products/usb-cables/usb4/',connection:'USB-C to USB-C · '+length,
+          performance:'Check feasibility only: '+rate+' Gbps at '+length+'. No matching model is listed.'
+        });
+      }
+    };
+    groups.forEach(group=>group.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{set(group,b);update();})));
+    root.querySelector('[data-reset]')!.addEventListener('click',()=>{groups.forEach(g=>set(g,g.querySelector('button')!));update();});
+  }
+</script>
+<style>
+  #usb-speed{background:white;padding:clamp(20px,2.5vw,36px);border:1px solid #d4e2dc;border-radius:16px}
+  .controls{display:flex;flex-wrap:wrap;gap:12px 34px;margin:20px 0}
+  .options strong{font-size:14px;margin-right:5px}
+  .result{background:#12362d;border-radius:9px 9px 0 0;color:white;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;font-weight:680}
+  .result button{color:#b9f6d6;font-size:14px;text-decoration:underline;text-underline-offset:3px;flex-shrink:0}
+  .speed-row{display:grid;grid-template-columns:1.4fr 1.15fr 1fr;align-items:center;gap:22px;padding:16px 10px;border-bottom:1px solid #d4e2dc}
+  .lead{display:flex;align-items:center;gap:16px}
+  .lead img{object-fit:contain;width:96px;height:96px}
+  .lead>a{flex:none}
+  .lead h3{font-size:19px;font-weight:720;line-height:1.2;margin:0 0 5px}
+  .lead a,.no-match a,.under a{color:#086345;font-weight:700;text-underline-offset:4px}
+  .lead span{font-size:14px;font-weight:650}
+  .speed-row small{display:block;color:#516c63;font-size:13px;line-height:1.5}
+  .prices{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:14px}
+  .prices span{min-width:62px}
+  #usb-speed .request p{font-size:14px;margin-bottom:8px}
+  #usb-speed .go{font-size:14px;padding:10px 12px}
+  .no-match{background:#fff7e9;padding:20px}
+  #usb-speed .no-match p{margin:6px 0}
+  #usb-speed .under{margin-top:16px;font-size:14px}
+  @media(max-width:1060px){.speed-row{grid-template-columns:1.5fr 1fr;gap:8px 20px}.request{grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:center}}
+  @media(max-width:560px){
+    #usb-speed .options{width:100%;display:grid;grid-template-columns:repeat(2,1fr)}
+    #usb-speed .options:last-child{grid-template-columns:repeat(3,1fr)}
+    #usb-speed .options strong,#usb-speed [data-length=""]{grid-column:1/-1}
+    #usb-speed .options button{padding:8px 4px}
+    #usb-speed .controls{gap:14px;margin:14px 0}
+  }
+  @media(max-width:700px){#usb-speed{padding:16px}.result{font-size:14px;padding:12px}.options strong{width:100%}.speed-row{display:block;padding:18px 2px}.request{display:block}.lead img{width:72px;height:72px}.lead{gap:10px}.lead h3{font-size:17px}.prices{background:#f1f6f3;padding:10px;margin:12px 0;border-radius:7px}.prices span{min-width:52px}}
+</style>

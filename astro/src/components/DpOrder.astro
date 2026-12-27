@@ -1,0 +1,113 @@
+---
+import type { Product } from '../data/products';
+interface Props {products:Product[]}
+const {products}=Astro.props;
+const models=[
+  ['ultra-clear-8k-dp-1-4-cable','DP 1.4','DP → DP','1|1.5|2|3|5','Check for dropouts when switching inputs or waking the display.'],
+  ['displayport-2-1-cable','DP 2.1','DP → DP','1|2|3','Request a link-rate test for this length before specifying 80 Gbps.'],
+  ['usb-c-to-dp-8k-60hz-cable','DP 1.4','USB-C → DP','','Check video output on the USB-C source and the input on the DP monitor.'],
+  ['dp21-type-c-to-dp-16k-bidirectional-cable','DP 2.1','USB-C → DP','2','Test from the USB-C source to the DisplayPort input.'],
+  ['dp21-type-c-to-dp-16k-bidirectional-cable','DP 2.1','DP → USB-C','2','Confirm video input and external power needs on the USB-C display. Test in this direction.']
+].map(([slug,version,direction,lengths,test])=>{
+  const item=products.find(p=>p.slug.endsWith('/'+slug+'/'));
+  if(!item?.images?.[0])throw new Error('Missing DP model '+slug);
+  return {item,image:item.images[0],version,direction,lengths,test};
+});
+const tasks=[
+  ['Signal test','Record the source, monitor, resolution, refresh rate and compression settings.'],
+  ['Shell logo','Check logo placement, shell finish and clearance around the latch.'],
+  ['Retail pack','Review the signal direction, length, barcode and artwork on the pack.']
+];
+const initial='/get-a-quote/?'+new URLSearchParams({
+  family:'DisplayPort Cable',program:'OEM / ODM',source:'/oem/displayport-cable-manufacturer/',
+  product:models[0].item.model,connection:'DP → DP · DP 1.4 · 2 m',performance:models[0].test,
+  customization:tasks[0][1],evidence:'Request a sample record for the exact direction, model and length.'
+});
+---
+<section class="sample-tool" id="dp-order" aria-labelledby="dp-brief">
+  <div class="plan">
+    <p class="overline">DisplayPort OEM</p>
+    <h2 id="dp-brief">Plan a DisplayPort cable sample</h2>
+    <p>Start at the computer and follow the arrow to the display. Choose a length and the first detail you want to check.</p>
+    <div class="options routes" role="group" aria-label="Source to display">
+      {models.map((m,i)=><button type="button" data-path={m.direction} data-version={m.version} data-lengths={m.lengths} data-model={m.item.model} data-test={m.test} aria-pressed={i===0?'true':'false'}>
+        {m.direction}<small>{m.version}</small>
+      </button>)}
+    </div>
+    <div class="options" role="group" aria-label="Requested length">
+      <strong>Length</strong>
+      {['1','1.5','2','3','5'].map(n=><button type="button" data-size={n} aria-pressed={n==='2'?'true':'false'}>{n} m</button>)}
+    </div>
+    <div class="options" role="group" aria-label="Sample priority">
+      <strong>First check</strong>
+      {tasks.map(([text,task],i)=><button type="button" data-task={task} aria-pressed={i===0?'true':'false'}>{text}</button>)}
+    </div>
+    <a class="more" href="/products/displayport-cables/">Compare all four DisplayPort models →</a>
+  </div>
+  <aside aria-live="polite">
+    <p class="overline">Reference model</p>
+    {models.map(({item,image,version,direction,lengths},i)=><a class="model" href={item.slug} hidden={i!==0}>
+      <img width="108" height="108" src={image.src} alt={image.alt}/>
+      <span><b>{direction} · {version}</b><small>{lengths?'Listed lengths · '+lengths.split('|').join(' / ')+' m':'Length to confirm'}</small><em>View model →</em></span>
+    </a>)}
+    <strong data-summary>2 m · Signal test</strong>
+    <p data-note>{models[0].test} {tasks[0][1]}</p>
+    <a class="go" href={initial}>Review sample request →</a>
+  </aside>
+</section>
+<script>
+  const root=document.querySelector<HTMLElement>('#dp-order');
+  if(root){
+    const link=root.querySelector<HTMLAnchorElement>('.go')!;
+    const url=new URL(link.href);
+    const active=(key:string)=>root.querySelector<HTMLButtonElement>('[data-'+key+'][aria-pressed=true]')!;
+    const paths=Array.from(root.querySelectorAll('[data-path]'));
+    root.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+      btn.parentElement!.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
+      const path=active('path'),size=active('size'),priority=active('task');
+      const m=path.dataset;
+      const listed=m.lengths!.split('|').includes(size.dataset.size!);
+      root.querySelectorAll<HTMLElement>('.model').forEach((el,i)=>el.hidden=paths[i]!==path);
+      const check=(listed?'':size.textContent+' is not listed. Check length availability first. ')+m.test;
+      const note=root.querySelector<HTMLElement>('[data-note]')!;
+      root.querySelector('[data-summary]')!.textContent=size.textContent+' · '+priority.textContent;
+      note.textContent=check+' '+priority.dataset.task;
+      note.classList.toggle('verify',!listed);
+      if(listed)url.searchParams.set('product',m.model!);
+      else url.searchParams.delete('product');
+      url.searchParams.set('connection',[m.path,m.version,size.textContent].join(' · '));
+      url.searchParams.set('performance',check);
+      url.searchParams.set('customization',priority.dataset.task!);
+      link.textContent=listed?'Review sample request →':'Check length availability →';
+      link.href=url.href;
+    }));
+  }
+</script>
+<style>
+  #dp-order{display:grid;grid-template-columns:1.5fr minmax(320px,1fr);align-items:center;gap:clamp(24px,3.5vw,54px);padding:clamp(22px,2.4vw,36px);background:white;border:1px solid #d4e2dc;border-radius:16px}
+  .plan>p:not(.overline){margin-bottom:20px;max-width:66ch}
+  .options{padding:13px 0;border-top:1px solid #dce7e2}
+  .options strong{font-size:14px;min-width:96px}
+  .more{display:inline-block;margin-top:8px;color:#076642;font-size:14px;font-weight:680;text-underline-offset:4px}
+  aside{background:#12362d;color:white;align-self:stretch;border-radius:13px;display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,2vw,30px)}
+  #dp-order aside .overline,.model em{color:#a3f3cd}
+  .model{display:flex;align-items:center;gap:20px;text-decoration:none;color:white;margin:14px 0 18px;padding-bottom:18px;border-bottom:1px solid #426559}
+  .model img{object-fit:contain;flex:none;background:white;border-radius:10px;width:108px;height:108px}
+  .model b{font-size:20px;line-height:1.25;color:white}
+  .model small,.model em{display:block;margin-top:4px;font-size:14px}
+  .model small{color:#eaf6f1}
+  .model em{font-style:normal;font-weight:700}
+  aside strong{font-size:17px;color:white}
+  #dp-order [data-note]{color:#e1eee8;font-size:14px;margin:6px 0 18px}
+  #dp-order .verify[data-note]{color:#ffe1a3}
+  #dp-order .go{background:#f0fff8;color:#0a5136}
+  #dp-order .go:hover{background:#c7f9df}
+  @media(max-width:1150px){.options strong{width:100%}.model img{width:80px;height:80px}}
+  @media(max-width:850px){#dp-order{grid-template-columns:1fr;gap:20px;padding:17px}.model{gap:12px}.model b{font-size:17px}}
+  @media(max-width:420px){.model img{width:64px;height:64px}.model small{font-size:12px}.options button{padding-inline:10px}}
+  #dp-order .routes{display:grid;grid-template-columns:repeat(5,1fr)}
+  #dp-order .routes button{padding-inline:5px;font-size:13px}
+  .routes small{display:block;font-weight:500;margin-top:3px;font-size:12px}
+  @media(max-width:1200px){#dp-order .routes{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:540px){#dp-order .routes{grid-template-columns:1fr 1fr}.routes button:last-child{grid-column:1/-1}}
+</style>
