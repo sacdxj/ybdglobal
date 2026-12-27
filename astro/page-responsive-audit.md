@@ -462,3 +462,7 @@ Production QA, 2026-12-27. Keep the existing Hub and DisplayPort hero artwork wh
 ## 2026-12-27 — Charger and GaN local review
 
 Local Chrome checks only, /products/chargers/ and /products/chargers/gan/ at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 px. No horizontal overflow or broken main images. Verified 320 charger filter combinations including P150 exclusions and 7 quote paths at both 390 and 1440 px. No submissions, physical device checks or deployment. Evidence in ybdglobal/outputs/charger-gan-local-20261227.
+
+## 2026-12-27 — HDMI category and OEM local review
+
+Local Chrome checks only, /products/hdmi-cables/ and /oem/hdmi-cable-manufacturer/ at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 px. No horizontal overflow or broken main images. Verified 72 HDMI filter combinations, 45 OEM configurations and 6 quote paths at both 390 and 1440 px. No submissions, physical device checks or deployment. Evidence in ybdglobal/outputs/hdmi-local-20261227.

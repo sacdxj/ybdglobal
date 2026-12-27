@@ -4,13 +4,18 @@ import type { Product } from '../data/products';
 interface Props { products: Product[]; hub: boolean; sourceRoute: string }
 const {products, hub, sourceRoute} = Astro.props;
 const charger = sourceRoute === '/products/chargers/';
-const finderId = charger ? 'charger-finder' : hub ? 'hub-finder' : 'dp-finder';
+const hdmi = sourceRoute === '/products/hdmi-cables/';
+const finderId = hdmi ? 'hdmi-finder' : charger ? 'charger-finder' : hub ? 'hub-finder' : 'dp-finder';
 const quote = '/get-a-quote/?' + new URLSearchParams({
-  family:charger ? 'Charger' : hub ? 'Hub / Dock' : 'DisplayPort Cable',
+  family:hdmi ? 'HDMI Cable' : charger ? 'Charger' : hub ? 'Hub / Dock' : 'DisplayPort Cable',
   source:sourceRoute,
   requirement:charger ? 'Please verify the plug, output profiles and power split for the requested configuration.' : hub ? 'Please verify the selected ports under simultaneous use.' : 'Please verify signal direction, cable length and display timing.'
 });
-const groups = charger ? [
+const groups = hdmi ? [
+  {label:'Source port',multi:false,choices:[['','Any source'],['full','HDMI'],['mini','Mini HDMI'],['usb','USB-C']]},
+  {label:'Display end',multi:false,choices:[['','Both types'],['plug','HDMI plug'],['socket','HDMI socket']]},
+  {label:'Listed mode',multi:false,choices:[['','All modes'],['k30','4K 30 Hz'],['k60','4K 60 Hz'],['k120','4K 120 Hz'],['k240','4K 240 Hz'],['u60','8K 60 Hz']]}
+] : charger ? [
   {label:'Output type',multi:false,choices:[['','All models'],['single','Single USB-C'],['dual','USB-A + USB-C'],['wireless','Wireless']]},
   {label:'Wall charger',multi:false,choices:[['','Any wattage'],['w20','20W'],['w25','25W'],['w45','45W']]},
   {label:'Features',multi:true,choices:[['pd','USB PD'],['gan','GaN']]},
@@ -25,7 +30,14 @@ const groups = charger ? [
 ];
 // Only include combinations listed for the individual model. A higher rate does not imply a tested lower mode.
 // P150 has two port configurations and conflicting output data. S5's USB-C is an input.
-const models = charger ? [
+const models = hdmi ? [
+  ['4k-hdmi-v2-0-cable','HDMI 2.0 cable','full plug k60','HDMI → HDMI plug','4K 60 Hz','1–30 m','Check the exact length'],
+  ['ultra-clear-8k-hdmi-2-1-cable','Ultra-Clear 2.1','full plug k120 k240 u60','HDMI → HDMI plug','4K 120 / 240 Hz · 8K 60 Hz','1–5 m','Confirm display settings'],
+  ['high-quality-8k-uhd-hdmi-2-1-cable','Braided HDMI cable','full plug k120 u60','HDMI → HDMI plug','4K 120 Hz · 8K 60 Hz','1–5 m','Verify jacket and timing'],
+  ['4k-30hz-usb-c-to-hdmi-adapter','USB-C adapter','usb socket k30','USB-C → HDMI socket','4K 30 Hz','0.15 m','USB-C video output required'],
+  ['mini-hdmi-male-to-hdmi-male-8k-cable','Mini HDMI cable','mini plug k240 u60','Mini → HDMI plug','4K 240 Hz · 8K 60 Hz','1 or 2 m','Verify camera output'],
+  ['mini-hdmi-male-to-hdmi-female-8k-adapter','Mini HDMI adapter','mini socket k240 u60','Mini → HDMI socket','4K 240 Hz · 8K 60 Hz','0.2 m','Check the added cable']
+] : charger ? [
   ['20w-usb-c-fast-wall-adapter','20W Type-C charger','single w20 pd us eu uk','1 × USB-C','20W PD','US / EU / UK','Check device profile'],
   ['gan-25w-usb-c-wall-charger','25W GaN charger','single w25 pd gan eu','1 × USB-C','25W PD 3.0','EU shown','Verify plug and profile'],
   ['45w-pd-usb-c-wall-charger','45W charger · USB-C','single w45 pd us eu uk au','1 × USB-C','45W PD','US / EU / UK / AU','With or without cable'],
@@ -47,11 +59,11 @@ const entries = models.map(([slug,label,tags,...specs])=>{
   if (!item) throw new Error('Missing product for comparison: ' + slug);
   return {item,label,tags,specs};
 });
-const headings = charger ? ['Output type','Listed power','Plug / input','Check before order'] : hub ? ['Host plug','Video','Other ports','USB-C port'] : ['Signal path','4K mode','8K mode','Before ordering'];
+const headings = hdmi ? ['Connector path','Listed modes','Lengths','Before ordering'] : charger ? ['Output type','Listed power','Plug / input','Check before order'] : hub ? ['Host plug','Video','Other ports','USB-C port'] : ['Signal path','4K mode','8K mode','Before ordering'];
 ---
 <div id={finderId} class="chooser" data-chooser>
   <div class="intro">
-    <h2>{charger ? 'Find a USB-C wall charger' : hub ? 'Find a USB-C multiport hub' : 'Compare DisplayPort cables'}</h2>
+    <h2>{hdmi ? 'Which HDMI cable fits your setup?' : charger ? 'Find a USB-C wall charger' : hub ? 'Find a USB-C multiport hub' : 'Compare DisplayPort cables'}</h2>
     <div class="actions"><a href="#matched-models">View <output aria-live="polite">{entries.length} models</output> ↓</a><button type="button" data-reset>Reset</button></div>
   </div>
   {groups.map(({label,multi,choices}) => (
@@ -60,9 +72,9 @@ const headings = charger ? ['Output type','Listed power','Plug / input','Check b
       <div>{choices.map(([tag,name])=><button type="button" data-option={tag} aria-pressed={tag?'false':'true'}>{name}</button>)}</div>
     </div>
   ))}
-  <p class="hint">{charger ? 'Power filters use listed wall charger ratings. P150 output needs confirmation. The S5 uses USB-C for input.' : hub ? 'Choose all the ports you need together. A match shows listed ports. Verify simultaneous use with your laptop and peripherals.' : 'Start with the computer output, then the monitor input. Mode filters show only timings listed for each cable.'}</p>
+  <p class="hint">{hdmi ? 'A plug connects directly to the display. A socket needs a separate HDMI cable. Modes come from model listings and images. Check the exact length and devices with a sample.' : charger ? 'Power filters use listed wall charger ratings. P150 output needs confirmation. The S5 uses USB-C for input.' : hub ? 'Choose all the ports you need together. A match shows listed ports. Verify simultaneous use with your laptop and peripherals.' : 'Start with the computer output, then the monitor input. Mode filters show only timings listed for each cable.'}</p>
   <table>
-    <caption>{charger?'Charger comparison by power, port and plug':hub?'USB-C hub port comparison':'DisplayPort cable comparison by direction and refresh rate'}</caption>
+    <caption>{hdmi?'HDMI cable connector and display comparison':charger?'Charger comparison by power, port and plug':hub?'USB-C hub port comparison':'DisplayPort cable comparison by direction and refresh rate'}</caption>
     <thead><tr><th scope="col">Model</th>{headings.map(t=><th scope="col">{t}</th>)}</tr></thead>
     <tbody>
       {entries.map(({item,label,tags,specs}) => (
@@ -75,8 +87,8 @@ const headings = charger ? ['Output type','Listed power','Plug / input','Check b
   </table>
   <p class="none" role="status" hidden>No listed model matches every selection. <button type="button" data-reset>Clear filters</button> or send your setup for review.</p>
   <div class="follow">
-    <a href={quote} data-check>{charger?'Check my charger requirements':hub?'Check my port combination':'Check my display setup'} →</a>
-    <a href={charger?'#charger-brief-title':hub?'#hub-brief-title':'#dp-brief-title'}>{charger?'How does the P150 share power?':hub?'Which 8-in-1 USB-C hub fits?':'Which DP video cable fits?'}</a>
+    <a href={quote} data-check>{hdmi?'Check my HDMI setup':charger?'Check my charger requirements':hub?'Check my port combination':'Check my display setup'} →</a>
+    <a href={hdmi?'#hdmi-brief-title':charger?'#charger-brief-title':hub?'#hub-brief-title':'#dp-brief-title'}>{hdmi?'Choosing a 4K HDMI cable?':charger?'How does the P150 share power?':hub?'Which 8-in-1 USB-C hub fits?':'Which DP video cable fits?'}</a>
   </div>
 </div>
 <script>
@@ -124,6 +136,7 @@ const headings = charger ? ['Output type','Listed power','Plug / input','Check b
 </script>
 <style>
   /* The finder replaces the visual summary. Keep the original collection art. */
+  :global(body:has(#hdmi-finder) .page-hero--hdmi-collection),
   :global(body:has(#charger-finder) .page-hero--charger-collection),
   :global(body:has(#hub-finder) .page-hero--hub-collection),
   :global(body:has(#dp-finder) .page-hero--dp-collection) {
@@ -167,9 +180,11 @@ const headings = charger ? ['Output type','Listed power','Plug / input','Check b
   }
   @media(max-width:720px) {
     .chooser { padding:16px; border-radius:12px; scroll-margin-top:114px }
+    :global(body:has(#hdmi-finder) .page-hero--hdmi-collection .page-hero__panel),
     :global(body:has(#charger-finder) .page-hero--charger-collection .page-hero__panel),
     :global(body:has(#hub-finder) .page-hero--hub-collection .page-hero__panel),
     :global(body:has(#dp-finder) .page-hero--dp-collection .page-hero__panel) {display:none!important}
+    :global(body:has(#hdmi-finder) .page-hero.page-hero--hdmi-collection),
     :global(body:has(#charger-finder) .page-hero.page-hero--charger-collection),
     :global(body:has(#hub-finder) .page-hero.page-hero--hub-collection),
     :global(body:has(#dp-finder) .page-hero.page-hero--dp-collection) {background-blend-mode:multiply; background-color:#829289!important}

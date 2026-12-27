@@ -10,7 +10,7 @@ const isChargerCollection=sourceRoute==='/products/chargers/';
 const isHdmiCollection=sourceRoute==='/products/hdmi-cables/';
 const isDisplayPortCollection=sourceRoute==='/products/displayport-cables/';
 const isHubCollection=sourceRoute==='/products/hubs-docking/';
-const withFinder = isHubCollection || isDisplayPortCollection || isChargerCollection;
+const withFinder = isHdmiCollection || isHubCollection || isDisplayPortCollection || isChargerCollection;
 const chargerOrder = ['20w-usb-c-fast-wall-adapter','gan-25w-usb-c-wall-charger','45w-pd-usb-c-wall-charger','jl-p150-dual-port-wall-charger','jl-s5-3-in-1-wireless-charger'];
 const chargerRank = (p:Product) => chargerOrder.indexOf(p.slug.split('/').at(-2)!);
 const needsPortCheck = (p:Product) => isChargerCollection && p.slug.endsWith('/jl-p150-dual-port-wall-charger/');
@@ -55,6 +55,7 @@ const groups = [
 ];
 const shown = isUsbCollection
   ? [...products].sort((a,b) => Number(a.usbSelection?.pair === 'adapter') - Number(b.usbSelection?.pair === 'adapter'))
+  : isHdmiCollection ? [...products].reverse()
   : isChargerCollection ? [...products].sort((a,b)=>chargerRank(a)-chargerRank(b))
   : isHubCollection ? products.filter(p=>!isExtension(p)) : products;
 
@@ -161,17 +162,20 @@ const shown = isUsbCollection
 </script>
 <style>
   .product-section--compact:has(#matched-models) { display:block !important; margin-top:22px; padding-top:0 }
+  .product-section--hdmi #matched-models { grid-template-columns:repeat(3,minmax(0,1fr)) !important }
+  @media(max-width:1000px){.product-section--hdmi #matched-models{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+  @media(max-width:650px){.product-section--hdmi #matched-models{grid-template-columns:1fr!important}}
   .product-section--charger #matched-models { grid-template-columns:repeat(auto-fill,minmax(min(100%,252px),1fr)) !important }
-  .product-section--charger #matched-models .product-card__body { padding:18px !important }
-  .product-section--charger #matched-models .product-card :is(h3,h3 a,.product-card__kicker,.mini-specs b,.mini-specs small,.product-card__body>p) {
+  :is(.product-section--charger,.product-section--hdmi) #matched-models .product-card__body { padding:18px !important }
+  :is(.product-section--charger,.product-section--hdmi) #matched-models .product-card :is(h3,h3 a,.product-card__kicker,.mini-specs b,.mini-specs small,.product-card__body>p) {
     display:block !important; white-space:normal !important; text-overflow:clip !important;
     max-height:none !important; height:auto !important; overflow:visible !important; overflow-wrap:anywhere; -webkit-line-clamp:unset !important
   }
-  .product-section--charger #matched-models .product-card .mini-specs span { height:auto!important; max-height:none!important }
+  :is(.product-section--charger,.product-section--hdmi) #matched-models .product-card .mini-specs span { height:auto!important; max-height:none!important }
   #matched-models .product-card[hidden] { display:none !important }
-  #matched-models,:global(#hub-brief-title),:global(#dp-brief-title),:global(#charger-brief-title) { scroll-margin-top:120px }
-  @media(max-width:900px){#matched-models,:global(#hub-brief-title),:global(#dp-brief-title),:global(#charger-brief-title){scroll-margin-top:215px}}
-  @media(max-width:720px){#matched-models,:global(#hub-brief-title),:global(#dp-brief-title),:global(#charger-brief-title){scroll-margin-top:114px}}
+  #matched-models,:global(#hub-brief-title),:global(#dp-brief-title),:global(#hdmi-brief-title),:global(#charger-brief-title) { scroll-margin-top:120px }
+  @media(max-width:900px){#matched-models,:global(#hub-brief-title),:global(#dp-brief-title),:global(#hdmi-brief-title),:global(#charger-brief-title){scroll-margin-top:215px}}
+  @media(max-width:720px){#matched-models,:global(#hub-brief-title),:global(#dp-brief-title),:global(#hdmi-brief-title),:global(#charger-brief-title){scroll-margin-top:114px}}
   .extension-link { margin-top:20px; color:#465a4e; line-height:1.6; font-size:.95rem }
   .extension-link a { color:#096534; font-weight:650; text-decoration:underline; text-underline-offset:3px }
   .product-section--usb .product-card .product-card__kicker { white-space:normal !important; line-height:1.45 !important; text-transform:none !important; letter-spacing:.02em !important; font-size:.82rem !important; }
