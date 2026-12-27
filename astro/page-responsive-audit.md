@@ -482,3 +482,7 @@ Local Chrome checks only, /oem/usb-hub-docking-station-manufacturer/ and /resour
 ## 2026-12-27 — GaN charger guide and DisplayPort 2.1 collection local review
 
 Local Chrome checks only, /resources/gan-pd-charger-oem-compliance-guide/ and /products/displayport-cables/dp-2-1/ at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 px. No horizontal overflow or broken main images. Verified 18 charger checklist combinations, 27 DisplayPort setups and 12 quote paths at both 390 and 1440 px. No submissions, physical device checks or deployment. Evidence in ybdglobal/outputs/gan-guide-dp21-local-20261227.
+
+## 2026-12-27 — Factory quality and wholesale assortment local review
+
+Local Chrome checks only, /quality-factory/ and /solutions/wholesalers-distributors/ at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 px. No horizontal overflow or broken main images. Verified 80 record request combinations, 567 wholesale mixes and 12 quote paths at both 390 and 1440 px. No submissions, physical device checks or deployment. Evidence in ybdglobal/outputs/quality-wholesale-local-20261227.

@@ -1,0 +1,151 @@
+---
+import type { Product } from '../data/products';
+interface Props {products:Product[]}
+const {products}=Astro.props;
+const items=[
+  ['pd-100w-usb-c-to-c-braided-cable','100W braided USB-C'],
+  ['factory-direct-60w-dual-type-c-cable','60W USB-C · 1 m'],
+  ['high-quality-8k-uhd-hdmi-2-1-cable','HDMI 2.1 braided'],
+  ['4k-hdmi-v2-0-cable','HDMI 2.0'],
+  ['justlink-8-in-1-usb-c-hub','8-in-1 USB-C hub'],
+  ['20w-usb-c-fast-wall-adapter','20W PD wall charger']
+].map(([slug,label],i)=>{
+  const item=products.find(p=>p.slug.endsWith('/'+slug+'/'));
+  const min=parseInt(item?.cardFacts?.find(f=>f.label==='MOQ')?.value||'',10);
+  if(!item?.images?.[0]||!Number.isInteger(min)||min<1)throw new Error('Missing wholesale data for '+slug);
+  return {item,label,min,image:item.images[0],qty:i===0||i===2?min:0,family:item.family==='Hub & Dock'?'Hub / Dock':item.family};
+});
+const packs=['Bulk pack','Retail box','Private label'];
+const terms=['Trial order','Monthly','Quarterly'];
+const lines=items.filter(i=>i.qty>0).map(i=>i.label+' × '+i.qty);
+const total=items.reduce((sum,i)=>sum+i.qty,0);
+const initial='/get-a-quote/?'+new URLSearchParams({program:'Wholesale assortment',source:'/solutions/wholesalers-distributors/',family:'Multiple Categories',connection:lines.join(' / '),quantity:total+' pcs total',customization:packs[0],performance:'Trial order. Quote each item separately.',evidence:'Confirm minimums, packing and lead time for each item.'});
+---
+<section class="sample-tool" id="wholesale-order" aria-labelledby="assortment-title">
+  <div class="heading">
+    <div>
+      <p class="overline">Mixed orders</p>
+      <h2 id="assortment-title">Plan a wholesale order</h2>
+      <p>Start with two example quantities or clear the list. Enter pieces per model. A zero leaves that item out.</p>
+    </div>
+    <button type="button" class="clear">Clear list</button>
+  </div>
+  <div class="mix">
+    <div class="items">
+      {items.map(r=><div class="line-item" data-label={r.label} data-model={r.item.model} data-family={r.family} data-min={r.min}>
+        <img src={r.image.src} alt="" width="56" height="56" loading="lazy"/>
+        <div><a href={r.item.slug}>{r.label}</a><small>MOQ {r.min} pcs</small></div>
+        <div class="amount">
+          <input type="number" min="0" step="1" inputmode="numeric" value={r.qty} aria-label={r.label+' quantity in pieces'}/>
+          <button type="button" aria-label={'Use listed MOQ for '+r.label}>Use MOQ</button>
+        </div>
+      </div>)}
+    </div>
+    <aside>
+      <div class="settings">
+        <label>Packaging<select data-pack>{packs.map(p=><option>{p}</option>)}</select></label>
+        <label>Reorder plan<select data-term>{terms.map(p=><option>{p}</option>)}</select></label>
+      </div>
+      <div aria-live="polite">
+        <h3 data-total>{lines.length} models · {total} pcs</h3>
+        <ul>{lines.map(l=><li>{l}</li>)}</ul>
+        <p data-warning>Quantities meet the listed minimums. Confirm packaging and terms for each item.</p>
+      </div>
+      <a class="go" href={initial}>Review quote request →</a>
+      <small>Example quantities only. Your supplier will confirm mixed packing, prices and dispatch dates.</small>
+    </aside>
+  </div>
+</section>
+<script>
+  const order=document.querySelector<HTMLElement>('#wholesale-order');
+  if(order){
+    const rows=Array.from(order.querySelectorAll<HTMLElement>('.line-item'));
+    const link=order.querySelector<HTMLAnchorElement>('.go')!;
+    const warning=order.querySelector<HTMLElement>('[data-warning]')!;
+    const pack=order.querySelector<HTMLSelectElement>('[data-pack]')!;
+    const term=order.querySelector<HTMLSelectElement>('[data-term]')!;
+    const refresh=()=>{
+      const lines:string[]=[], low:string[]=[],families=new Set<string>();
+      let total=0,invalid=false,model='';
+      for(const row of rows){
+        const input=row.querySelector('input')!;
+        const qty=Number(input.value), bad=!input.validity.valid||!Number.isSafeInteger(qty+total);
+        const below=!bad&&qty>0&&qty<Number(row.dataset.min);
+        row.classList.toggle('low',below||bad);
+        input.setAttribute('aria-invalid',String(bad));
+        if(bad){invalid=true;continue}
+        if(!qty)continue;
+        total+=qty;
+        lines.push(row.dataset.label+' × '+qty);
+        families.add(row.dataset.family!);
+        model=row.dataset.model!;
+        if(below)low.push(row.dataset.label!);
+      }
+      order.querySelector('[data-total]')!.textContent=lines.length+(lines.length===1?' model':' models')+' · '+total+' pcs';
+      order.querySelector('ul')!.replaceChildren(...lines.map(text=>{
+        const li=document.createElement('li');li.textContent=text;return li;
+      }));
+      warning.classList.toggle('attention',invalid||low.length>0);
+      warning.textContent=invalid?'Enter a valid whole number of pieces for each model.':!total?'Choose a model and enter a quantity to prepare a request.':low.length?'Below the listed MOQ: '+low.join(', ')+'. Ask about a trial quantity.':'Quantities meet the listed minimums. Confirm packaging and terms for each item.';
+      link.hidden=invalid||!total;
+      if(link.hidden){link.removeAttribute('href');return}
+      const query=new URLSearchParams({program:'Wholesale assortment',source:'/solutions/wholesalers-distributors/',family:families.size===1?[...families][0]:'Multiple Categories',connection:lines.join(' / '),quantity:total+' pcs total',customization:pack.value,performance:term.value+'. Quote each item separately.',evidence:low.length?'Confirm trial quantities for '+low.join(', ')+', packing and lead time.':'Confirm minimums, packing and lead time for each item.'});
+      if(lines.length===1)query.set('product',model);
+      link.href='/get-a-quote/?'+query;
+      link.textContent=low.length?'Ask about trial quantities →':'Review quote request →';
+    };
+    for(const row of rows){
+      const input=row.querySelector('input')!;
+      input.addEventListener('input',refresh);
+      row.querySelector('button')!.addEventListener('click',()=>{input.value=row.dataset.min!;refresh()});
+    }
+    order.querySelector('.clear')!.addEventListener('click',()=>{
+      rows.forEach(r=>r.querySelector('input')!.value='0');
+      refresh();
+    });
+    pack.addEventListener('change',refresh);
+    term.addEventListener('change',refresh);
+    refresh();
+    window.addEventListener('pageshow',refresh);
+  }
+</script>
+<style>
+  #wholesale-order{padding:clamp(18px,2.2vw,32px);background:white;border:1px solid #d4e4dc;border-radius:18px}
+  .heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+  .mix{display:grid;grid-template-columns:1.85fr minmax(336px,1fr);gap:22px}
+  .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .line-item{display:grid;grid-template-columns:54px minmax(0,1fr) 76px;gap:10px;align-items:center;padding:12px;border:1px solid #dce8e3;border-radius:12px}
+  .line-item.low{background:#fff8ed;border-color:#cf9143}
+  .line-item img{width:54px;height:56px;object-fit:contain;background:white;border-radius:6px}
+  .line-item a{display:block;color:#15332b;font-size:15px;font-weight:700;line-height:1.25;text-decoration:none}
+  .line-item a:hover{text-decoration:underline}
+  .line-item small,aside small{display:block;font-size:13px;color:#50665f;margin-top:5px}
+  .amount{display:flex;flex-direction:column;align-items:stretch}
+  #wholesale-order :is(input,select){font:inherit;font-size:15px;min-height:40px;width:100%;border:1px solid #a9c3b9;color:#102d23;border-radius:7px;padding:6px;background:white}
+  #wholesale-order input{text-align:center;font-weight:700;font-size:16px}
+  #wholesale-order :is(select,input):focus-visible{outline:3px solid #e69814;outline-offset:1px}
+  button{cursor:pointer;background:none;color:#096c45;border:0;font:inherit;font-weight:700;font-size:13px;padding:6px 0}
+  button:hover{text-decoration:underline}
+  .clear{border:1px solid #bed4cb;border-radius:8px;white-space:nowrap;padding:9px 14px}
+  aside{padding:21px;display:flex;flex-direction:column;justify-content:center;border-radius:12px;background:#edf7f2}
+  .settings{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  label{font-size:13px;font-weight:700}select{margin-top:6px}
+  h3{font-size:23px;font-weight:750;color:#13382c;margin:17px 0 6px;line-height:1.2}
+  ul{list-style:disc;padding-left:18px;font-size:14px;line-height:1.5;margin:0}
+  #wholesale-order [data-warning]{font-size:14px;margin:10px 0 16px}
+  #wholesale-order .attention{color:#8a4306;font-weight:650}
+  aside small{margin-top:12px;line-height:1.4}
+  @media(max-width:1110px){.mix{grid-template-columns:1fr}.line-item{min-height:100px}}
+  @media(max-width:720px){
+    .items{grid-template-columns:1fr;gap:9px}.line-item{min-height:0;padding:8px 10px}
+    .heading{align-items:flex-start;flex-direction:column;margin-bottom:12px}
+    .line-item a{font-size:14px}.mix{gap:12px}aside{padding:15px}
+    #wholesale-order select{font-size:13px}
+  }
+  @media(max-width:480px){
+    .amount{grid-column:1;grid-row:1}.line-item img{grid-column:3;grid-row:1;justify-self:center}
+    .line-item{grid-template-columns:76px minmax(0,1fr) 46px}
+    .line-item img{width:44px}
+  }
+  @media(max-width:385px){.line-item{grid-template-columns:68px minmax(0,1fr) 40px;gap:7px}.line-item img{width:40px}.settings{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,113 @@
+---
+import {findProductByRoute} from '../data/products';
+const records=[
+  ['100W USB-C','USB Cable','/products/usb-cables/pd-100w-usb-c-to-c-braided-cable/',
+   'Match the conductor, connector and e-marker specification to the approved build.',
+   'Check the wiring, e-marker readout and loaded voltage drop at the ordered length.',
+   'Compare the power marking, measured length and lot code with the approved sample.'],
+  ['HDMI 2.1','HDMI Cable','/products/hdmi-cables/high-quality-8k-uhd-hdmi-2-1-cable/',
+   'Compare the conductor, shielding and connector drawing with the approved construction.',
+   'Record the source, display, cable length and video settings used for the signal check.',
+   'Match the tested length and mode to the package claim and carton label.'],
+  ['DP 2.1','DisplayPort Cable','/products/displayport-cables/displayport-2-1-cable/',
+   'Check the plug drawing, cable construction and incoming material lot.',
+   'Record the negotiated link rate, refresh rate and compression setting at the requested length.',
+   'Match the tested part number and length to the labels on the cable and carton.'],
+  ['8-in-1 hub','Hub / Dock','/products/hubs-docking/justlink-8-in-1-usb-c-hub/',
+   'Compare the controller revision, board layout and port map with the approved sample.',
+   'Check video, network and power delivery together on the named host.',
+   'Check the port markings, included items and host power statement against the approved artwork.']
+].map(([title,family,slug,...checks])=>{
+  const item=findProductByRoute(slug);
+  if(!item?.images?.[0])throw new Error('Missing reference for '+title);
+  return {title,family,item,image:item.images[0],checks};
+});
+const stages=[
+  ['Incoming','Material inspection','Ask for the receiving record, lot ID and drawing revision.'],
+  ['In process','Process check','Ask for the test method, acceptance limits and results for the sample or lot.'],
+  ['Before shipment','Final inspection','Ask for the outgoing inspection record, sample size and carton photos.'],
+  ['Certification','Document scope','Request the issuer, document number, covered models and applicable dates.']
+];
+const scope='Match the exact model, variant and destination to the scope of each document.';
+const markets=['US','Germany','UK','Australia','Other'];
+const initial='/get-a-quote/?'+new URLSearchParams({program:'Evidence review',family:records[0].family,product:records[0].item.model,source:'/quality-factory/',destination:'US',connection:'100W USB-C · In process',performance:records[0].checks[1],evidence:stages[1][2]});
+---
+<section class="sample-tool" id="quality-records" aria-labelledby="record-heading" data-scope={scope}>
+  <div class="choose">
+    <p class="overline">Factory records</p>
+    <h2 id="record-heading">Which records do you need?</h2>
+    <p>Choose a reference model and a destination. Select the point in production you want to review, or check the scope of a certificate.</p>
+    <div class="field" role="group" aria-label="Reference model"><b>Reference model</b>
+      <div class="options">{records.map((r,i)=><button type="button" data-index={i} aria-pressed={i===0?'true':'false'}>{r.title}</button>)}</div>
+    </div>
+    <div class="field" role="group" aria-label="Destination"><b>Destination</b>
+      <div class="options">{markets.map((m,i)=><button type="button" data-market={m} aria-pressed={i===0?'true':'false'}>{m}</button>)}</div>
+    </div>
+    <div class="field" role="group" aria-label="Review stage"><b>Review stage</b>
+      <div class="options">{stages.map(([name,title,ask],i)=><button type="button" data-stage={i} data-title={title} data-ask={ask} aria-pressed={i===1?'true':'false'}>{name}</button>)}</div>
+    </div>
+  </div>
+  <aside aria-live="polite">
+    {records.map((r,i)=><a href={r.item.slug} class="model" data-name={r.item.model} data-family={r.family} data-tests={JSON.stringify(r.checks)} hidden={i!==0}>
+      <img src={r.image.src} alt="" width="76" height="76" loading="lazy"/>
+      <span>{r.item.model}<em>View reference model →</em></span>
+    </a>)}
+    <p class="overline" data-place>US · Process check</p>
+    <p data-test>{records[0].checks[1]}</p>
+    <p data-ask-text>{stages[1][2]}</p>
+    <a class="go" href={initial}>Prepare a records request →</a>
+    <small>We’ll confirm which records cover your specific order.</small>
+  </aside>
+</section>
+<script>
+  const tool=document.querySelector<HTMLElement>('#quality-records');
+  if(tool){
+    const models=Array.from(tool.querySelectorAll<HTMLAnchorElement>('.model'));
+    const link=tool.querySelector<HTMLAnchorElement>('.go')!;
+    const selected=(key:string)=>tool.querySelector<HTMLButtonElement>('[data-'+key+'][aria-pressed=true]')!;
+    tool.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+      btn.parentElement!.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      const ref=selected('index'), market=selected('market').dataset.market!, step=selected('stage');
+      const model=models[Number(ref.dataset.index)], n=Number(step.dataset.stage);
+      models.forEach(a=>a.hidden=a!==model);
+      const test=n===3?tool.dataset.scope!:JSON.parse(model.dataset.tests!)[n];
+      const ask=step.dataset.ask!+(market==='Other'?' Add the destination country to the request.':'');
+      tool.querySelector('[data-place]')!.textContent=(market==='Other'?'Market to specify':market)+' · '+step.dataset.title;
+      tool.querySelector('[data-test]')!.textContent=test;
+      tool.querySelector('[data-ask-text]')!.textContent=ask;
+      const url=new URL(link.href);
+      if(market==='Other')url.searchParams.delete('destination');
+      else url.searchParams.set('destination',market);
+      url.searchParams.set('family',model.dataset.family!);
+      url.searchParams.set('product',model.dataset.name!);
+      url.searchParams.set('connection',ref.textContent+' · '+step.textContent);
+      url.searchParams.set('performance',test);
+      url.searchParams.set('evidence',ask);
+      link.href=url.href;
+    }));
+  }
+</script>
+<style>
+  #quality-records{display:grid;grid-template-columns:1.48fr 1fr;border:1px solid #d1e3db;border-radius:17px;background:#fff;overflow:hidden}
+  .choose,aside{padding:clamp(22px,2.5vw,36px)}
+  .field{margin-top:18px}.field b{display:block;font-size:14px;margin-bottom:7px}
+  .field button{padding-inline:13px}
+  aside{display:flex;flex-direction:column;justify-content:center;background:#11372e;color:white}
+  .model{display:flex;gap:15px;align-items:center;padding-bottom:18px;border-bottom:1px solid #ffffff36;margin-bottom:18px;color:white;text-decoration:none;font-size:16px;font-weight:700;line-height:1.4}
+  .model img{width:76px;height:76px;background:#fff;object-fit:contain;border-radius:9px}
+  .model em{display:block;font-style:normal;color:#adf7d3;font-size:14px;margin-top:5px}
+  .model:hover em{text-decoration:underline}
+  #quality-records [data-place]{color:#adf7d3}
+  #quality-records [data-test]{color:white;font-size:18px;font-weight:660;line-height:1.35;margin:8px 0}
+  #quality-records [data-ask-text]{color:#deefe7;margin-bottom:20px}
+  #quality-records .go{background:#effff7;color:#103d30}#quality-records .go:hover{background:#c7f8da}
+  aside small{font-size:13px;line-height:1.4;margin-top:12px;color:#c5e1d5}
+  @media(max-width:930px){#quality-records{grid-template-columns:1fr}}
+  @media(max-width:600px){
+    .choose,aside{padding:18px}.field .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .field .options button{padding-inline:4px}
+    .field[aria-label="Destination"] .options{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .field[aria-label="Review stage"] .options{margin-right:34px}
+    .model{font-size:15px}
+  }
+</style>

@@ -1,25 +1,14 @@
 ---
 title: "Factory Quality Control & Certification Scope"
-description: "Review Dongguan Youboda manufacturing workflow, lot quality control, test reports and destination-market certification scope for your selected SKU."
+description: "Choose a model and market to request material checks, production test results or outgoing inspection records. See how to match a certificate to the exact product."
 route: "/quality-factory/"
 pageType: "trust-pillar"
 audience: "Procurement, quality, compliance and supplier-audit teams"
 intent: "Factory and certification evidence validation"
 buyerStage: "Mid to Bottom"
 status: "published"
-proofStatus: "Model-specific test reports and compliance documents provided upon RFQ"
+proofStatus: "Confirm available records by model, revision, lot and market."
 ---
-
-<section class="factory-poster-preview" aria-labelledby="factory-poster-preview-title">
-  <div>
-    <p class="section-label">Product and process overview</p>
-    <h2 id="factory-poster-preview-title">Discuss the production scope your project needs.</h2>
-    <p>This overview illustrates product and customization topics. It is not a facility audit, test report or certification record. Request supporting documents for the selected model and market.</p>
-  </div>
-  <figure>
-    <img src="/images/editorial/ybd-quality-factory-hero-20260914.webp" alt="YBD Global factory and custom manufacturing poster showing cable assembly, process inspection and product range" loading="eager" />
-  </figure>
-</section>
 
 <section class="usb-process-showcase" aria-labelledby="usb-cable-process-title">
   <header class="usb-process-showcase__head">
@@ -27,7 +16,7 @@ proofStatus: "Model-specific test reports and compliance documents provided upon
       <p class="section-label">USB cable production</p>
       <h2 id="usb-cable-process-title">How a USB cable moves through production and inspection</h2>
     </div>
-    <p class="usb-process-showcase__intro">This 20-step visual shows our cable production workflow from material preparation to final packing. Exact sequence and equipment depend on the connector, electronics, construction and approved specification of the selected model.</p>
+    <p class="usb-process-showcase__intro">Follow the cable from material preparation to final packing. For <a href="/oem-odm/">OEM and ODM orders</a>, confirm which steps apply to the connector, electronics and approved construction. The diagram illustrates the process. Ask for the records tied to your own lot.</p>
   </header>
 
   <figure class="usb-process-showcase__figure">
@@ -59,7 +48,7 @@ proofStatus: "Model-specific test reports and compliance documents provided upon
   </div>
 
   <div class="usb-process-showcase__cta">
-    <p>Need model-specific process steps, QC checkpoints or lot inspection records for your build?</p>
+    <p>For USB cable testing, request the sample length, e-marker result where applicable, electrical limits and measured values. Match the lot ID to the packing record.</p>
     <a class="button button-primary" href="/get-a-quote/?program=Evidence%20review&request=USB%20cable%20process%20and%20test%20records">Request Process &amp; Test Records</a>
   </div>
 </section>
@@ -68,7 +57,7 @@ proofStatus: "Model-specific test reports and compliance documents provided upon
   <div class="evidence-map__product">
     <p class="section-label">Factory & certification</p>
     <h2 id="evidence-map-title">Evidence for the selected model.</h2>
-    <p>Factory, quality and certificate records become useful only when the model, revision, scope, market and validity match the product under review.</p>
+    <p>Trace the incoming material lot to the production test sheet and final carton label. Check that the sample revision matches the purchase order. If the model suffix differs, ask the issuer to confirm coverage.</p>
     <figure class="evidence-map__factory-photo"><img src="/images/editorial/youboda-factory-production-collage.webp" alt="Dongguan Youboda factory production collage showing cable manufacturing, assembly and inspection areas" loading="lazy" /><figcaption>Factory production reference</figcaption></figure>
   </div>
   <div class="evidence-map__records">
@@ -82,12 +71,12 @@ proofStatus: "Model-specific test reports and compliance documents provided upon
 <section class="evidence-gates" aria-labelledby="evidence-gates-title">
   <div>
     <p class="section-label">Review gates</p>
-    <h2 id="evidence-gates-title">Approve factory and certificate claims.</h2>
+    <h2 id="evidence-gates-title">Does the document cover your order?</h2>
   </div>
   <ol>
     <li><span>01</span><strong>Confirm the entity</strong><small>Who quotes, manufactures, tests and ships?</small></li>
     <li><span>02</span><strong>Match the model</strong><small>Does every record cover the selected configuration?</small></li>
-    <li><span>03</span><strong>Check certificates</strong><small>Are scope, issuer, market and validity appropriate?</small></li>
+    <li><span>03</span><strong>Check certificates</strong><small>Check the issuer, report number, market and validity dates.</small></li>
   </ol>
   <a class="button button-primary" href="/get-a-quote/?program=Evidence%20review&request=Evidence%20Pack">Request the Project Evidence Pack</a>
 </section>
@@ -98,13 +87,13 @@ proofStatus: "Model-specific test reports and compliance documents provided upon
   </figure>
   <div>
     <p class="section-label">Evidence request</p>
-    <h2 id="evidence-playbook-title">Ask for factory and certificate records after the exact risk is known.</h2>
-    <p>Factory and certification content is useful only when the record matches the selected model, market, claim and production scope.</p>
+    <h2 id="evidence-playbook-title">What should a DisplayPort cable test report include?</h2>
+    <p>Match the <a href="/products/displayport-cables/dp-2-1/#dp-link">signal direction and length</a> to the sample. Check the graphics source, monitor, refresh rate and compression settings. For a <a href="/solutions/brands-private-label/">private-label order</a>, keep the tested configuration with the approved artwork.</p>
     <div class="evidence-risk-grid">
       <a href="/get-a-quote/?program=Evidence%20review&request=Identity%20evidence"><strong>Identity</strong><small>Model, construction and revision.</small></a>
       <a href="/get-a-quote/?program=Evidence%20review&request=Performance%20evidence"><strong>Performance</strong><small>Power, data, display or charging behavior.</small></a>
       <a href="/get-a-quote/?program=Evidence%20review&request=Certification%20evidence"><strong>Certification</strong><small>Scope, issuer, validity and destination requirement.</small></a>
-      <a href="/get-a-quote/?program=Evidence%20review&request=Factory%20evidence"><strong>Factory</strong><small>Facility role, lot control and inspection record.</small></a>
+      <a href="/get-a-quote/?program=Evidence%20review&request=Factory%20evidence"><strong>Factory</strong><small>Factory role, lot ID and final inspection record.</small></a>
     </div>
     <a class="button button-primary" href="/get-a-quote/?program=Evidence%20review&request=Evidence%20Pack">Request the evidence pack</a>
   </div>
