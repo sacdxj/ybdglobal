@@ -452,3 +452,9 @@ Any future visual issue should be recorded here with:
 - Replaced the homepage `HDMI Cables` card image with the user-supplied pair of HDMI male connectors. The 800 × 800 PNG has a new asset URL; the card uses `object-fit: contain` to show both plugs and their cable leads without clipping.
 - Desktop 1440 px, tablet 768 px and phone 390 px local previews show the two connectors fully visible with card text unobstructed. Screenshots: `projects/ybdglobal/outputs/home-hdmi-card-20261216/desktop.png`, `tablet.png`, `phone.png`.
 - Local `npm run build`: Astro check 0 errors, 0 warnings, 0 hints; 88 pages built. Public readback follows deployment.
+
+## 2026-12-27 — Hub and DisplayPort local review
+
+Local only, no publication. Checked two collection pages in Chrome at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 px. No horizontal overflow or failed main images in the tested states. Validated all 192 port and 60 display combinations at 390 and 1440 px, including no matches, reset, card visibility and quote prefill. No form sent. See ../widths.json and ../test-finder.log. No physical device tests.
+
+Production QA, 2026-12-27. Keep the existing Hub and DisplayPort hero artwork when the finder replaces the old visual summary. Compare the resolved hero image at each viewport.

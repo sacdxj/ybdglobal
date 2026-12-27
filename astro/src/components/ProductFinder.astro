@@ -1,0 +1,168 @@
+---
+import type { Product } from '../data/products';
+
+interface Props { products: Product[]; hub: boolean; sourceRoute: string }
+const {products, hub, sourceRoute} = Astro.props;
+const finderId = hub ? 'hub-finder' : 'dp-finder';
+const quote = '/get-a-quote/?' + new URLSearchParams({
+  family:hub ? 'Hub / Dock' : 'DisplayPort Cable',
+  source:sourceRoute,
+  requirement:hub ? 'Please verify the selected ports under simultaneous use.' : 'Please verify signal direction, cable length and display timing.'
+});
+const groups = hub ? [
+  {label:'Computer',multi:false,choices:[['','Any port'],['c','USB-C'],['a','USB-A']]},
+  {label:'Ports needed',multi:true,choices:[['hdmi','HDMI'],['lan','Ethernet (RJ45)'],['pd','PD charging'],['cards','SD / TF'],['vga','VGA'],['audio','3.5 mm audio']]}
+] : [
+  {label:'Signal path',multi:false,choices:[['','All paths'],['dp','DP → DP'],['cd','USB-C → DP'],['dc','DP → USB-C']]},
+  {label:'Version',multi:false,choices:[['','All versions'],['v14','DP 1.4'],['v21','DP 2.1']]},
+  {label:'Listed mode',multi:false,choices:[['','All modes'],['h144','4K 144 Hz'],['h240','4K 240 Hz'],['k60','8K 60 Hz'],['k120','8K 120 Hz']]}
+];
+// Only include combinations listed for the individual model. A higher rate does not imply a tested lower mode.
+const models = hub ? [
+  ['dual-head-8-in-1-aluminium-hub','8-in-1 · Dual head','c a cards audio','USB-C or USB-A','Not listed','SD / TF, audio','Data only'],
+  ['justlink-8-in-1-usb-c-hub','8-in-1 · YBD','c hdmi lan pd cards','USB-C','HDMI','RJ45, SD / TF','PD charging'],
+  ['10-in-1-type-c-hub','10-in-1','c hdmi lan pd cards vga audio','USB-C','HDMI, VGA','RJ45, SD / TF, audio','PD charging'],
+  ['jl-cx11-11-in-1-usb-c-hub','11-in-1 · CX11','c hdmi lan pd cards vga','USB-C','HDMI, VGA','RJ45, SD / TF','PD charging']
+] : [
+  ['usb-c-to-dp-8k-60hz-cable','USB-C to DP · 1.4','cd v14 h144 k60','USB-C → DP','4K 144 Hz','8K 60 Hz','Check video output'],
+  ['ultra-clear-8k-dp-1-4-cable','DP to DP · 1.4','dp v14 h240 k60','DP → DP','4K 240 Hz','8K 60 Hz','Check cable length'],
+  ['dp21-type-c-to-dp-16k-bidirectional-cable','USB-C ↔ DP · 2.1','cd dc v21 k60 k120','USB-C ↔ DP','Confirm timing','8K 60 / 120 Hz','Check both directions'],
+  ['displayport-2-1-cable','DP to DP · 2.1','dp v21','DP → DP','Confirm timing','Confirm timing','Verify at chosen length']
+];
+const entries = models.map(([slug,label,tags,...specs])=>{
+  const item = products.find(p=>p.slug === sourceRoute + slug + '/');
+  if (!item) throw new Error('Missing product for comparison: ' + slug);
+  return {item,label,tags,specs};
+});
+const headings = hub ? ['Host plug','Video','Other ports','USB-C port'] : ['Signal path','4K mode','8K mode','Before ordering'];
+---
+<div id={finderId} class="chooser" data-chooser>
+  <div class="intro">
+    <h2>{hub ? 'Find a USB-C multiport hub' : 'Compare DisplayPort cables'}</h2>
+    <div class="actions"><a href="#matched-models">View <output aria-live="polite">4 models</output> ↓</a><button type="button" data-reset>Reset</button></div>
+  </div>
+  {groups.map(({label,multi,choices}) => (
+    <div class="choices" role="group" aria-label={label} data-multi={String(multi)}>
+      <span>{label}</span>
+      <div>{choices.map(([tag,name])=><button type="button" data-option={tag} aria-pressed={tag?'false':'true'}>{name}</button>)}</div>
+    </div>
+  ))}
+  <p class="hint">{hub ? 'Choose all the ports you need together. A match shows listed ports. Verify simultaneous use with your laptop and peripherals.' : 'Start with the computer output, then the monitor input. Mode filters show only timings listed for each cable.'}</p>
+  <table>
+    <caption>{hub?'USB-C hub port comparison':'DisplayPort cable comparison by direction and refresh rate'}</caption>
+    <thead><tr><th scope="col">Model</th>{headings.map(t=><th scope="col">{t}</th>)}</tr></thead>
+    <tbody>
+      {entries.map(({item,label,tags,specs}) => (
+        <tr data-spec={tags}>
+          <th scope="row"><a href={item.slug}>{item.images?.[0]&&<img src={item.images[0].src} width="48" height="40" alt="" loading="lazy" />}<span>{label}</span></a></th>
+          {specs.map((s,i)=><td data-label={headings[i]}>{s}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="none" role="status" hidden>No listed model matches every selection. <button type="button" data-reset>Clear filters</button> or send your setup for review.</p>
+  <div class="follow">
+    <a href={quote} data-check>{hub?'Check my port combination':'Check my display setup'} →</a>
+    <a href={hub?'#hub-brief-title':'#dp-brief-title'}>{hub?'Which 8-in-1 USB-C hub fits?':'Which DP video cable fits?'}</a>
+  </div>
+</div>
+<script>
+  for (const finder of document.querySelectorAll<HTMLElement>('[data-chooser]')) {
+    const grid = finder.closest('[data-product-grid-root]')!;
+    const rows = Array.from(finder.querySelectorAll<HTMLTableRowElement>('tr[data-spec]'));
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.product-card'));
+    const controls = Array.from(finder.querySelectorAll<HTMLButtonElement>('[data-option]'));
+    const link = finder.querySelector<HTMLAnchorElement>('[data-check]')!;
+    const url = new URL(link.href);
+    function update() {
+      const selected = controls.filter(b=>b.dataset.option && b.getAttribute('aria-pressed')==='true');
+      const matches = new Set<string>();
+      for (const row of rows) {
+        const tags = row.dataset.spec!.split(' ');
+        row.hidden = !selected.every(b=>tags.includes(b.dataset.option!));
+        if (!row.hidden) matches.add(row.querySelector('a')!.pathname);
+      }
+      for (const card of cards) card.hidden = !matches.has(card.querySelector<HTMLAnchorElement>('h3 a')!.pathname);
+      finder.querySelector('table')!.hidden = !matches.size;
+      finder.querySelector<HTMLElement>('.none')!.hidden = !!matches.size;
+      finder.querySelector('output')!.textContent = matches.size + (matches.size === 1 ? ' model' : ' models');
+      finder.querySelector<HTMLAnchorElement>('.actions a')!.hidden = !matches.size;
+      if (selected.length) url.searchParams.set('connection',selected.map(b=>b.textContent).join(' + '));
+      else url.searchParams.delete('connection');
+      link.href = url.href;
+    }
+    controls.forEach(b=>b.addEventListener('click',()=>{
+      const group=b.closest<HTMLElement>('[data-multi]')!;
+      if (group.dataset.multi==='true') b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
+      else group.querySelectorAll('button').forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
+      update();
+    }));
+    finder.querySelectorAll('button[data-reset]').forEach(reset=>reset.addEventListener('click',()=>{
+      controls.forEach(b=>b.setAttribute('aria-pressed',String(!b.dataset.option)));
+      update();
+      if (reset.closest('.none')) controls[0].focus();
+    }));
+  }
+</script>
+<style>
+  /* The finder replaces the visual summary. Keep the original collection art. */
+  :global(body:has(#hub-finder) .page-hero--hub-collection),
+  :global(body:has(#dp-finder) .page-hero--dp-collection) {
+    background-image:linear-gradient(96deg,rgba(12,17,22,.9),rgba(12,17,22,.72) 38%,rgba(12,17,22,.08) 66%,rgba(12,17,22,.14)),
+                     linear-gradient(180deg,rgba(12,17,22,.16),rgba(12,17,22,.02) 48%,rgba(12,17,22,.3)),var(--hero-image) !important;
+  }
+  .chooser { background:#fff; padding:24px 28px 18px; border:1px solid #d8e2dc; border-radius:16px; margin:0 0 24px; color:#142f22; text-align:left; scroll-margin-top:120px }
+  .intro,.actions,.choices,.choices div,.follow { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+  .intro,.follow { justify-content:space-between }
+  .chooser .intro h2 { font-size:clamp(1.35rem,2.2vw,1.78rem); font-weight:730; color:#14271c; line-height:1.2; letter-spacing:-.035em; margin:0; max-width:none }
+  .intro { margin-bottom:14px }
+  .chooser a,.chooser button[data-reset] { color:#086431; font-size:.9rem; font-weight:650; text-underline-offset:3px }
+  .chooser a:hover,.chooser button[data-reset] { text-decoration:underline }
+  .chooser button { cursor:pointer; font:inherit; line-height:1.25 }
+  .chooser button[data-reset] { background:none; border:0; color:#456153; padding:8px; font-size:.88rem }
+  .chooser :is(button,a):focus-visible { outline:3px solid #2567c9; outline-offset:2px }
+  .choices { flex-wrap:nowrap; padding:11px 0; border-top:1px solid #e5ede7 }
+  .choices span { flex:0 0 122px; font-weight:650; font-size:.87rem; color:#40584b }
+  .choices button { padding:10px 14px; border-radius:8px; background:white; color:#193628; border:1px solid #c8d7ce; font-size:.88rem; font-weight:600; min-height:42px }
+  .choices button:hover { border-color:#11763c }
+  .choices button[aria-pressed=true] { background:#11763c; border-color:#11763c; color:white }
+  .choices[data-multi=true] button:before { content:'+'; display:inline-block; margin-right:5px; width:12px }
+  .choices[data-multi=true] button[aria-pressed=true]:before { content:'✓' }
+  .chooser p.hint,.chooser p.none { margin:4px 0 14px; font-size:.89rem; line-height:1.55; color:#445c51; max-width:none }
+  .chooser p.none { padding:14px; background:#f6f6ec }
+  .chooser table { width:100%; border-collapse:collapse; text-align:left; line-height:1.4; margin:0 }
+  .chooser caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .chooser th,.chooser td { text-align:left; padding:8px 12px; border-bottom:1px solid #e4ece6; font-size:.88rem; vertical-align:middle }
+  .chooser thead th { font-weight:650; background:#eef5f0; color:#375346; font-size:.8rem }
+  .chooser tbody a { display:flex; align-items:center; gap:10px; font-weight:660 }
+  .chooser tbody img { display:block; width:48px; height:40px; border-radius:4px; object-fit:contain; background:white }
+  .chooser tbody tr:hover { background:#f6faf7 }
+  .follow { padding:14px 44px 0 0 }
+  .follow a:last-child { color:#41594c; font-weight:550; text-decoration:underline }
+  .chooser [hidden] { display:none!important }
+  @media(max-width:900px) {
+    .chooser { scroll-margin-top:215px; padding:18px }
+    .chooser td,.chooser th { padding:8px 6px }
+  }
+  @media(max-width:720px) {
+    .chooser { padding:16px; border-radius:12px; scroll-margin-top:114px }
+    :global(body:has(#hub-finder) .page-hero--hub-collection .page-hero__panel),
+    :global(body:has(#dp-finder) .page-hero--dp-collection .page-hero__panel) {display:none!important}
+    :global(body:has(#hub-finder) .page-hero.page-hero--hub-collection),
+    :global(body:has(#dp-finder) .page-hero.page-hero--dp-collection) {background-blend-mode:multiply; background-color:#829289!important}
+    .intro { gap:3px; margin:0 0 6px }
+    .actions { width:100%; justify-content:space-between }
+    .choices { display:block; padding:9px 0 }
+    .choices span { display:block; margin:0 0 6px }
+    .choices div { gap:6px }
+    .choices button { font-size:.82rem; padding:9px 10px }
+    .chooser table,.chooser tbody { display:block }
+    .chooser thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+    .chooser tbody tr { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid #dae8df; padding:6px 0 12px; gap:7px 12px }
+    .chooser tbody th,.chooser td { border:none; padding:0; display:block; font-size:.83rem }
+    .chooser tbody th { grid-column:1/-1 }
+    .chooser tbody th a { background:#f0f6f2; padding:5px 8px; border-radius:6px }
+    .chooser td:before { display:block; content:attr(data-label); font-size:.73rem; font-weight:650; color:#5c7167; margin-bottom:2px }
+    .follow a { padding:6px 0 }
+  }
+</style>
