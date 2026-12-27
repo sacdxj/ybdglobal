@@ -7,13 +7,14 @@ const quoteHref=(product:Product)=>`/get-a-quote/?program=${encodeURIComponent('
 const productHref=(product:Product)=>product.detailReady?product.slug:quoteHref(product);
 const isUsbCollection=sourceRoute==='/products/usb-cables/';
 const isChargerCollection=sourceRoute==='/products/chargers/';
+const chargerModels=isChargerCollection || sourceRoute==='/oem/usb-c-charger-manufacturer/';
 const isHdmiCollection=sourceRoute==='/products/hdmi-cables/';
 const isDisplayPortCollection=sourceRoute==='/products/displayport-cables/';
 const isHubCollection=sourceRoute==='/products/hubs-docking/';
 const withFinder = isHdmiCollection || isHubCollection || isDisplayPortCollection || isChargerCollection;
 const chargerOrder = ['20w-usb-c-fast-wall-adapter','gan-25w-usb-c-wall-charger','45w-pd-usb-c-wall-charger','jl-p150-dual-port-wall-charger','jl-s5-3-in-1-wireless-charger'];
 const chargerRank = (p:Product) => chargerOrder.indexOf(p.slug.split('/').at(-2)!);
-const needsPortCheck = (p:Product) => isChargerCollection && p.slug.endsWith('/jl-p150-dual-port-wall-charger/');
+const needsPortCheck = (p:Product) => chargerModels && p.slug.endsWith('/jl-p150-dual-port-wall-charger/');
 const isExtension = (product:Product) => product.slug.endsWith('/usb-3-2-type-a-male-to-type-c-female-10gbps-extension-cable/');
 const isCondensedCollection=isUsbCollection||isChargerCollection||isHdmiCollection||isDisplayPortCollection||isHubCollection;
 const compactFactValue=(val:string)=>val
@@ -56,7 +57,7 @@ const groups = [
 const shown = isUsbCollection
   ? [...products].sort((a,b) => Number(a.usbSelection?.pair === 'adapter') - Number(b.usbSelection?.pair === 'adapter'))
   : isHdmiCollection ? [...products].reverse()
-  : isChargerCollection ? [...products].sort((a,b)=>chargerRank(a)-chargerRank(b))
+  : chargerModels ? [...products].sort((a,b)=>chargerRank(a)-chargerRank(b))
   : isHubCollection ? products.filter(p=>!isExtension(p)) : products;
 
 ---

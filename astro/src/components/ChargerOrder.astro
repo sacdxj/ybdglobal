@@ -1,0 +1,107 @@
+---
+import type { Product } from '../data/products';
+interface Props { products: Product[] }
+const {products}=Astro.props;
+const models=[
+  ['gan-25w-usb-c-wall-charger','25W GaN','PD 3.0','EU','Confirm the PD 3.0 output table and any requested PPS range.'],
+  ['20w-usb-c-fast-wall-adapter','20W PD','USB PD','US EU UK','Confirm the voltage and current for the target device.'],
+  ['45w-pd-usb-c-wall-charger','45W PD','USB PD','US EU UK AU','Check the output profiles and confirm whether the quote includes a cable.']
+].map(([slug,title,protocol,plugs,test])=>{
+  const item=products.find(p=>p.slug.endsWith('/'+slug+'/'));
+  if(!item?.images?.[0])throw new Error('Missing charger reference '+slug);
+  return {item,image:item.images[0],title,protocol,plugs,test,moq:item.cardFacts?.find(f=>f.label==='MOQ')?.value};
+});
+const checks=[
+  ['Electrical sample','Request a rating label photo and an output test for the selected plug.'],
+  ['Logo on shell','Check logo size, print area and clearance around the rating label.'],
+  ['Retail box','Review plug artwork, model number, barcode and box contents.']
+];
+const evidence='Confirm the exact model, plug and scope of documents for the destination market.';
+const sample='/get-a-quote/?'+new URLSearchParams({
+  source:'/oem/usb-c-charger-manufacturer/',family:'Charger',program:'OEM / ODM',
+  product:models[0].item.model,connection:'EU plug · 1 USB-C output',performance:models[0].test,
+  customization:checks[0][1],evidence
+});
+---
+<section id="charger-order" class="sample-tool" aria-labelledby="charger-order-heading">
+  <div class="plan">
+    <p class="overline">USB-C charger OEM</p>
+    <h2 id="charger-order-heading">Build a wall charger sample request</h2>
+    <p>Pick a single-port adapter and a plug. Add your destination country, device model and quantity on the quote form.</p>
+    <div class="options" role="group" aria-label="Wall charger">
+      <strong>Model</strong>
+      {models.map(({item,title,plugs,test},i)=><button type="button" aria-pressed={i===0?'true':'false'} data-model={item.model} data-plugs={plugs} data-test={test}>{title}</button>)}
+    </div>
+    <div class="options" role="group" aria-label="Plug requested">
+      <strong>Plug</strong>
+      {['EU','US','UK','AU'].map((plug,i)=><button type="button" data-plug={plug} aria-pressed={i===0?'true':'false'}>{plug}</button>)}
+    </div>
+    <div class="options" role="group" aria-label="Sample priority">
+      <strong>First check</strong>
+      {checks.map(([label,task],i)=><button type="button" data-task={task} aria-pressed={i===0?'true':'false'}>{label}</button>)}
+    </div>
+    <a class="more" href="/products/chargers/#charger-finder">Compare dual-port and wireless options →</a>
+  </div>
+  <aside aria-live="polite">
+    <p class="overline">Sample brief</p>
+    {models.map(({item,image,title,plugs,protocol,moq},i)=><a class="model" href={item.slug} hidden={i!==0}>
+      <img width="108" height="108" src={image.src} alt={image.alt}/>
+      <span><b>{title} · USB-C</b><small>{protocol} · {i===0?'EU shown':plugs.split(' ').join(' / ')}</small>
+        {moq&&<small>Reference MOQ · {moq}</small>}<em>View model →</em>
+      </span>
+    </a>)}
+    <strong data-summary>25W GaN · EU · Electrical sample</strong>
+    <p data-note>{models[0].test} {checks[0][1]}</p>
+    <a class="go" href={sample}>Review sample request →</a>
+  </aside>
+</section>
+<script>
+  const root=document.querySelector<HTMLElement>('#charger-order');
+  if(root){
+    const link=root.querySelector<HTMLAnchorElement>('.go')!;
+    const url=new URL(link.href);
+    const active=(key:string)=>root.querySelector<HTMLButtonElement>('[data-'+key+'][aria-pressed=true]')!;
+    const choices=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-model]'));
+    root.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+      btn.parentElement!.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
+      const model=active('model'),plug=active('plug').dataset.plug!,check=active('task');
+      const listed=model.dataset.plugs!.split(' ').includes(plug);
+      root.querySelectorAll<HTMLElement>('.model').forEach((a,i)=>a.hidden=choices[i]!==model);
+      const request=listed ? model.dataset.test! : 'The '+plug+' plug is not listed for this model. Check availability before requesting a sample.';
+      root.querySelector('[data-summary]')!.textContent=[model.textContent,plug,check.textContent].join(' · ');
+      const note=root.querySelector<HTMLElement>('[data-note]')!;
+      note.textContent=request+' '+check.dataset.task;
+      note.classList.toggle('verify',!listed);
+      if(listed)url.searchParams.set('product',model.dataset.model!);
+      else url.searchParams.delete('product');
+      url.searchParams.set('connection',listed ? plug+' plug · 1 USB-C output' : model.textContent+' · '+plug+' plug availability only');
+      url.searchParams.set('performance',request);
+      url.searchParams.set('customization',check.dataset.task!);
+      link.textContent=listed?'Review sample request →':'Check plug availability →';
+      link.href=url.href;
+    }));
+  }
+</script>
+<style>
+  #charger-order{display:grid;grid-template-columns:1.5fr minmax(320px,1fr);align-items:center;gap:clamp(24px,3.5vw,54px);padding:clamp(22px,2.4vw,36px);background:white;border:1px solid #d4e2dc;border-radius:16px}
+  .plan>p:not(.overline){margin-bottom:20px;max-width:66ch}
+  .options{padding:13px 0;border-top:1px solid #dce7e2}
+  .options strong{font-size:14px;min-width:96px}
+  .more{display:inline-block;margin-top:8px;color:#076642;font-size:14px;font-weight:680;text-underline-offset:4px}
+  aside{background:#12362d;color:white;align-self:stretch;border-radius:13px;display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,2vw,30px)}
+  #charger-order aside .overline,.model em{color:#a3f3cd}
+  .model{display:flex;align-items:center;gap:20px;text-decoration:none;color:white;margin:14px 0 18px;padding-bottom:18px;border-bottom:1px solid #426559}
+  .model img{object-fit:contain;flex:none;background:white;border-radius:10px;width:108px;height:108px}
+  .model b{font-size:20px;line-height:1.25;color:white}
+  .model small,.model em{display:block;margin-top:4px;font-size:14px}
+  .model small{color:#eaf6f1}
+  .model em{font-style:normal;font-weight:700}
+  aside strong{font-size:17px;color:white}
+  #charger-order [data-note]{color:#e1eee8;font-size:14px;margin:6px 0 18px}
+  #charger-order .verify[data-note]{color:#ffe1a3}
+  #charger-order .go{background:#f0fff8;color:#0a5136}
+  #charger-order .go:hover{background:#c7f9df}
+  @media(max-width:1150px){.options strong{width:100%}.model img{width:80px;height:80px}}
+  @media(max-width:850px){#charger-order{grid-template-columns:1fr;gap:20px;padding:17px}.model{gap:12px}.model b{font-size:17px}}
+  @media(max-width:420px){.model img{width:64px;height:64px}.model small{font-size:12px}.options button{padding-inline:10px}}
+</style>

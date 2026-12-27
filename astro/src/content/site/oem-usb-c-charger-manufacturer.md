@@ -1,56 +1,52 @@
 ---
 title: "PD & GaN USB-C Charger Manufacturer | OEM/ODM"
-description: "China B2B OEM/ODM USB-C PD & GaN wall charger manufacturer in Dongguan. Custom 20W, 25W GaN, 45W PD adapters & 3-in-1 magnetic wireless chargers (US/EU/UK/AU)."
+description: "Choose a 20W PD, 25W GaN or 45W PD sample from our USB-C charger factory in Dongguan. Check the plug, output profile and private-label packaging for your market."
 route: "/oem/usb-c-charger-manufacturer/"
 pageType: "commercial-pillar"
 primaryKeyword: "usb c charger manufacturer"
 audience: "Charging accessory importers, distributors, consumer-electronics brands and private-label sourcing managers"
-intent: "BOFU OEM/ODM USB-C and GaN charger manufacturer evaluation and factory RFQ"
+intent: "Choose a plug and request a USB-C PD or GaN sample"
 buyerStage: "Bottom"
 status: "published"
 primaryCta: "Request Charger OEM Quote"
 primaryCtaHref: "/get-a-quote/?program=OEM%20%2F%20ODM&family=Charger"
-proofStatus: "Dongguan Youboda Technology Development Co., Ltd. — OEM/ODM charger manufacturing and destination compliance scope confirmed per SKU"
+proofStatus: "Confirm plug, rating label, output profiles and document coverage for each sample."
 ---
 
-## Direct OEM & Wholesale PD / GaN USB-C Charger Manufacturing
+## Comparing USB-C charger manufacturers
 
-**YBD Global (Dongguan Youboda Technology Development Co., Ltd.)** supplies B2B wholesale and private-label **USB-C PD wall adapters, compact GaN fast chargers, dual-port USB-A + USB-C chargers and 3-in-1 magnetic wireless charging stations**.
+A wattage target is only the first line of a sample request. Tell our Dongguan team which device you want to charge, which plug you need and where the adapter will be sold. We can then review the exact model, labeling and packaging with you.
 
-Unlike passive cables, wall chargers carry strict electrical safety, thermal protection and regional plug requirements. Every OEM charger inquiry begins with your **destination country, plug standard, target output profile (20W / 25W GaN / 45W PD / multi-port sharing), packaging language and required compliance documentation**.
+### From the first sample to a purchase order
 
-## Configurable Charger OEM / ODM Manufacturing Scope
-
-| Parameter | Configurable B2B Options | Verification Gate |
+| Stage | What to send | What to review |
 | --- | --- | --- |
-| **Power & Topology** | 20W PD wall adapters, 25W compact GaN PD chargers, 45W PD USB-C chargers with OTP protection, dual-port USB-A+C chargers, 15W 3-in-1 magnetic wireless chargers | Exact voltage/current PDO table and simultaneous-port sharing confirmed per SKU |
-| **Regional Plugs** | US, EU, UK and AU plug variants depending on selected housing and market | Plug standard and destination voltage range locked before sample production |
-| **Safety & Compliance** | Model-specific compliance documentation reviewed by target market (such as CE, RoHS, FCC or regional safety scope where applicable to the selected SKU) | Always confirm certificate holder, model coverage and validity scope prior to order |
-| **Branding & Bundles** | Laser or pad-printed body logo, custom white/black shell colors, optional PD cable bundles, retail color boxes, manuals and compliance markings | Artwork, rating-plate markings and packed sample approved prior to bulk run |
+| Select the adapter | Device model, charging profile, port count and destination | Plug photo, output table and model number on the rating label |
+| Check a sample | The cable and device you will supply or recommend | Recorded voltage and current for that pairing, plus any requested PPS range |
+| Approve the pack | Logo file, box layout and barcode | A marked sample, final artwork and the accessory list |
+| Confirm the order | Quantities by plug and delivery market | Approved sample revision, matching documents and inspection requirements |
 
-## Explore Related Charger Pages & Compliance Guides
+For a [factory quality review](/quality-factory/), match the number on the sample to the specification and the scope of any report. Review [GaN and PD documentation](/resources/gan-pd-charger-oem-compliance-guide/) before approving claims on a retail box.
 
-- Compare all 5 in-scope reference models in our [PD & GaN USB-C Charger Catalog](/products/chargers/).
-- Sourcing compact GaN and PD wall adapters? Visit our [GaN & PD Fast Wall Chargers Hub](/products/chargers/gan/).
-- Planning export compliance and plug selection? Read our [PD & GaN Charger OEM Compliance Guide](/resources/gan-pd-charger-oem-compliance-guide/).
+## GaN charger manufacturing in China
 
-## USB-C & GaN Charger Manufacturer FAQ
+When evaluating a **25W USB PD charger supplier**, ask for a photo of the plug and check the output profiles against your device requirements. The [25W GaN reference model](/products/chargers/gan/) has one USB-C port and lists PD 3.0. The photos show an EU plug. Ask about other plug options before ordering artwork.
 
-<section class="support-faq-grid" aria-label="USB-C charger manufacturer frequently asked questions">
+### What can a Type-C charger factory customize?
+
+For a **PD charger OEM** order, start with the existing model and mark the logo position, case finish and retail box. For a **USB-C PD charger ODM** project that changes the enclosure, plug or output, send a drawing and target specification for feasibility review before approving a sample.
+
+<section class="support-faq-grid" aria-label="Wall charger order questions">
   <details open>
-    <summary>Can you supply US, EU, UK and AU plug versions for private-label wall chargers?</summary>
-    <p>Yes. Regional plug variants can be reviewed per selected charger platform. Always specify your target destination countries in the RFQ so plug format, rating markings and compliance scope match the market.</p>
+    <summary>What should I ask Type-C charger manufacturers about a mixed-market order?</summary>
+    <p>Ask which plugs are available for the same model. The 20W and 45W references list US, EU and UK plugs. Break down quantities by plug type and request the label and document set for each version. For the 45W model, say whether to include a cable.</p>
   </details>
   <details>
-    <summary>Can we bundle a matching USB-C to USB-C cable inside the charger retail box?</summary>
-    <p>Yes. Because we manufacture both USB-C PD cables and PD/GaN wall chargers, we can coordinate matched cable + charger retail bundles under a single private-label packaging and sample approval workflow.</p>
+    <summary>What should I check on a dual-port charger?</summary>
+    <p>The P150 shown has one USB-A and one USB-C output. Request the exact rating label, each port’s output and the split when both devices are connected. <a href="/products/chargers/#charger-brief-title">Review the P150 checks</a>.</p>
   </details>
   <details>
-    <summary>How are safety certifications and test reports handled for OEM chargers?</summary>
-    <p>Certification scope depends strictly on the exact charger SKU, plug version and destination country. Tell us your target market and sales channel upfront so we verify available documents before quotation.</p>
-  </details>
-  <details>
-    <summary>How do I request a wholesale or OEM charger quotation?</summary>
-    <p>Send your target wattage, port layout, plug market, quantity and branding needs through our <a href="/get-a-quote/?program=OEM%20%2F%20ODM&family=Charger">Charger OEM RFQ form</a>.</p>
+    <summary>Does the S5 wireless station include a power adapter?</summary>
+    <p>The S5 uses USB-C for input. Confirm whether the quoted kit includes the wall adapter and cable. <a href="/products/chargers/#charger-finder">Compare the charger range</a>.</p>
   </details>
 </section>
