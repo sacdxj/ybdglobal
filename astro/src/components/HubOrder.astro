@@ -1,0 +1,116 @@
+---
+import type {Product} from '../data/products';
+interface Props {products:Product[]}
+const {products}=Astro.props;
+const models=[
+ ['justlink-8-in-1-usb-c-hub','8-in-1 · HDMI','USB-C','HDMI|Ethernet|SD / TF|PD','The listing separates 100W input from 68W output. Measure power at the laptop under load.'],
+ ['dual-head-8-in-1-aluminium-hub','8-in-1 · Dual head','USB-C or USB-A','SD / TF','Bus-powered data hub. Check both host plugs with the intended peripherals.'],
+ ['10-in-1-type-c-hub','10-in-1','USB-C','HDMI|VGA|Ethernet|SD / TF|PD','Check each display output and confirm the PD rating for the selected revision.'],
+ ['jl-cx11-11-in-1-usb-c-hub','11-in-1 · CX11','USB-C','HDMI|VGA|Ethernet|SD / TF|PD','The HDMI listing specifies 4K at 30 Hz. Check the exact monitor and host combination.']
+].map(([slug,label,host,ports,note])=>{
+ const item=products.find(p=>p.slug.endsWith('/'+slug+'/'));
+ if(!item?.images?.[0])throw new Error('Missing hub reference '+slug);
+ return {item,image:item.images[0],label,host,ports,note};
+});
+const tasks=[
+ ['Port test','Check the controller revision and test the requested ports together.'],
+ ['Shell logo','Review logo placement, finish and port labels on a marked sample.'],
+ ['Retail box','Check the port diagram, power wording and contents on the retail box.']
+];
+const evidence='Request a port diagram and a simultaneous-use test with the target host and peripherals.';
+const initial='/get-a-quote/?'+new URLSearchParams({
+ family:'Hub / Dock',program:'OEM / ODM',source:'/oem/usb-hub-docking-station-manufacturer/',product:models[0].item.model,
+ connection:'USB-C host · HDMI + Ethernet + PD',performance:models[0].note,customization:tasks[0][1],evidence
+});
+---
+<section class="sample-tool" id="hub-order" aria-labelledby="hub-sample">
+ <div class="plan">
+  <p class="overline">USB hub manufacturing options</p>
+  <h2 id="hub-sample">Build your hub sample request</h2>
+  <p>Choose a reference design, then select the functions your customer needs at the same time.</p>
+  <div class="options models" role="group" aria-label="Reference design">
+   <strong>Design</strong>
+   {models.map((m,i)=><button type="button" data-model={m.item.model} data-ports={m.ports} data-check={m.note} data-host={m.host} aria-pressed={i===0?'true':'false'}>{m.label}</button>)}
+  </div>
+  <div class="options" role="group" aria-label="Functions to test together">
+   <strong>Test together</strong>
+   {['HDMI','VGA','Ethernet','SD / TF','PD'].map(port=><button type="button" data-port={port} aria-pressed={['HDMI','Ethernet','PD'].includes(port)?'true':'false'}>{port}</button>)}
+  </div>
+  <div class="options" role="group" aria-label="First sample priority">
+   <strong>First check</strong>
+   {tasks.map(([name,task],i)=><button type="button" data-task={task} aria-pressed={i===0?'true':'false'}>{name}</button>)}
+  </div>
+  <a class="more" href="/products/hubs-docking/#hub-finder">Compare port layouts →</a>
+ </div>
+ <aside aria-live="polite">
+  <p class="overline">Sample brief</p>
+  {models.map(({item,image,label,host},i)=><a class="model" href={item.slug} hidden={i!==0}>
+   <img src={image.src} alt={image.alt} width="108" height="108"/>
+   <span><b>{label}</b><small>{host} host</small><em>View reference model →</em></span>
+  </a>)}
+  <strong data-summary>HDMI + Ethernet + PD</strong>
+  <p data-note>{models[0].note} {tasks[0][1]}</p>
+  <a class="go" href={initial}>Review sample request →</a>
+ </aside>
+</section>
+<script>
+ const root=document.querySelector<HTMLElement>('#hub-order');
+ if(root){
+  const link=root.querySelector<HTMLAnchorElement>('.go')!;
+  const url=new URL(link.href);
+  const models=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-model]'));
+  const note=root.querySelector<HTMLElement>('aside [data-note]')!;
+  root.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+   if(button.hasAttribute('data-port'))button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+   else button.parentElement!.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   const model=models.find(b=>b.getAttribute('aria-pressed')==='true')!;
+   const task=root.querySelector<HTMLElement>('[data-task][aria-pressed=true]')!.dataset.task!;
+   const requested=Array.from(root.querySelectorAll<HTMLElement>('[data-port][aria-pressed=true]'),b=>b.dataset.port!);
+   const missing=requested.filter(x=>!model.dataset.ports!.split('|').includes(x));
+   root.querySelectorAll<HTMLElement>('.model').forEach((el,i)=>el.hidden=models[i]!==model);
+   const ports=requested.join(' + ')||'Confirm the port list';
+   const both=requested.includes('HDMI')&&requested.includes('VGA');
+   const alternatives=missing.length?models.filter(b=>requested.every(x=>b.dataset.ports!.split('|').includes(x))).map(b=>b.textContent):[];
+   const message=missing.length?'Not listed on this design: '+missing.join(', ')+'. Compare '+alternatives.join(' or ')+', or request a custom layout.':
+    model.dataset.check!+(both?' Verify how the two screens behave when connected together.':'');
+   root.querySelector('[data-summary]')!.textContent=ports;
+   note.textContent=message+' '+task;
+   note.classList.toggle('verify',!!missing.length);
+   if(missing.length)url.searchParams.delete('product');
+   else url.searchParams.set('product',model.dataset.model!);
+   url.searchParams.set('connection',model.dataset.host+' host · '+ports+(missing.length?' · Reference: '+model.textContent:''));
+   url.searchParams.set('customization',task);
+   url.searchParams.set('performance',message);
+   link.textContent=missing.length?'Check a custom port layout →':'Review sample request →';
+   link.href=url.href;
+  }));
+ }
+</script>
+<style>
+  #hub-order{display:grid;grid-template-columns:1.5fr minmax(320px,1fr);align-items:center;gap:clamp(24px,3.5vw,54px);padding:clamp(22px,2.4vw,36px);background:white;border:1px solid #d4e2dc;border-radius:16px}
+  .plan>p:not(.overline){margin-bottom:20px;max-width:66ch}
+  .options{padding:13px 0;border-top:1px solid #dce7e2}
+  .options strong{font-size:14px;min-width:109px}
+  .more{display:inline-block;margin-top:8px;color:#076642;font-size:14px;font-weight:680;text-underline-offset:4px}
+  aside{background:#12362d;color:white;align-self:stretch;border-radius:13px;display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,2vw,30px)}
+  #hub-order aside .overline,.model em{color:#a3f3cd}
+  .model{display:flex;align-items:center;gap:20px;text-decoration:none;color:white;margin:14px 0 18px;padding-bottom:18px;border-bottom:1px solid #426559}
+  .model img{object-fit:contain;flex:none;background:white;border-radius:10px;width:108px;height:108px}
+  .model b{font-size:20px;line-height:1.25;color:white}
+  .model small,.model em{display:block;margin-top:4px;font-size:14px}
+  .model small{color:#eaf6f1}
+  .model em{font-style:normal;font-weight:700}
+  aside strong{font-size:17px;color:white}
+  #hub-order [data-note]{color:#e1eee8;font-size:14px;margin:6px 0 18px}
+  #hub-order .verify[data-note]{color:#ffe1a3}
+  #hub-order .go{background:#f0fff8;color:#0a5136}
+  #hub-order .go:hover{background:#c7f9df}
+  @media(max-width:1150px){.options strong{width:100%}.model img{width:80px;height:80px}}
+  @media(max-width:850px){#hub-order{grid-template-columns:1fr;gap:20px;padding:17px}.model{gap:12px}.model b{font-size:17px}}
+  @media(max-width:420px){.model img{width:64px;height:64px}.model small{font-size:12px}.options button{padding-inline:10px}}
+  @media(max-width:1350px){.models strong{width:100%}}
+  @media(max-width:590px){#hub-order .models{display:grid;grid-template-columns:1fr 1fr}.models strong{grid-column:1/-1}}
+  #hub-order .options button{padding-inline:11px}
+  @media(max-width:430px){#hub-order .options button{padding-inline:6px}}
+  @media(max-width:370px){#hub-order .options button{padding-inline:5px}}
+</style>

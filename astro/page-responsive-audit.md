@@ -474,3 +474,7 @@ Local Chrome checks only, /oem/usb-c-charger-manufacturer/ and /products/hdmi-ca
 ## 2026-12-27 — DisplayPort OEM and USB4 cable local review
 
 Local Chrome checks only, /oem/displayport-cable-manufacturer/ and /products/usb-cables/usb4/ at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 px. No horizontal overflow or broken main images. Verified 28 USB rate/length combinations, 75 DP configurations and 10 quote paths at both 390 and 1440 px. No submissions, physical device checks or deployment. Evidence in ybdglobal/outputs/dp-oem-usb4-local-20261227.
+
+## 2026-12-27 — Hub OEM and HDMI sourcing guide local review
+
+Local Chrome checks only, /oem/usb-hub-docking-station-manufacturer/ and /resources/hdmi-2-1-vs-2-0-b2b-sourcing-guide/ at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 px. No horizontal overflow or broken main images. Verified 30 HDMI test plan combinations, 384 Hub sample configurations and 10 quote paths at both 390 and 1440 px. No submissions, physical device checks or deployment. Evidence in ybdglobal/outputs/hub-oem-hdmi-guide-local-20261227.
