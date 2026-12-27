@@ -10,7 +10,10 @@ const isChargerCollection=sourceRoute==='/products/chargers/';
 const isHdmiCollection=sourceRoute==='/products/hdmi-cables/';
 const isDisplayPortCollection=sourceRoute==='/products/displayport-cables/';
 const isHubCollection=sourceRoute==='/products/hubs-docking/';
-const withFinder = isHubCollection || isDisplayPortCollection;
+const withFinder = isHubCollection || isDisplayPortCollection || isChargerCollection;
+const chargerOrder = ['20w-usb-c-fast-wall-adapter','gan-25w-usb-c-wall-charger','45w-pd-usb-c-wall-charger','jl-p150-dual-port-wall-charger','jl-s5-3-in-1-wireless-charger'];
+const chargerRank = (p:Product) => chargerOrder.indexOf(p.slug.split('/').at(-2)!);
+const needsPortCheck = (p:Product) => isChargerCollection && p.slug.endsWith('/jl-p150-dual-port-wall-charger/');
 const isExtension = (product:Product) => product.slug.endsWith('/usb-3-2-type-a-male-to-type-c-female-10gbps-extension-cable/');
 const isCondensedCollection=isUsbCollection||isChargerCollection||isHdmiCollection||isDisplayPortCollection||isHubCollection;
 const compactFactValue=(val:string)=>val
@@ -19,7 +22,9 @@ const compactFactValue=(val:string)=>val
   .replace(/\s*\/\s*pcs/gi,'/pc')
   .replace(/\s+listed\b/gi,'')
   .trim();
-const cardFacts=(product:Product)=>(product.cardFacts??[
+const cardFacts=(product:Product)=> needsPortCheck(product)
+  ? [{label:'Output',value:'Verify by version'},{label:'Ports',value:'USB-A + USB-C'},{label:'Plug',value:'US / EU'},{label:'Shared power',value:'Request split'}]
+  : (product.cardFacts??[
   {label:'Performance',value:product.dataRate},
   {label:'Construction',value:product.material},
   {label:'Length',value:product.lengths},
@@ -50,6 +55,7 @@ const groups = [
 ];
 const shown = isUsbCollection
   ? [...products].sort((a,b) => Number(a.usbSelection?.pair === 'adapter') - Number(b.usbSelection?.pair === 'adapter'))
+  : isChargerCollection ? [...products].sort((a,b)=>chargerRank(a)-chargerRank(b))
   : isHubCollection ? products.filter(p=>!isExtension(p)) : products;
 
 ---
@@ -105,7 +111,7 @@ const shown = isUsbCollection
   <p class="product-section__note">{compact?'Compare reference B2B configurations below, then open a model to review specifications or request a custom quote.':'Representative configurations for this sourcing program. Request an RFQ for custom lengths, logo marking, packaging and destination-market compliance.'}</p>
     </>
   )}
-  <div class="product-grid" id={isUsbCollection ? "usb-results" : withFinder ? "matched-models" : undefined}>{shown.map(product=><article class="product-card" data-tags={isUsbCollection?usbTags(product):undefined}><div class="product-card__visual">{product.images?.[0]&&<img src={product.images[0].src} alt={product.images[0].alt} loading="lazy"/>}<div class="product-card__badge"><span>{product.family}</span><small>{product.cardLabel??product.interface}</small></div></div><div class="product-card__body"><p class="product-card__kicker">{isUsbCollection ? usbSummary(product) : (isCondensedCollection || compact) ? (product.cardLabel ?? product.family) : `${product.interface} / ${product.power}`}</p><h3><a href={productHref(product)}>{product.model}</a></h3><p>{isUsbCollection && product.usbSelection?.gbps ? 'Listed lengths · ' + product.lengths : product.bestFor}</p><div class="mini-specs">{cardFacts(product).map(fact=><span><small>{fact.label}</small><b>{fact.value}</b></span>)}</div><div class="product-card__footer"><a href={productHref(product)}>{product.detailReady?'Review product':'Configure in RFQ'}</a></div></div></article>)}</div>
+  <div class="product-grid" id={isUsbCollection ? "usb-results" : withFinder ? "matched-models" : undefined}>{shown.map(product=><article class="product-card" data-tags={isUsbCollection?usbTags(product):undefined}><div class="product-card__visual">{product.images?.[0]&&<img src={product.images[0].src} alt={product.images[0].alt} loading="lazy"/>}<div class="product-card__badge"><span>{product.family}</span><small>{product.cardLabel??product.interface}</small></div></div><div class="product-card__body"><p class="product-card__kicker">{isUsbCollection ? usbSummary(product) : (isCondensedCollection || compact) ? (product.cardLabel ?? product.family) : `${product.interface} / ${product.power}`}</p><h3><a href={productHref(product)}>{product.model}</a></h3><p>{needsPortCheck(product) ? 'Request the label and power split for this two-port version before ordering.' : isUsbCollection && product.usbSelection?.gbps ? 'Listed lengths · ' + product.lengths : product.bestFor}</p><div class="mini-specs">{cardFacts(product).map(fact=><span><small>{fact.label}</small><b>{fact.value}</b></span>)}</div><div class="product-card__footer"><a href={productHref(product)}>{product.detailReady?'Review product':'Configure in RFQ'}</a></div></div></article>)}</div>
   {isHubCollection && products.filter(isExtension).map(p=>(
     <aside class="extension-link">Only need a data extension? <a href={productHref(p)}>USB-A to USB-C 10 Gbps adapter cable →</a></aside>
   ))}
@@ -155,10 +161,17 @@ const shown = isUsbCollection
 </script>
 <style>
   .product-section--compact:has(#matched-models) { display:block !important; margin-top:22px; padding-top:0 }
+  .product-section--charger #matched-models { grid-template-columns:repeat(auto-fill,minmax(min(100%,252px),1fr)) !important }
+  .product-section--charger #matched-models .product-card__body { padding:18px !important }
+  .product-section--charger #matched-models .product-card :is(h3,h3 a,.product-card__kicker,.mini-specs b,.mini-specs small,.product-card__body>p) {
+    display:block !important; white-space:normal !important; text-overflow:clip !important;
+    max-height:none !important; height:auto !important; overflow:visible !important; overflow-wrap:anywhere; -webkit-line-clamp:unset !important
+  }
+  .product-section--charger #matched-models .product-card .mini-specs span { height:auto!important; max-height:none!important }
   #matched-models .product-card[hidden] { display:none !important }
-  #matched-models,:global(#hub-brief-title),:global(#dp-brief-title) { scroll-margin-top:120px }
-  @media(max-width:900px){#matched-models,:global(#hub-brief-title),:global(#dp-brief-title){scroll-margin-top:215px}}
-  @media(max-width:720px){#matched-models,:global(#hub-brief-title),:global(#dp-brief-title){scroll-margin-top:114px}}
+  #matched-models,:global(#hub-brief-title),:global(#dp-brief-title),:global(#charger-brief-title) { scroll-margin-top:120px }
+  @media(max-width:900px){#matched-models,:global(#hub-brief-title),:global(#dp-brief-title),:global(#charger-brief-title){scroll-margin-top:215px}}
+  @media(max-width:720px){#matched-models,:global(#hub-brief-title),:global(#dp-brief-title),:global(#charger-brief-title){scroll-margin-top:114px}}
   .extension-link { margin-top:20px; color:#465a4e; line-height:1.6; font-size:.95rem }
   .extension-link a { color:#096534; font-weight:650; text-decoration:underline; text-underline-offset:3px }
   .product-section--usb .product-card .product-card__kicker { white-space:normal !important; line-height:1.45 !important; text-transform:none !important; letter-spacing:.02em !important; font-size:.82rem !important; }

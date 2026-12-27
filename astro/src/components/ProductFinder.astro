@@ -3,13 +3,19 @@ import type { Product } from '../data/products';
 
 interface Props { products: Product[]; hub: boolean; sourceRoute: string }
 const {products, hub, sourceRoute} = Astro.props;
-const finderId = hub ? 'hub-finder' : 'dp-finder';
+const charger = sourceRoute === '/products/chargers/';
+const finderId = charger ? 'charger-finder' : hub ? 'hub-finder' : 'dp-finder';
 const quote = '/get-a-quote/?' + new URLSearchParams({
-  family:hub ? 'Hub / Dock' : 'DisplayPort Cable',
+  family:charger ? 'Charger' : hub ? 'Hub / Dock' : 'DisplayPort Cable',
   source:sourceRoute,
-  requirement:hub ? 'Please verify the selected ports under simultaneous use.' : 'Please verify signal direction, cable length and display timing.'
+  requirement:charger ? 'Please verify the plug, output profiles and power split for the requested configuration.' : hub ? 'Please verify the selected ports under simultaneous use.' : 'Please verify signal direction, cable length and display timing.'
 });
-const groups = hub ? [
+const groups = charger ? [
+  {label:'Output type',multi:false,choices:[['','All models'],['single','Single USB-C'],['dual','USB-A + USB-C'],['wireless','Wireless']]},
+  {label:'Wall charger',multi:false,choices:[['','Any wattage'],['w20','20W'],['w25','25W'],['w45','45W']]},
+  {label:'Features',multi:true,choices:[['pd','USB PD'],['gan','GaN']]},
+  {label:'Plug',multi:false,choices:[['','All plugs'],['us','US'],['eu','EU'],['uk','UK'],['au','AU']]}
+] : hub ? [
   {label:'Computer',multi:false,choices:[['','Any port'],['c','USB-C'],['a','USB-A']]},
   {label:'Ports needed',multi:true,choices:[['hdmi','HDMI'],['lan','Ethernet (RJ45)'],['pd','PD charging'],['cards','SD / TF'],['vga','VGA'],['audio','3.5 mm audio']]}
 ] : [
@@ -18,7 +24,14 @@ const groups = hub ? [
   {label:'Listed mode',multi:false,choices:[['','All modes'],['h144','4K 144 Hz'],['h240','4K 240 Hz'],['k60','8K 60 Hz'],['k120','8K 120 Hz']]}
 ];
 // Only include combinations listed for the individual model. A higher rate does not imply a tested lower mode.
-const models = hub ? [
+// P150 has two port configurations and conflicting output data. S5's USB-C is an input.
+const models = charger ? [
+  ['20w-usb-c-fast-wall-adapter','20W Type-C charger','single w20 pd us eu uk','1 × USB-C','20W PD','US / EU / UK','Check device profile'],
+  ['gan-25w-usb-c-wall-charger','25W GaN charger','single w25 pd gan eu','1 × USB-C','25W PD 3.0','EU shown','Verify plug and profile'],
+  ['45w-pd-usb-c-wall-charger','45W charger · USB-C','single w45 pd us eu uk au','1 × USB-C','45W PD','US / EU / UK / AU','With or without cable'],
+  ['jl-p150-dual-port-wall-charger','P150 · Dual port','dual us eu','USB-A + USB-C','Verify by version','US / EU','Ask for shared output'],
+  ['jl-s5-3-in-1-wireless-charger','S5 · Wireless','wireless','3 wireless positions','Phone up to 15W','USB-C input','Check device fit']
+] : hub ? [
   ['dual-head-8-in-1-aluminium-hub','8-in-1 · Dual head','c a cards audio','USB-C or USB-A','Not listed','SD / TF, audio','Data only'],
   ['justlink-8-in-1-usb-c-hub','8-in-1 · YBD','c hdmi lan pd cards','USB-C','HDMI','RJ45, SD / TF','PD charging'],
   ['10-in-1-type-c-hub','10-in-1','c hdmi lan pd cards vga audio','USB-C','HDMI, VGA','RJ45, SD / TF, audio','PD charging'],
@@ -34,12 +47,12 @@ const entries = models.map(([slug,label,tags,...specs])=>{
   if (!item) throw new Error('Missing product for comparison: ' + slug);
   return {item,label,tags,specs};
 });
-const headings = hub ? ['Host plug','Video','Other ports','USB-C port'] : ['Signal path','4K mode','8K mode','Before ordering'];
+const headings = charger ? ['Output type','Listed power','Plug / input','Check before order'] : hub ? ['Host plug','Video','Other ports','USB-C port'] : ['Signal path','4K mode','8K mode','Before ordering'];
 ---
 <div id={finderId} class="chooser" data-chooser>
   <div class="intro">
-    <h2>{hub ? 'Find a USB-C multiport hub' : 'Compare DisplayPort cables'}</h2>
-    <div class="actions"><a href="#matched-models">View <output aria-live="polite">4 models</output> ↓</a><button type="button" data-reset>Reset</button></div>
+    <h2>{charger ? 'Find a USB-C wall charger' : hub ? 'Find a USB-C multiport hub' : 'Compare DisplayPort cables'}</h2>
+    <div class="actions"><a href="#matched-models">View <output aria-live="polite">{entries.length} models</output> ↓</a><button type="button" data-reset>Reset</button></div>
   </div>
   {groups.map(({label,multi,choices}) => (
     <div class="choices" role="group" aria-label={label} data-multi={String(multi)}>
@@ -47,9 +60,9 @@ const headings = hub ? ['Host plug','Video','Other ports','USB-C port'] : ['Sign
       <div>{choices.map(([tag,name])=><button type="button" data-option={tag} aria-pressed={tag?'false':'true'}>{name}</button>)}</div>
     </div>
   ))}
-  <p class="hint">{hub ? 'Choose all the ports you need together. A match shows listed ports. Verify simultaneous use with your laptop and peripherals.' : 'Start with the computer output, then the monitor input. Mode filters show only timings listed for each cable.'}</p>
+  <p class="hint">{charger ? 'Power filters use listed wall charger ratings. P150 output needs confirmation. The S5 uses USB-C for input.' : hub ? 'Choose all the ports you need together. A match shows listed ports. Verify simultaneous use with your laptop and peripherals.' : 'Start with the computer output, then the monitor input. Mode filters show only timings listed for each cable.'}</p>
   <table>
-    <caption>{hub?'USB-C hub port comparison':'DisplayPort cable comparison by direction and refresh rate'}</caption>
+    <caption>{charger?'Charger comparison by power, port and plug':hub?'USB-C hub port comparison':'DisplayPort cable comparison by direction and refresh rate'}</caption>
     <thead><tr><th scope="col">Model</th>{headings.map(t=><th scope="col">{t}</th>)}</tr></thead>
     <tbody>
       {entries.map(({item,label,tags,specs}) => (
@@ -62,8 +75,8 @@ const headings = hub ? ['Host plug','Video','Other ports','USB-C port'] : ['Sign
   </table>
   <p class="none" role="status" hidden>No listed model matches every selection. <button type="button" data-reset>Clear filters</button> or send your setup for review.</p>
   <div class="follow">
-    <a href={quote} data-check>{hub?'Check my port combination':'Check my display setup'} →</a>
-    <a href={hub?'#hub-brief-title':'#dp-brief-title'}>{hub?'Which 8-in-1 USB-C hub fits?':'Which DP video cable fits?'}</a>
+    <a href={quote} data-check>{charger?'Check my charger requirements':hub?'Check my port combination':'Check my display setup'} →</a>
+    <a href={charger?'#charger-brief-title':hub?'#hub-brief-title':'#dp-brief-title'}>{charger?'How does the P150 share power?':hub?'Which 8-in-1 USB-C hub fits?':'Which DP video cable fits?'}</a>
   </div>
 </div>
 <script>
@@ -89,6 +102,11 @@ const headings = hub ? ['Host plug','Video','Other ports','USB-C port'] : ['Sign
       finder.querySelector<HTMLAnchorElement>('.actions a')!.hidden = !matches.size;
       if (selected.length) url.searchParams.set('connection',selected.map(b=>b.textContent).join(' + '));
       else url.searchParams.delete('connection');
+      if (finder.id==='charger-finder') {
+        const p150=selected.some(b=>b.dataset.option==='dual') && matches.size===1;
+        if(p150)url.searchParams.set('product','YBD-P150');
+        else url.searchParams.delete('product');
+      }
       link.href = url.href;
     }
     controls.forEach(b=>b.addEventListener('click',()=>{
@@ -106,6 +124,7 @@ const headings = hub ? ['Host plug','Video','Other ports','USB-C port'] : ['Sign
 </script>
 <style>
   /* The finder replaces the visual summary. Keep the original collection art. */
+  :global(body:has(#charger-finder) .page-hero--charger-collection),
   :global(body:has(#hub-finder) .page-hero--hub-collection),
   :global(body:has(#dp-finder) .page-hero--dp-collection) {
     background-image:linear-gradient(96deg,rgba(12,17,22,.9),rgba(12,17,22,.72) 38%,rgba(12,17,22,.08) 66%,rgba(12,17,22,.14)),
@@ -139,6 +158,8 @@ const headings = hub ? ['Host plug','Video','Other ports','USB-C port'] : ['Sign
   .chooser tbody tr:hover { background:#f6faf7 }
   .follow { padding:14px 44px 0 0 }
   .follow a:last-child { color:#41594c; font-weight:550; text-decoration:underline }
+  :global(body:has(#charger-finder) .charger-brief-gallery) {align-content:center}
+  #charger-finder [data-spec~="dual"] td:nth-child(3) { color:#915212; font-weight:650 }
   .chooser [hidden] { display:none!important }
   @media(max-width:900px) {
     .chooser { scroll-margin-top:215px; padding:18px }
@@ -146,8 +167,10 @@ const headings = hub ? ['Host plug','Video','Other ports','USB-C port'] : ['Sign
   }
   @media(max-width:720px) {
     .chooser { padding:16px; border-radius:12px; scroll-margin-top:114px }
+    :global(body:has(#charger-finder) .page-hero--charger-collection .page-hero__panel),
     :global(body:has(#hub-finder) .page-hero--hub-collection .page-hero__panel),
     :global(body:has(#dp-finder) .page-hero--dp-collection .page-hero__panel) {display:none!important}
+    :global(body:has(#charger-finder) .page-hero.page-hero--charger-collection),
     :global(body:has(#hub-finder) .page-hero.page-hero--hub-collection),
     :global(body:has(#dp-finder) .page-hero.page-hero--dp-collection) {background-blend-mode:multiply; background-color:#829289!important}
     .intro { gap:3px; margin:0 0 6px }

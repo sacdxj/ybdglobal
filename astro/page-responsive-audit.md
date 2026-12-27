@@ -458,3 +458,7 @@ Any future visual issue should be recorded here with:
 Local only, no publication. Checked two collection pages in Chrome at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 px. No horizontal overflow or failed main images in the tested states. Validated all 192 port and 60 display combinations at 390 and 1440 px, including no matches, reset, card visibility and quote prefill. No form sent. See ../widths.json and ../test-finder.log. No physical device tests.
 
 Production QA, 2026-12-27. Keep the existing Hub and DisplayPort hero artwork when the finder replaces the old visual summary. Compare the resolved hero image at each viewport.
+
+## 2026-12-27 — Charger and GaN local review
+
+Local Chrome checks only, /products/chargers/ and /products/chargers/gan/ at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 px. No horizontal overflow or broken main images. Verified 320 charger filter combinations including P150 exclusions and 7 quote paths at both 390 and 1440 px. No submissions, physical device checks or deployment. Evidence in ybdglobal/outputs/charger-gan-local-20261227.

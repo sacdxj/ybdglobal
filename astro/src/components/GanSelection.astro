@@ -1,0 +1,136 @@
+---
+import type { Product } from '../data/products';
+interface Props { products:Product[]; title:string }
+const {products, title}=Astro.props;
+const charger=(slug:string)=>{
+  const item=products.find(p=>p.slug==='/products/chargers/'+slug+'/');
+  if (!item) throw new Error('Missing charger '+slug);
+  return item;
+};
+const gan=charger('gan-25w-usb-c-wall-charger');
+const minimum=gan.cardFacts?.find(f=>f.label==='MOQ')?.value;
+const dual=charger('jl-p150-dual-port-wall-charger');
+const alternatives=[
+  {item:charger('20w-usb-c-fast-wall-adapter'),name:'20W USB-C PD',plug:'US / EU / UK',note:'Compare the plug and phone charging profile for a compact kit.'},
+  {item:charger('45w-pd-usb-c-wall-charger'),name:'45W USB-C PD',plug:'US / EU / UK / AU',note:'Check the output table and choose a cable bundle or adapter only.'}
+];
+const checks=[
+  ['Plug & label','Please confirm the plug, rating label and documents for my target market.'],
+  ['Charging profile','Please send the PD 3.0 output table and confirm whether PPS is supported.'],
+  ['Logo & packaging','Please confirm artwork, packaging, proof sample and order terms.']
+];
+const quote='/get-a-quote/?'+new URLSearchParams({family:'Charger',product:gan.model,connection:'One USB-C output',source:'/products/chargers/gan/',requirement:checks[0][1]});
+---
+<div class="gan-page">
+  <section class="gan-focus" id="gan-selection" aria-labelledby="gan-title">
+    <div class="gan-copy">
+      <div class="eyeline">Wall chargers　 /　 GaN series</div>
+      <h1 id="gan-title">{title}</h1>
+      <p>This compact GaN power adapter has one USB-C output. The listing shows an EU-style plug and black and white finishes. Check the exact version for your market.</p>
+      <dl>
+        <div><dt>Listed power</dt><dd>25W</dd></div>
+        <div><dt>Output</dt><dd>1 × USB-C</dd></div>
+        <div><dt>Protocol</dt><dd>PD 3.0</dd></div>
+      </dl>
+      {minimum && <p class="order-size">Listed minimum order · <strong>{minimum}</strong> · Confirm pricing by quantity.</p>}
+      <div class="gan-links"><a href={gan.slug} class="gan-button">View 25W model →</a><a href="#gan-sample">Plan a sample ↓</a><a href="#gan-alternatives">Compare PD options ↓</a></div>
+    </div>
+    <a class="gan-photo" href={gan.slug}><img src={gan.images![0].src} alt="White and black 25W GaN USB-C chargers with EU-style plugs" width="1000" height="1000" fetchpriority="high" /></a>
+  </section>
+  <section class="sample" id="gan-sample" aria-labelledby="sample-title" data-gan-check>
+    <div>
+      <h2 id="sample-title">What should we check for your sample?</h2>
+      <p>Choose a starting point for the 25W GaN charger. Your selection goes into the quote form for review.</p>
+      <div role="group" aria-label="Sample review focus" class="picks">
+        {checks.map(([name,task],i)=><button type="button" aria-pressed={i===0?'true':'false'} data-task={task}>{name}</button>)}
+      </div>
+    </div>
+    <div class="request">
+      <div class="eyeline">Your request</div>
+      <p aria-live="polite">{checks[0][1]}</p>
+      <a data-quote href={quote}>Review my quote request →</a>
+    </div>
+  </section>
+  <section id="gan-alternatives" aria-labelledby="gan-choice">
+    <div class="eyeline">Compare wall chargers</div>
+    <h2 id="gan-choice">25W GaN or another PD option?</h2>
+    <p>GaN refers to the power components. USB Power Delivery (PD) is the charging protocol. The <a href={gan.slug}>25W GaN USB-C charger</a> is the only model here listed with both. The two PD alternatives below have no confirmed GaN specification.</p>
+    <div class="compare-pd">
+      {alternatives.map(({item,name,plug,note})=><a href={item.slug}>
+        <img src={item.images![0].src} alt="" width="136" height="136" loading="lazy" />
+        <div><h3>{name} →</h3><strong>{plug}</strong><p>{note}</p></div>
+      </a>)}
+    </div>
+    <p>Need two ports? Check the <a href={dual.slug}>P150 USB-A + USB-C option</a> separately. Request the output split for the exact version before choosing a wattage.</p>
+  </section>
+  <section class="gan-next" aria-labelledby="gan-proof">
+    <div><h2 id="gan-proof">Before ordering a GaN PD3.0 charger</h2>
+      <p>Match the device’s voltage and current requirements to the supplier’s output table. If a phone needs PPS, ask for the supported range and test it with the intended cable. Confirm the plug, label and sample before printing packaging.</p></div>
+    <nav aria-label="Charger sourcing resources">
+      <a href="/products/chargers/#charger-finder">Compare all chargers →</a>
+      <a href="/resources/gan-pd-charger-oem-compliance-guide/">Plug and compliance guide →</a>
+      <a href="/oem/usb-c-charger-manufacturer/">OEM and private label →</a>
+      <a href="/request-sample/">Request a sample →</a>
+    </nav>
+  </section>
+</div>
+<script>
+  for (const section of document.querySelectorAll('[data-gan-check]')) {
+    const buttons=section.querySelectorAll<HTMLButtonElement>('[data-task]');
+    const link=section.querySelector<HTMLAnchorElement>('[data-quote]')!;
+    for(const button of buttons)button.addEventListener('click',()=>{
+      for(const option of buttons)option.setAttribute('aria-pressed',String(button===option));
+      const task=button.dataset.task!;
+      section.querySelector('[aria-live]')!.textContent=task;
+      const url=new URL(link.href);
+      url.searchParams.set('requirement',task);
+      link.href=url.href;
+    });
+  }
+</script>
+<style>
+.gan-page{max-width:1320px;width:calc(100% - 64px);margin:26px auto 56px;color:#14251e}
+.gan-page section{margin:0 0 24px;scroll-margin-top:124px}
+.gan-focus,.sample,.gan-next{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:36px}
+.gan-focus{background:linear-gradient(120deg,#10261f,#1d3b32 60%,#244c39);color:white;border-radius:20px;overflow:hidden}
+.gan-copy{padding:44px 0 44px 48px}
+.gan-photo{width:100%;height:100%;background:white;display:grid;place-items:center;min-height:0}
+.gan-photo img{width:100%;height:100%;max-height:490px;object-fit:contain;display:block}
+.eyeline{font-size:.76rem;font-weight:730;text-transform:uppercase;letter-spacing:.1em;color:#146e42}
+.gan-copy .eyeline{color:#92e8bb}
+.gan-page h1,.gan-page h2,.gan-page h3{margin:0;color:inherit;line-height:1.12;letter-spacing:-.035em;font-weight:720}
+.gan-page h1{font-size:clamp(2.1rem,3.7vw,3.75rem);margin:16px 0;max-width:16ch;color:#fff}
+.gan-page h2{font-size:clamp(1.4rem,2.28vw,2rem);margin:8px 0 12px}
+.gan-page h3{font-size:1.24rem;color:#086238}
+.gan-page p{margin:8px 0 0;color:#465950;line-height:1.58;font-size:1rem;max-width:84ch}
+.gan-page .gan-copy .order-size{margin:0 0 20px;color:#e8f5ef;font-size:.9rem}
+.gan-copy p{color:#e2ede7;max-width:56ch}
+.gan-page a{color:#086237;font-weight:680;text-underline-offset:4px}
+.gan-page a:hover{text-decoration:underline}
+.gan-page dl{display:flex;margin:24px 0;padding:15px 0;border-block:1px solid #ffffff40}
+.gan-page dl>div{flex:1;padding-left:18px;border-left:1px solid #ffffff40}
+.gan-page dl>div:first-child{padding-left:0;border:0}
+.gan-page dt{color:#d4e3db;font-size:.83rem}
+.gan-page .gan-copy dd{color:#fff!important;margin:5px 0 0;font-size:1.25rem;font-weight:680}
+.gan-links,.picks{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
+.gan-links a{color:white;font-size:.96rem}
+.gan-links .gan-button{background:#168046;padding:13px 20px;border-radius:8px}
+.sample,.gan-next{background:white;border:1px solid #d7e3db;border-radius:16px;padding:28px 34px}
+.picks{gap:8px;margin-top:18px}
+.picks button{font:inherit;color:#1b3c2e;font-size:.92rem;cursor:pointer;padding:10px 13px;min-height:44px;border:1px solid #becfc5;border-radius:8px;font-weight:620;background:white}
+.picks button:hover{border-color:#1f7045}
+.picks button[aria-pressed=true]{background:#10753c;color:#fff;border-color:#10753c}
+.gan-page :is(button,a):focus-visible{outline:3px solid #35a4dc;outline-offset:3px}
+.request{background:#f0f7f3;border-radius:12px;padding:22px 24px}
+.request p{margin-bottom:12px}
+#gan-alternatives{padding:18px 4px 12px}
+.compare-pd{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+.compare-pd a{display:flex;align-items:center;gap:18px;padding:20px;border-radius:14px;border:1px solid #d7e3db;background:white}
+.compare-pd a:hover{border-color:#197640;text-decoration:none}
+.compare-pd img{display:block;width:28%;height:auto;object-fit:contain}
+.compare-pd strong{display:block;margin:8px 0 0;font-size:.89rem;color:#435247}
+.compare-pd p{font-size:.94rem;font-weight:420}
+.gan-next nav{display:grid;gap:12px;border-left:1px solid #d8e4db;padding-left:30px}
+@media(max-width:960px){.gan-page{width:calc(100% - 40px)}.gan-page section{scroll-margin-top:195px}.gan-copy{padding:28px 0 28px 26px}.sample,.gan-next,.gan-focus{gap:22px}.sample,.gan-next{padding:22px}.compare-pd{grid-template-columns:1fr}.compare-pd img{width:110px}.gan-page .gan-copy dd{font-size:1rem}.gan-page dl>div{padding-left:8px}}
+@media(max-width:720px){.gan-page{width:calc(100% - 28px);margin:14px auto 32px}.gan-page section{margin:0 0 15px;scroll-margin-top:116px}.gan-focus,.sample,.gan-next{grid-template-columns:minmax(0,1fr);gap:14px}.gan-copy{padding:24px 18px 8px}.gan-page h1{font-size:clamp(1.7rem,7.6vw,2.45rem);line-height:1.15}.gan-page p{font-size:.94rem}.gan-page dt{font-size:.74rem}.gan-page dl{margin:16px 0}.gan-page .gan-copy dd{font-size:.92rem}.gan-photo img{height:230px}.gan-links{gap:14px}.gan-links a,.picks button{font-size:.85rem}.gan-links .gan-button{padding:12px 14px}.sample,.gan-next,.request{padding:16px}.gan-next nav{border-left:0;padding:0}.compare-pd a{padding:12px;gap:12px}.compare-pd img{width:25%}.gan-page h3{font-size:1.1rem}}
+</style>
