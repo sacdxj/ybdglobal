@@ -1,6 +1,6 @@
 ---
 title: "OEM/ODM Cable, Hub & Charger Manufacturer"
-description: "Custom OEM/ODM manufacturing for USB-C, HDMI & DisplayPort cables, hubs and PD/GaN chargers — logo marking, packaging, samples and project RFQ."
+description: "Compare branding, interface changes and new designs for cables, hubs and chargers. Prepare a sample brief for engineering review."
 route: "/oem-odm/"
 pageType: "commercial-pillar"
 audience: "Brand product managers, sourcing engineers and customization project owners"
@@ -11,6 +11,18 @@ primaryCta: "Start Customization RFQ"
 primaryCtaHref: "/get-a-quote/?program=OEM%20%2F%20ODM"
 proofStatus: "OEM/ODM project scope, tooling, MOQ and sample plan confirmed by quotation"
 ---
+
+## Which changes need an engineering review?
+
+When comparing an OEM electronics company with an ODM electronics supplier, ask who owns the design, what can change and which tests need to be repeated. For a cable, hub or charger, start with the closest model and mark the differences on one drawing.
+
+| Project | Example | What to review before an order |
+| --- | --- | --- |
+| Existing model | Put a logo on a USB-C cable and change its box | Confirm print position, artwork revision and a packed sample. See the [private-label process](/solutions/brands-private-label/). |
+| Interface change | Change a straight cable plug to a right-angle plug | Check clearance, tooling, bend relief and the required electrical tests on the revised sample. |
+| New design | Request a hub with a different controller and port layout | Supply the host, operating system, simultaneous loads and target volume. Ask about feasibility, development cost and prototype timing. |
+
+An adapter with a different plug or output profile needs a new review of its electrical and market documents. Include the [charger specifications](/oem/usb-c-charger-manufacturer/) when you request a quote.
 
 <section class="oem-layers" aria-labelledby="oem-layers-title">
   <header>

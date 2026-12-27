@@ -13,6 +13,25 @@ primaryCtaHref: "/get-a-quote/?family=HDMI%20Cable"
 proofStatus: "OEM/ODM HDMI cable configurations confirmed per SKU quotation"
 ---
 
+<div class="sourcing-notes">
+
+<h2 id="hdmi20-options">Which HDMI 2.0 cable should I test?</h2>
+
+| Connection | Reference | Sample check |
+| --- | --- | --- |
+| Full-size HDMI at both ends | [Blue-shell 4K HDMI 2.0 cable](/products/hdmi-cables/4k-hdmi-v2-0-cable/) | Select 1, 1.5, 2, 3, 5, 10, 15, 20, 25 or 30 m. Ask for a 4K at 60 Hz test with your source and display at that length. |
+| USB-C laptop to HDMI screen | [USB-C to HDMI adapter](/products/hdmi-cables/4k-30hz-usb-c-to-hdmi-adapter/) | Check video output on the laptop. This adapter lists 4K at 30 Hz. A higher-rated HDMI cable cannot raise the adapter’s limit. |
+
+For a higher refresh rate, [compare HDMI 2.1 and 2.0 for your devices](/resources/hdmi-2-1-vs-2-0-b2b-sourcing-guide/).
+
+<h2 id="optical-route">Does a long run need a fiber optic HDMI cable?</h2>
+
+Length alone cannot identify the cable construction. The listed blue-shell model has no confirmed optical version. If a project calls for an active optical HDMI cable, provide the source and display locations, conduit clearance, bends and available power. Mark the source end before pulling the cable and test the complete run before closing the wall. Ask for the exact model, direction, length and signal test before specifying it.
+
+[Send a route for feasibility review](/get-a-quote/?family=HDMI%20Cable&program=Evidence%20review&source=%2Fproducts%2Fhdmi-cables%2F&evidence=Confirm%20optical%20availability%2C%20direction%2C%20power%20and%20end-to-end%20test%20at%20requested%20length).
+
+</div>
+
 <section class="hdmi-brief-visual" aria-labelledby="hdmi-brief-title">
   <div class="hdmi-signal-map" aria-label="Example HDMI connection">
     <div><span>01</span><strong>Laptop</strong><small>Full-size HDMI output</small></div>

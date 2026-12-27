@@ -1,0 +1,138 @@
+---
+interface Props { cable:boolean; route:string }
+const {cable,route}=Astro.props;
+const screens=[
+  ['None','No video test requested.'],
+  ['One','Check one monitor at its required resolution and refresh rate.'],
+  ['Two','Test two independent desktops on the exact host and OS. Record both display modes.']
+];
+const groups=cable?[
+  ['Data link',[
+    ['Not required','No data transfer requested.'],
+    ['10 Gbps','Check a 10 Gbps link with the intended host and drive.'],
+    ['20 Gbps','For USB 3.2 at 20 Gbps, verify Gen 2×2 on both the host and drive.'],
+    ['40 Gbps','Check a 40 Gbps link. Name the USB4 or Thunderbolt version required.'],
+    ['80 Gbps','Ask for an 80 Gbps link report covering the exact host, device and cable.']
+  ]],
+  ['Cable length',['0.5 m','1 m','2 m'].map(n=>[n,'Test the '+n+' sample and confirm active or passive construction.'])],
+  ['Charging',['Not required','60 W','100 W','240 W'].map((n,i)=>[n,i?'Verify '+n+' with the intended charger and device.'+(i===3?' Request the EPR cable record.':''):'No charging test requested.'])],
+  ['External displays',screens]
+]:[
+  ['Host system',['Windows','macOS','ChromeOS'].map(n=>[n,'Identify the laptop model, '+n+' version and host port.'])],
+  ['External displays',screens],
+  ['Connected devices',[
+    ['Mouse + keyboard','Check keyboard and mouse response after wake-up.'],
+    ['External SSD','Copy a large file and check that the SSD stays connected.'],
+    ['SSD + Ethernet','Run an SSD copy during a wired network transfer and record both rates.']
+  ]],
+  ['Hub power',[
+    ['Bus power','Run the full setup on battery. Check the host power budget for all ports.'],
+    ['AC adapter','Check the adapter rating and available current at each loaded port.'],
+    ['PD pass-through','Measure laptop charging power with all selected ports active.']
+  ]]
+];
+const fields=groups as [string,string[][]][];
+const start=cable?[2,1,2,0]:[0,1,2,2];
+const current=fields.map(([,items],i)=>items[start[i]]);
+const scope=cable?'USB Cable':'Hub / Dock';
+const prompt=cable?'Send a sample report for the requested length and device pair.':'Send a port diagram and a simultaneous-use test record for this setup.';
+const connection=fields.map(([name],i)=>name+': '+current[i][0]).join(' / ');
+const initial='/get-a-quote/?'+new URLSearchParams({family:scope,program:'Evidence review',source:route,connection,performance:current.map(c=>c[1]).join(' '),evidence:prompt});
+---
+<section class="sample-tool guide-selector" id={cable?'cable-setup':'hub-setup'} aria-labelledby="setup-title">
+  <div class="choose">
+    <p class="overline">{cable?'Cable sample':'Desk setup'}</p>
+    <h2 id="setup-title">{cable?'What should your cable do?':'Which ports will run together?'}</h2>
+    <p>{cable?'Choose the targets for one USB-C cable. Check each function on the same sample.':'Choose a laptop setup to build a test checklist for your hub or dock.'}</p>
+    {fields.map(([name,items],i)=>
+      <div class="field" role="group" aria-label={name}>
+        <b>{name}</b>
+        <div class="options">{items.map(([label,check],n)=><button type="button" data-check={check} aria-pressed={n===start[i]?'true':'false'}>{label}</button>)}</div>
+      </div>
+    )}
+  </div>
+  <aside>
+    <div class="top">
+      <p class="overline">Sample checklist</p>
+      <svg aria-hidden="true" width="105" height="40" viewBox="0 0 105 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+        {cable?<g><path d="M2 28h14m70-16h17M35 28h5C55 28 50 12 64 12h5"/><rect x="16" y="21" width="20" height="14" rx="4"/><rect x="68" y="5" width="19" height="14" rx="4"/><path d="M3 24h13v8H3zM87 8h14v8H87z" fill="currentColor"/><path d="M22 26h7m-7 4h4M74 10h7m-7 4h4"/></g>
+        :<g><rect x="32" y="7" width="69" height="26" rx="6"/><path d="M32 20H19M3 16h16v8H3zM40 17h12v6H40zm18 0h12v6H58z"/><rect x="78" y="17" width="15" height="6" rx="3"/></g>}
+      </svg>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <h3>{current[0][0]} · {current[1][0]}{cable?'':' display'}</h3>
+      <ul>{current.map(([,check])=><li>{check}</li>)}</ul>
+    </div>
+    <a class="go" href={initial}>Review my sample request →</a>
+    <small>These are test targets. We’ll confirm model availability and compatibility after review.</small>
+  </aside>
+</section>
+<script>
+  const box=document.querySelector<HTMLElement>('.guide-selector');
+  if(box){
+    const fields=Array.from(box.querySelectorAll<HTMLElement>('.field'));
+    const cable=box.id==='cable-setup';
+    const link=box.querySelector<HTMLAnchorElement>('.go')!;
+    const url=new URL(link.href);
+    const title=box.querySelector('h3')!;
+    const list=box.querySelector('ul')!;
+    const checks=Array.from(list.querySelectorAll('li'));
+    for(const field of fields){
+      const buttons=field.querySelectorAll('button');
+      buttons.forEach(button=>button.addEventListener('click',()=>{
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+        const picked=fields.map(f=>f.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')!);
+        const values=picked.map(b=>b.textContent!.trim());
+        const [first,second,third,last]=values;
+        const empty=cable&&first==='Not required'&&third==='Not required'&&last==='None';
+        link.hidden=list.hidden=empty;
+        if(empty){
+          title.textContent='Select data, charging or a display to start.';
+          link.removeAttribute('href');
+          return;
+        }
+        const points=picked.map(b=>b.dataset.check!);
+        if(cable){
+          const use=first!=='Not required'?first:last!=='None'?'Video':'Charging';
+          title.textContent=use+' · '+second;
+          if(last!=='None'&&first!=='Not required')points[3]+=' Repeat the transfer with video active.';
+          if(first==='Not required'&&last!=='None')points[0]='Check the video path from the host to each display.';
+        }else{
+          title.textContent=first+' · '+(second==='None'?'No displays':second+(second==='One'?' display':' displays'));
+          if(last==='Bus power'&&third!=='Mouse + keyboard')points[3]+=' If the drive disconnects, compare a self-powered hub.';
+        }
+        checks.forEach((li,i)=>li.textContent=points[i]);
+        url.searchParams.set('connection',fields.map((f,i)=>f.getAttribute('aria-label')+': '+values[i]).join(' / '));
+        url.searchParams.set('performance',points.join(' '));
+        link.href=url.href;
+      }));
+    }
+  }
+</script>
+<style>
+  .guide-selector{display:grid;grid-template-columns:1.38fr 1fr;overflow:hidden;border:1px solid #cfe0d9;border-radius:18px;background:white}
+  .choose,aside{padding:clamp(24px,2.5vw,38px)}
+  .field{margin-top:18px;display:grid;grid-template-columns:128px 1fr;align-items:baseline;gap:8px}
+  .field b{font-size:14px;line-height:1.4}
+  .field .options button{padding-inline:12px}
+  aside{background:linear-gradient(140deg,#0e3c33,#092b27);color:white;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #ffffff38;padding-bottom:12px;color:#7ae5b0}
+  .top .overline{color:#98efc5}
+  h3{color:white;font-size:clamp(21px,2vw,29px);line-height:1.25;letter-spacing:-.02em;margin:16px 0}
+  ul{list-style:none;padding:0;margin:0 0 20px}
+  li{position:relative;padding-left:22px;color:#f2faf6;font-size:15px;line-height:1.48;margin:9px 0}
+  li::before{content:"";width:10px;height:10px;border:1.5px solid #84dbbc;border-radius:2px;position:absolute;left:0;top:6px}
+  aside .go{background:#e7fff3;color:#093b2f;margin-top:auto}
+  aside .go:hover{background:#b8f6d9}
+  small{color:#cfdfd9;display:block;margin-top:10px;line-height:1.45;font-size:13px}
+  @media(max-width:1180px){.field{grid-template-columns:1fr;margin-top:15px}.guide-selector{grid-template-columns:1.1fr 1fr}}
+  @media(max-width:860px){.guide-selector{grid-template-columns:1fr}}
+  @media(max-width:620px){
+    .choose h2{margin-right:28px}
+    .choose,aside{padding:20px 16px}
+    .field .options button{padding-inline:10px}
+    .field:last-child .options{padding-right:33px}
+    .top svg{width:82px}
+    aside .go{margin-right:33px;padding-inline:8px}
+  }
+</style>

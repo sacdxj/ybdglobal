@@ -1,6 +1,6 @@
 ---
 title: "B2B Connectivity Sourcing Solutions"
-description: "Tailored OEM/ODM and wholesale sourcing workflows for distributors, private-label electronics brands, retailers and ecommerce sellers."
+description: "Choose wholesale, private label or retail sourcing. See what to send for a quote, a branded sample or a listing review."
 route: "/solutions/"
 pageType: "commercial-pillar"
 audience: "Wholesalers, distributors, electronics brands, retailers and ecommerce teams choosing a sourcing workflow"
@@ -12,36 +12,22 @@ primaryCtaHref: "/get-a-quote/"
 proofStatus: "B2B channel sourcing pathways for wholesale, private label and ecommerce"
 ---
 
-## Choose the buying program
+## Which buying program fits your order?
 
-The product may be similar, but evidence, packaging, forecast, and approval requirements change by buyer type. Use this page to select an intake path—not as proof of supply capability.
+Start with the approval you need. A distributor comparing mixed cartons needs a quote by model. A brand manager needs a proof that matches the sample. A retail buyer needs a sellable unit with the right contents and barcode.
 
-| Buyer program | Information to prepare |
-| --- | --- |
-| [Wholesale and distribution](/solutions/wholesalers-distributors/) | Product-family mix, quantity bands, destination markets, packaging, logistics, and replenishment plan |
-| [Brands and private label](/solutions/brands-private-label/) | Product brief, identity system, packaging, barcode, evidence, and sample approval process |
-| [Retail and ecommerce](/solutions/retail-ecommerce/) | Channel assortment, listing claims, packaging, launch timing, and replenishment workflow |
-
-## Common approval gates
-
-Every program should confirm the exact product configuration, destination market, evidence list, forecast, sample need, and target date. MOQ, price, lead time, certification, and production claims remain project-dependent.
-
-## The same product needs different sales logic
-
-A distributor, a private-label brand and an ecommerce operator may all ask for a USB-C cable, but they are not buying the same project. The distributor needs a sellable range and replenishment logic. The private-label brand needs revision control, package approval and claim discipline. The ecommerce team needs listing language, compatibility evidence and launch timing.
-
-| Buyer type | Main risk to solve | RFQ should clarify |
+| Buying program | Send first | Ask to review |
 | --- | --- | --- |
-| Wholesale and distribution | Wrong assortment mix, unclear quantity breaks and poor replenishment planning | Product-family mix, forecast, packaging tier, destination market and reorder logic |
-| Brands and private label | Artwork and product claims drifting away from the approved sample | Product revision, brand assets, packaging files, evidence scope and golden-sample approval |
-| Retail and ecommerce | Listing claims, package icons or compatibility statements creating returns and compliance risk | Channel, title claims, compatibility language, launch date, sample owner and market evidence |
+| [Wholesale and distribution](/solutions/wholesalers-distributors/#wholesale-order) | Models, pieces per model, destination and reorder window | Itemized pricing, separate minimums and a carton plan |
+| [Brands and private label](/solutions/brands-private-label/#buyer-brief) | Reference unit, logo file, print area and target market | Marked sample, box proof and artwork revision |
+| [Retail and ecommerce](/solutions/retail-ecommerce/#buyer-brief) | Channel, sellable SKU, package contents and launch date | Photos, barcode scan and approved copy for each variant |
 
-## What happens before price
+## One cable, three different requests
 
-Price is useful only after the scope is comparable. Before commercial terms are confirmed, the project should define product task, configuration, quantity, forecast, market, packaging, evidence and sample approval. If any of these remain open, the quotation should show the missing decision rather than pretend the project is already fixed.
+Take a [braided USB-C cable](/products/usb-cables/pd-100w-usb-c-to-c-braided-cable/). A wholesaler can quote two lengths on separate lines. A brand can mark the logo position on a drawing. A retailer selling a two-pack needs a photo of both cables and the packed dimensions. A change to the connector or electronics belongs in an [OEM or ODM review](/oem-odm/#buyer-brief).
 
-## Move from program to specification
+## Before you compare quotes
 
-[Review the five product families](/products/) or [prepare a structured RFQ](/get-a-quote/). Include your sales channel, expected quantity, packaging requirements and destination market so the inquiry can be reviewed in context.
+Use the same product revision, packaging and delivery destination for each quote. List any test reports or samples still needed. Confirm the price, minimum quantity and lead time against that exact configuration.
 
-Final product availability, evidence and commercial terms must be confirmed for the selected project.
+[Browse the five product families](/products/) or [prepare an inquiry](/get-a-quote/).

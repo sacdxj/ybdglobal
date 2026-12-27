@@ -38,6 +38,22 @@ proofStatus: "Confirm output profiles, plug and market documents for each versio
   <a href="/resources/gan-pd-charger-oem-compliance-guide/"><span>03</span><strong>Plug &amp; Compliance Guide</strong><small>US/EU/UK/AU plug formats, OTP safety and market checks.</small></a>
 </section>
 
+<div class="sourcing-notes">
+
+<h2 id="charger-target">How do I specify a high-power USB-C charger?</h2>
+
+Tell us which devices must charge together and the minimum power each one needs. The figures below are buyer requirements for a feasibility check. Availability of a matching wall charger is unconfirmed. A cable’s wattage describes the cable alone.
+
+| Example request | Evidence to ask for |
+| --- | --- |
+| 65W USB-C charger for a laptop | Match the exact adapter label and port profile to the laptop. Check whether adding a phone changes the output. |
+| 100W USB-C charger for a desk | Ask which single port can provide the full target and request the power split with every occupied port. |
+| 140W USB-C charger for a workstation | Check the required EPR profile, compatible cable and device together. Ask for a sustained-load record. |
+
+For a higher target, send a photo of the current adapter label, the destination plug and the expected load. Request the temperature test and market documents for the proposed model before approving a sample. [Ask for a feasibility review](/get-a-quote/?family=Charger&program=Evidence%20review&source=%2Fproducts%2Fchargers%2F&evidence=Check%20availability%2C%20label%2C%20single-port%20output%2C%20shared%20power%20and%20thermal%20records) or [check the PD cable requirements](/resources/usb-c-pd-100w-240w-sourcing-guide/).
+
+</div>
+
 <section class="decision-showcase decision-showcase--charger" aria-labelledby="charger-decision-title">
   <figure>
     <img src="/images/brand-visuals/products/chargers-macro-craft.webp" alt="Macro detail of OEM GaN USB-C charger matte shell, aluminum faceplate and PD output ports" width="1200" height="896" loading="lazy" decoding="async" />

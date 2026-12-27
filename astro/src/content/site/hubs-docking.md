@@ -13,6 +13,30 @@ primaryCtaHref: "/get-a-quote/?family=Hub%20%2F%20Dock"
 proofStatus: "OEM/ODM USB-C hub & docking configurations confirmed per SKU quotation"
 ---
 
+<div class="sourcing-notes">
+
+<h2 id="port-options">Which multiport USB-C hub has the ports I need?</h2>
+
+For a USB-C hub with HDMI and Ethernet, check both functions on the same model. If you need a USB-C hub with USB-A ports for a keyboard or drive, count the data ports separately from the power input.
+
+| Model and host | Video and network | Power and cards | Test together |
+| --- | --- | --- | --- |
+| [Dual-head 8-in-1](/products/hubs-docking/dual-head-8-in-1-aluminium-hub/) · USB-A or USB-C | Data hub. No HDMI or RJ45 listed. | Host power, SD and TF. The USB-C socket is for data. | Try both host plugs separately with the intended drives and card reader. |
+| [YBD 8-in-1](/products/hubs-docking/justlink-8-in-1-usb-c-hub/) · USB-C | HDMI and RJ45 | PD input, SD and TF | Run a video call on wired Ethernet while charging. Measure laptop power. |
+| [10-in-1](/products/hubs-docking/10-in-1-type-c-hub/) · USB-C | HDMI, VGA and RJ45 | PD, SD and TF | Check the required video port with a network transfer. Verify the PD rating. |
+| [CX11 11-in-1](/products/hubs-docking/jl-cx11-11-in-1-usb-c-hub/) · USB-C | HDMI listed at 4K 30 Hz, VGA and RJ45 | PD, SD and TF | Confirm Ethernet speed and how each monitor works on your OS. |
+
+<h2 id="dock-options">When should I choose a laptop docking station?</h2>
+
+- **Travel.** A multiport USB hub for a mouse, storage and cards may be enough. Check the available power when the laptop runs on battery.
+- **One screen.** When choosing a USB hub for monitor use, check the host’s video output first. Match the HDMI resolution and refresh rate to the display.
+- **Fixed desk.** For a USB docking station, list the screen, Ethernet connection, SSD and charger you leave connected. Check how much power reaches the laptop while all ports are busy.
+- **Two screens.** If you are evaluating a 10-in-1 docking station, request a test showing different content on each screen. HDMI and VGA sockets alone cannot establish extended desktop support.
+
+Use the [port matrix guide](/resources/usb-c-hub-port-matrix-oem-guide/) to record the exact laptop, OS version and display modes.
+
+</div>
+
 <section class="hub-brief-visual" aria-labelledby="hub-brief-title">
   <div class="hub-brief-visual__copy">
     <p class="section-label">Connection guide</p>

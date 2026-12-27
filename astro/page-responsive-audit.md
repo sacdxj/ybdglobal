@@ -486,3 +486,11 @@ Local Chrome checks only, /resources/gan-pd-charger-oem-compliance-guide/ and /p
 ## 2026-12-27 — Factory quality and wholesale assortment local review
 
 Local Chrome checks only, /quality-factory/ and /solutions/wholesalers-distributors/ at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 px. No horizontal overflow or broken main images. Verified 80 record request combinations, 567 wholesale mixes and 12 quote paths at both 390 and 1440 px. No submissions, physical device checks or deployment. Evidence in ybdglobal/outputs/quality-wholesale-local-20261227.
+
+## 2026-12-27 — USB4 cable and USB-C hub guide local review
+
+Local Chrome checks only, /resources/usb4-vs-usb-3-2-cable-oem-guide/ and /resources/usb-c-hub-port-matrix-oem-guide/ at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 px. No horizontal overflow or broken main images. Verified 180 cable states, 81 hub setups and 12 quote paths at both 390 and 1440 px. No submissions, physical device checks or deployment. Evidence in ybdglobal/outputs/usb4-hub-guides-local-20261227.
+
+## 2026-12-27 — Sourcing briefs and category comparisons (local)
+
+Local Chrome only. Checked /solutions/, /oem-odm/, /solutions/brands-private-label/, /solutions/retail-ecommerce/, /resources/usb-c-pd-100w-240w-sourcing-guide/, /products/chargers/, /products/displayport-cables/, /products/hdmi-cables/, /products/hubs-docking/, /products/usb-cables/ at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 px. No horizontal overflow or broken main images. Verified 228 selection states, 17 prefilled quote paths and 5 product filters at both 390 and 1440 px. No submissions, physical device checks or deployment. Evidence in ybdglobal/outputs/remaining14-local-20261227.

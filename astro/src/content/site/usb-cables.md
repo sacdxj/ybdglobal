@@ -13,6 +13,38 @@ primaryCtaHref: "/get-a-quote/?family=USB%20Cable"
 proofStatus: "OEM/ODM USB & USB-C cable configurations confirmed per SKU quotation"
 ---
 
+<div class="sourcing-notes">
+
+<h2 id="data-options">How do I choose a USB data transfer cable?</h2>
+
+Start with the socket on the computer. For a USB-C data cable, specify the device, the transfer rate and the distance between ports. Test each USB data cable with the same drive and record both the negotiated speed and the time it takes to copy a large file.
+
+| Task | Reference cable | Listed length and test |
+| --- | --- | --- |
+| USB-A computer to USB-C drive | [10 Gbps USB-A to C data cable](/products/usb-cables/pd-60w-usb-a-to-type-c-usb3-2-10gbps-cable/) | 0.2, 0.5, 1, 1.5, 2 or 3 m. Verify the host supports the requested speed. |
+| USB-C laptop to external storage | [20 Gbps USB-C to USB-C data cable](/products/usb-cables/20gbps-pd-100w-type-c-to-type-c-usb3-2-cable/) | 1 or 2 m. Confirm the host and enclosure can negotiate the same mode. |
+| Drive mounted beside the port | [40 Gbps USB4 short cable](/products/usb-cables/usb4-40gbps-fpc-short-data-cable-13cm/) | 13 cm. Check the bend and clearance. This listing gives no display rating. |
+
+**Replacing an older cable?** If your order sheet says “USB 3.0 cable” or “USB 3.1 cable,” send a photo of both plugs and the speed shown by the computer. When comparing a replacement USB 3.2 cable, ask for the tested rate at the length you need. A USB-C data transfer cable that fits the drive can still limit its speed.
+
+For a USB-C to USB-C cable for data transfer, [compare more lengths and rates](/products/usb-cables/usb4/#usb-speed). See [USB4 vs USB 3.2](/resources/usb4-vs-usb-3-2-cable-oem-guide/) for host requirements.
+
+<h2 id="a-to-c">Do I need a USB-A to USB-C cable or an adapter?</h2>
+
+A USB-A to USB-C charging cable has two plugs. The rectangular end fits the charger and the oval end fits the device. If a retailer calls it a USB-C to USB-A cable, check the product photo before ordering. The name may simply put the phone end first.
+
+- **Ordering by drawing.** For a USB-A to USB Type-C cable, mark the computer end as Type-A and the device end as Type-C. Record the data rate separately.
+- **Tight spaces.** For a short USB-A to USB-C cable, measure the gap with room for the strain relief.
+- **Reusing a cable.** If you need to accept an existing USB-C plug, look for a [USB-C socket adapter](/products/usb-cables/usb-c-female-usb-3-1-male-keychain-adapter/) and check the required function separately.
+
+<h2 id="c-to-c">Can I use a USB-C to USB-C charging cable for a monitor?</h2>
+
+A C-to-C charging cable can power a screen without carrying its image. For a USB-C to USB-C monitor cable, confirm the host’s video output, the monitor input and the display mode supported by the cable. If you need one USB-C to USB-C cable for a portable monitor, check that the display accepts power and video on the same port. Test at the intended brightness and record whether the setup needs external power.
+
+If you only need a USB-C to USB-C cable for charging, compare the [PD rating and E-Marker record](/resources/usb-c-pd-100w-240w-sourcing-guide/) with the charger and device.
+
+</div>
+
 <section class="usb-brief-visual" aria-labelledby="usb-brief-title">
   <div class="usb-brief-visual__copy">
     <p class="section-label">Connector guide</p>

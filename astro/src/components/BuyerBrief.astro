@@ -1,0 +1,158 @@
+---
+interface Props { route:string }
+const {route}=Astro.props;
+type Choice=[string,string,string?,string?];
+type Row=[string,Choice[]];
+const products:Row=['Product',[
+  ['USB-C cable','Confirm both plug types, length, data rate and charging target.','USB Cable'],
+  ['HDMI cable','Match both plugs and test the screen mode at the ordered length.','HDMI Cable'],
+  ['DisplayPort cable','Name the video source, monitor input and signal direction.','DisplayPort Cable'],
+  ['Hub','Check the host port, operating system and simultaneous loads.','Hub / Dock'],
+  ['Wall charger','Check the plug, port layout and output per port.','Charger']
+]];
+const market:Row=['Sales market',[
+  ['US','Review the US pack and label against the exact model.'],
+  ['UK','Review UK packaging and the intended channel’s label requirements.'],
+  ['Germany','Check German artwork and the label fields for this model.'],
+  ['Other','Add your country and required label languages to the request.']
+]];
+const stage:Row=['Order stage',[
+  ['First sample','Return a marked sample and record any open checks before a volume quote.'],
+  ['Pilot order','Compare the pilot lot with the approved sample and packing list.'],
+  ['Repeat order','Check the last order number and list changes since the approved batch.']
+]];
+const briefs:Record<string,{tag:string,title:string,detail:string,program:string,fields:Row[]}>={
+  '/solutions/':{
+    tag:'Buying program',title:'How will you sell the product?',detail:'Choose a channel to see what to send with your first inquiry.',program:'',
+    fields:[['Channel',[
+      ['Wholesale','List pieces per model and a reorder window for an itemized quote.','Wholesale assortment','/solutions/wholesalers-distributors/'],
+      ['Private label','Send the logo and artwork revision for a proof and a marked sample.','Private label','/solutions/brands-private-label/'],
+      ['Retail','Send your SKU list and shelf or listing requirements for a pack review.','Retail and ecommerce','/solutions/retail-ecommerce/']
+    ]],products,market]
+  },
+  '/oem-odm/':{
+    tag:'Engineering review',title:'What needs to change?',detail:'Start with the closest existing model. Add a drawing for a new design.',program:'OEM / ODM',
+    fields:[['Scope',[
+      ['Logo or pack','Review print position and artwork against the unchanged product.'],
+      ['Connector or port','Compare the new interface drawing with the original and identify tests to repeat.'],
+      ['New design','Review feasibility, tooling and prototype requirements before quoting production.']
+    ]],products,stage]
+  },
+  '/solutions/brands-private-label/':{
+    tag:'Artwork review',title:'What should the sample include?',detail:'Identify the version your team will sign off before printing.',program:'Private label',
+    fields:[products,['Branding',[
+      ['Logo only','Check mark size, contrast and placement on the physical sample.'],
+      ['Retail box','Review the dieline, item code, barcode scan and printed specifications.'],
+      ['Box + insert','Match the insert, contents list and instructions to the packed sample.']
+    ]],market]
+  },
+  '/solutions/retail-ecommerce/':{
+    tag:'Listing review',title:'What goes on the shelf?',detail:'Build a list of photos, labels and sample checks for one sellable unit.',program:'Retail and ecommerce',
+    fields:[['Contents',[
+      ['One cable','Confirm the cable ends and length on the label and in the main image.','USB Cable'],
+      ['Cable two-pack','Verify the two lengths, pack count and barcode on the sealed pair.','USB Cable'],
+      ['Charger + cable','Check the plug, cable ends and joint charging performance on the packed set.','Multiple Categories']
+    ]],['Channel',[
+      ['Retail shelf','Review front and back photos, pack dimensions and a barcode scan.'],
+      ['Online store','Check the variant title and a photo of everything in the box.'],
+      ['Marketplace','Compare each variation with its own SKU, pack count and product images.']
+    ]],stage]
+  },
+  '/resources/usb-c-pd-100w-240w-sourcing-guide/':{
+    tag:'PD cable verification',title:'Which power target should we check?',detail:'Use a USB-C source and a device that support the requested profile.',program:'Evidence review',
+    fields:[['Power',[
+      ['60 W','Check the cable’s 3 A capability and the agreed power profile.'],
+      ['100 W','Request the 5 A cable identity and confirm the 20 V profile under load.'],
+      ['140 W','Verify the EPR cable identity and the 28 V, 5 A profile with both endpoints.'],
+      ['240 W','Verify the EPR cable identity and the 48 V, 5 A profile with both endpoints.']
+    ]],['Length',['0.5 m','1 m','2 m'].map((n):Choice=>[n,'Match the sample ID to the '+n+' build and its voltage drop record.'])],
+    ['Use',[
+      ['Charging','Record delivered power at the device during the agreed workload.'],
+      ['Charging + data','Measure file transfer separately and record the negotiated link speed.'],
+      ['Dock + display','Check the host video path and display mode while charging through the dock.']
+    ]]]
+  }
+};
+const brief=briefs[route];
+const defaults=brief.fields.map(([,opts])=>opts[0]);
+const ready='/get-a-quote/?'+new URLSearchParams({
+  source:route,program:brief.program||defaults[0][2]!,family:defaults[brief.program==='OEM / ODM'||!brief.program?1:0][2]||'USB Cable',
+  connection:brief.fields.map(([label],i)=>label+': '+defaults[i][0]).join(' / '),
+  evidence:defaults.map(d=>d[1]).join(' '),
+  ...(brief.fields[2][0]==='Sales market'?{destination:defaults[2][0]}:{})
+});
+---
+<section id="buyer-brief" class="sample-tool brief" aria-labelledby="brief-title" data-program={brief.program}>
+  <div class="settings">
+    <p class="overline">{brief.tag}</p>
+    <h2 id="brief-title">{brief.title}</h2>
+    <p>{brief.detail}</p>
+    {brief.fields.map(([name,choices])=>
+      <div class="row" role="group" aria-label={name}>
+        <b>{name}</b>
+        <div class="options">{choices.map(([label,note,value,page],i)=>
+          <button type="button" data-note={note} data-value={value} data-page={page} aria-pressed={i===0?'true':'false'}>{label}</button>
+        )}</div>
+      </div>)}
+  </div>
+  <aside>
+    <p class="overline">Your review checklist</p>
+    <div aria-live="polite">
+      <h3>{defaults[0][0]} · {defaults[1][0]}</h3>
+      <ol>{defaults.map(d=><li>{d[1]}</li>)}</ol>
+    </div>
+    <a class="go" href={ready}>Review inquiry →</a>
+    {defaults[0][3]&&<a class="more" href={defaults[0][3]}>View the wholesale program →</a>}
+    <small>Confirm the exact model, evidence and terms with your supplier.</small>
+  </aside>
+</section>
+<script>
+  const brief=document.querySelector<HTMLElement>('#buyer-brief');
+  if(brief){
+    const groups=Array.from(brief.querySelectorAll<HTMLElement>('.row'));
+    const link=brief.querySelector<HTMLAnchorElement>('.go')!;
+    const more=brief.querySelector<HTMLAnchorElement>('.more');
+    const url=new URL(link.href);
+    for(const group of groups){
+      const buttons=group.querySelectorAll('button');
+      buttons.forEach(b=>b.addEventListener('click',()=>{
+        buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(b===btn)));
+        const picks=groups.map(row=>row.querySelector<HTMLButtonElement>('[aria-pressed="true"]')!);
+        const labels=picks.map(btn=>btn.textContent!.trim());
+        const notes=picks.map(btn=>btn.dataset.note!);
+        if(more){
+          more.href=picks[0].dataset.page!;
+          more.textContent='View the '+labels[0].toLowerCase()+' program →';
+          url.searchParams.set('program',picks[0].dataset.value!);
+        }
+        const family=picks[more||brief.dataset.program==='OEM / ODM'?1:0].dataset.value;
+        if(family)url.searchParams.set('family',family);
+        if(groups[2].getAttribute('aria-label')==='Sales market'){
+          if(labels[2]==='Other')url.searchParams.delete('destination');
+          else url.searchParams.set('destination',labels[2]);
+        }
+        brief.querySelector('h3')!.textContent=labels[0]+' · '+labels[1];
+        brief.querySelectorAll('li').forEach((li,i)=>li.textContent=notes[i]);
+        url.searchParams.set('connection',groups.map((row,i)=>row.getAttribute('aria-label')+': '+labels[i]).join(' / '));
+        url.searchParams.set('evidence',notes.join(' '));
+        link.href=url.href;
+      }));
+    }
+  }
+</script>
+<style>
+  .brief{display:grid;grid-template-columns:1.24fr 1fr;border:1px solid #cedfd9;background:white;overflow:hidden;border-radius:18px}
+  .settings,aside{padding:clamp(24px,2.6vw,38px)}
+  .row{display:grid;gap:7px;margin-top:18px}.row b{font-size:14px}.row .options button{padding-inline:12px}
+  aside{background:linear-gradient(132deg,#10483c,#082d28);color:white;display:flex;flex-direction:column}
+  aside .overline{color:#9feacb}h3{font-size:clamp(22px,2vw,29px);letter-spacing:-.02em;color:white;margin:12px 0;line-height:1.25}
+  ol{list-style:none;padding:0;margin:0 0 20px;counter-reset:check}
+  li{display:grid;grid-template-columns:26px 1fr;gap:5px;counter-increment:check;font-size:15px;line-height:1.5;padding:10px 0;border-top:1px solid #ffffff28}
+  li::before{content:counter(check,decimal-leading-zero);font-weight:bold;color:#93e7bf;font-size:13px;padding-top:2px}
+  aside .go{margin-top:auto;background:#edfff6;color:#09392d}
+  aside .go:hover{background:#bcefd6}
+  small,.more{color:#d6ebe2;font-size:13px;margin-top:10px;line-height:1.45}
+  .more{font-size:15px;font-weight:600;text-underline-offset:4px}
+  @media(max-width:850px){.brief{grid-template-columns:1fr}}
+  @media(max-width:620px){.settings,aside{padding:20px 16px}.row .options{padding-right:22px}.row .options button{padding-inline:10px}.settings h2,aside .go{margin-right:30px}}
+</style>

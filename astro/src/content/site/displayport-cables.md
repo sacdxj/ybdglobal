@@ -13,6 +13,21 @@ primaryCtaHref: "/get-a-quote/?family=DisplayPort%20Cable"
 proofStatus: "OEM/ODM DisplayPort cable configurations confirmed per SKU quotation"
 ---
 
+<div class="sourcing-notes">
+
+<h2 id="dp14-options">DisplayPort 1.4 cables by signal direction</h2>
+
+Read the connection from the computer to the screen. These two models have different source plugs. Their listed refresh rates are specific to each build.
+
+| Computer output → monitor input | Reference model | Listed modes to verify |
+| --- | --- | --- |
+| Full-size DP → full-size DP | [DP 1.4 cable](/products/displayport-cables/ultra-clear-8k-dp-1-4-cable/) | 4K at 240 Hz or 8K at 60 Hz. Confirm the mode at the selected length from 1, 1.5, 2, 3 or 5 m. |
+| USB-C with video → full-size DP | [USB-C to DisplayPort 1.4 cable](/products/displayport-cables/usb-c-to-dp-8k-60hz-cable/) | 4K at 144 Hz or 8K at 60 Hz. Confirm the available length and the laptop’s video output. |
+
+For a DisplayPort 1.4 8K cable request, include the graphics card, monitor model, refresh rate, color settings and compression mode. Ask for a matching test record. If the monitor takes USB-C input, check the [reverse-direction option](/products/displayport-cables/dp21-type-c-to-dp-16k-bidirectional-cable/) first.
+
+</div>
+
 <section class="dp-brief-visual" aria-labelledby="dp-brief-title">
   <figure>
     <img src="/images/brand-visuals/products/displayport-cables-selection-brief.webp" alt="OEM DisplayPort 2.1 and 1.4 cable selection brief for workstation and high-refresh monitor programs" width="1200" height="896" loading="lazy" decoding="async" />
