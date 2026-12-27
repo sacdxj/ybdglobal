@@ -1,0 +1,144 @@
+---
+interface Props { page: { route:string; title:string; description:string; primaryCta:string; primaryCtaHref:string } }
+const {page} = Astro.props;
+const catalog = '/products/usb-cables/';
+const pd = catalog + 'high-power-pd/';
+const oem = '/oem/usb-cable-manufacturer/';
+const isCatalog = page.route === catalog;
+const isPD = page.route === pd;
+const visual = isCatalog
+  ? ['products/usb-cables-category-hero','Braided, flat and standard USB cables with different connector pairs']
+  : isPD
+    ? ['oem/oem-usb-c-right-angle-100w-cable','Braided USB-C cable with two right-angle connectors']
+    : ['oem/oem-usb-cable-factory-hero','USB cable samples with connector and packaging options'];
+const steps = [
+  ['01', 'Cable design', 'Send the connector pair, length and jacket preference. Include a photo or drawing if available.'],
+  ['02', 'Electrical requirements', 'List the charger, device and required power. Add data speed or display requirements if needed.'],
+  ['03', 'Order details', 'Share the order quantity, destination market, logo artwork and packaging requirements.']
+];
+const tiers = [
+  { watts:'60W', where:'Everyday charging', model:'Dual USB-C, 1 m or 2 m', slug:'usb-c-to-usb-c-pd-cable', check:'Check both charging ports and the cable length.' },
+  { watts:'100W', where:'Laptop charging', model:'Braided USB-C to USB-C', slug:'pd-100w-usb-c-to-c-braided-cable', check:'Request the 5A rating and E-Marker record for the selected length.' },
+  { watts:'240W', where:'Extended power range', model:'USB-C, 240W PD 3.1', slug:'thunderbolt-5-usb-c-80gbps-240w-cable', check:'Confirm EPR support on both devices and request cable test records.' }
+];
+---
+<section class:list={['usb-lead',{'usb-lead--pd':isPD,'page-hero--product':isPD,'page-hero--program':!isCatalog&&!isPD}]} aria-labelledby="usb-heading">
+  <div class="usb-lead__wrap">
+    <div class="usb-lead__copy">
+      <p class="usb-eyebrow">{isCatalog ? 'Cable selection' : isPD ? 'USB Power Delivery (PD)' : 'OEM & private label'}</p>
+      <h1 id="usb-heading">{page.title}</h1>
+      <p class="usb-intro">{page.description}</p>
+      <div class="usb-actions">
+        <a class="button button-primary" href={page.primaryCtaHref}>{page.primaryCta}</a>
+        {isCatalog ? <a class="button button-secondary" href="/request-sample/">Request Sample</a>
+          : isPD ? <a class="button button-secondary" href="#pd-comparison">Compare power levels</a>
+          : <a class="button button-secondary" href="/case-studies/oem-data-cable-logo-packaging-shipment/">View packaging case</a>}
+      </div>
+    </div>
+    <figure><img src={'/images/brand-visuals/'+visual[0]+'.webp'} alt={visual[1]} loading="eager" fetchpriority="high" /></figure>
+  </div>
+</section>
+{isCatalog ? (
+  <nav class="usb-shortcuts intent-bar--usb-collection" aria-label="Cable selection guides">
+    <a href={pd}>USB PD cables <span>100W & 240W</span></a>
+    <a href={catalog+'usb4/'}>USB4 cables <span>High-speed data</span></a>
+    <a href={oem}>Custom USB cables <span>OEM & packaging</span></a>
+  </nav>
+) : isPD ? (
+  <section class="usb-compare" id="pd-comparison">
+    <h2>Which power rating do you need?</h2>
+    <p>Start with the charger and device. Compare the listed models below, then confirm the power profile for the exact cable and length.</p>
+    <table>
+      <thead><tr><th>Power</th><th>Use</th><th>Reference model</th><th>Before ordering</th></tr></thead>
+      <tbody>{tiers.map(t => (
+        <tr><th scope="row">{t.watts}</th><td>{t.where}</td>
+          <td><a href={catalog+t.slug+'/'}>{t.model}</a></td><td>{t.check}</td>
+        </tr>
+      ))}</tbody>
+    </table>
+    <p class="usb-note">Need 140W? Share your charger and device models for a compatibility review. For file transfers, <a href={catalog+'usb4/'}>check data speed separately</a>.</p>
+  </section>
+) : (
+  <section class="usb-compare" id="custom-usb-cables">
+    <h2>Custom USB cables for OEM orders</h2>
+    <p>Use this checklist to request a quote. If a specification is still open, tell us what your sample needs to do.</p>
+    <ol>{steps.map(([n,label,detail])=><li><b>{n}</b><div><strong>{label}</strong><p>{detail}</p></div></li>)}</ol>
+    <p class="usb-note"><a href={catalog}>Compare USB cable models</a> or <a href="/quality-factory/#usb-cable-process-title">see how cables are assembled and inspected</a>.</p>
+  </section>
+)}
+<style>
+  .usb-lead { background:#edf1f3; color:#14232c; overflow:hidden }
+  .usb-lead__wrap,.usb-shortcuts,.usb-compare { width:min(1440px, calc(100% - 64px)); margin:0 auto }
+  .usb-lead__wrap { display:grid; grid-template-columns:51% 49%; align-items:center; position:relative }
+  .usb-lead__copy { padding:clamp(36px,4vw,58px) 0; position:relative; z-index:1 }
+  .usb-lead .usb-eyebrow { display:flex; align-items:center; gap:9px; margin:0 0 12px; color:#096534; font-size:.77rem; font-weight:750; text-transform:uppercase; letter-spacing:.13em }
+  .usb-eyebrow::before { content:""; width:25px; height:3px; background:#138548 }
+  .usb-lead h1 { font-size:clamp(2.3rem,3.75vw,3.65rem); font-weight:760; color:#101e26; line-height:1.055; letter-spacing:-.047em; margin:0; text-wrap:balance; max-width:685px }
+  .usb-lead.page-hero--program h1 { font-size:clamp(1.6rem,3.1vw,2.95rem); letter-spacing:-.048em }
+  .usb-lead .usb-intro { color:#36494f; line-height:1.6; max-width:58ch; margin:16px 0 22px; font-size:clamp(.98rem,1.2vw,1.1rem) }
+  .usb-actions { display:flex; gap:12px; flex-wrap:wrap }
+  .usb-actions .button { min-height:44px; border-radius:7px; font-weight:650; padding:12px 19px; font-size:.94rem; line-height:1.3; text-align:center; }
+  .usb-actions .button-primary { color:#fff; background:#11763e; border:1px solid #11763e; box-shadow:0 3px 7px #116b3520 !important }
+  .usb-actions .button-secondary { color:#16392a; background:transparent; border:1px solid #8caaa0 }
+  .usb-actions .button:hover { background:#07542c; color:white }
+  .usb-lead figure { margin:0; position:absolute; inset:0 -4% 0 48%; display:flex; align-items:center; justify-content:center; pointer-events:none; mask-image:linear-gradient(0deg,transparent,black 9%,black 91%,transparent) }
+  .usb-lead figure img { width:100%; height:100%; object-fit:contain; mask-image:linear-gradient(90deg,transparent,#000 9%,#000 96%,transparent); }
+  .usb-lead--pd figure img { width:88%; }
+  .usb-shortcuts { display:grid; grid-template-columns:repeat(3,1fr); background:white; margin:0 auto 26px; border:1px solid #dde5e1; border-top:none; border-radius:0 0 12px 12px; overflow:hidden }
+  .usb-shortcuts a { display:flex; align-items:center; gap:10px; color:#123a29; font-size:.98rem; padding:18px 22px; line-height:1.3; text-decoration:none; font-weight:730 }
+  .usb-shortcuts a+a { border-left:1px solid #e2e9e6 }
+  .usb-shortcuts span { color:#5a6d64; font-size:.85rem; font-weight:450 }
+  .usb-shortcuts a::after { content:'→'; margin-left:auto; color:#11773d; font-size:1.24rem; line-height:1 }
+  .usb-shortcuts a:hover { background:#eaf6ee }
+  .usb-compare { margin:clamp(24px,3.5vw,54px) auto; scroll-margin-top:105px }
+  .usb-compare h2 { font-size:clamp(1.6rem,2.5vw,2.2rem); line-height:1.12; letter-spacing:-.04em; color:#13272c; margin:0 0 10px }
+  .usb-compare p { color:#445660; font-size:1rem; margin:0; line-height:1.55; max-width:88ch }
+  .usb-compare table { width:100%; margin:22px 0 12px; text-align:left; border-spacing:0; border-collapse:separate; border-radius:12px; border:1px solid #d6e1dc; overflow:hidden; background:white; line-height:1.5 }
+  .usb-compare td,.usb-compare th { padding:14px 20px; vertical-align:middle; text-align:left; font-size:.96rem; border:0 }
+  .usb-compare thead th { background:#16382d; color:white; font-size:.85rem; font-weight:650 }
+  .usb-compare tbody th { color:#08743a; font-size:1.35rem; font-weight:740; letter-spacing:-.025em }
+  .usb-compare tbody tr+tr>* { border-top:1px solid #e3eae6 }
+  .usb-compare td:last-child { width:42%; color:#405254 }
+  .usb-compare a { color:#0a683b; font-weight:630; text-decoration:underline; text-underline-offset:3px }
+  .usb-compare .usb-note { font-size:.925rem; margin-top:15px; max-width:none }
+  .usb-compare ol { margin:22px 0 12px; padding:23px 0; display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid #d2ded8; list-style:none; gap:26px }
+  .usb-compare li { display:flex; gap:13px; padding-right:14px }
+  .usb-compare li b { color:#118149; font-size:1.2rem; line-height:1.27; font-variant-numeric:tabular-nums }
+  .usb-compare li strong { font-size:1.1rem; letter-spacing:-.02em }
+  .usb-compare li p { margin-top:6px; font-size:.96rem }
+  @media(max-width:1100px) {
+    .usb-lead__wrap,.usb-shortcuts,.usb-compare { width:calc(100% - 48px) }
+    .usb-shortcuts a { display:grid; grid-template-columns:1fr auto; gap:5px; padding:14px 18px }
+    .usb-shortcuts a::after { grid-row:1 / 3; grid-column:2 }
+    .usb-shortcuts span { grid-column:1 }
+    .usb-lead__wrap { grid-template-columns:55% 45% }
+    .usb-lead figure { left:53% }
+    .usb-actions .button { padding:11px 13px; font-size:.87rem }
+    .usb-compare td,.usb-compare th { padding:12px }
+  }
+  @media(max-width:760px) {
+    .usb-lead__wrap,.usb-shortcuts,.usb-compare { width:calc(100% - 32px) }
+    .usb-lead__wrap { display:block }
+    .usb-lead__copy { padding:26px 0 4px }
+    .usb-lead h1 { font-size:clamp(1.85rem,7.3vw,2.65rem); max-width:100%; text-wrap:pretty }
+    .usb-lead.page-hero--program h1 { font-size:clamp(1.5rem,6.45vw,2.4rem); text-wrap:balance }
+    .usb-lead .usb-intro { font-size:.935rem; line-height:1.45; margin:12px 0 15px }
+    .usb-actions { gap:8px }
+    .usb-actions .button { font-size:.84rem; padding:10px 12px; flex:1 1 auto }
+    .usb-lead figure { position:relative; inset:auto; margin:0 auto; height:clamp(128px,37vw,200px); overflow:hidden }
+    .usb-lead figure img { height:158%; width:100% }
+    .usb-lead--pd figure img { height:108% }
+    .usb-shortcuts { margin-bottom:15px }
+    .usb-shortcuts a { display:flex; justify-content:center; padding:13px 6px; font-size:.84rem; text-align:center; text-wrap:balance }
+    .usb-shortcuts span,.usb-shortcuts a::after { display:none }
+    .usb-compare ol { grid-template-columns:1fr; gap:15px; margin-top:16px; padding:16px 0 }
+    .usb-compare li p { margin-top:2px; font-size:.91rem }
+    .usb-compare table,.usb-compare tbody { display:block }
+    .usb-compare thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+    .usb-compare tbody tr { display:grid; grid-template-columns:70px 1fr; padding:15px; gap:5px 8px }
+    .usb-compare tbody tr+tr { border-top:1px solid #dce6df }
+    .usb-compare tbody tr+tr>* { border-top:0 }
+    .usb-compare tbody th { grid-row:1 / 4; padding:0; font-size:1.16rem }
+    .usb-compare td,.usb-compare td:last-child { width:auto; padding:0; font-size:.9rem; grid-column:2 }
+  }
+</style>

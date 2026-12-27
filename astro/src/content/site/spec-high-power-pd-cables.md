@@ -1,32 +1,26 @@
 ---
-title: "100W & 240W PD USB-C Cables | B2B Wholesale"
-description: "Wholesale & OEM/ODM 100W PD (5A) and 240W PD 3.1 EPR USB-C fast charging cables. Braided nylon, 90-degree elbow, auto-cutoff & custom logo options."
+title: "USB PD Cables for 100W & 240W Projects"
+description: "Compare USB-C Power Delivery cables for laptop and device charging. Choose a power level, review a reference model and request a sample for your application."
 route: "/products/usb-cables/high-power-pd/"
 pageType: "product-collection"
-primaryKeyword: "240w 100w pd usb c cable wholesale"
+primaryKeyword: "usb pd cable"
 audience: "Phone and laptop accessory wholesalers, regional distributors and private-label electronics brands"
 intent: "High-power PD USB-C cable specification comparison and B2B RFQ"
 buyerStage: "Mid to Bottom"
 status: "published"
-primaryCta: "Request High-Power PD Quote"
+primaryCta: "Request a PD Cable Quote"
 primaryCtaHref: "/get-a-quote/?program=OEM%20%2F%20ODM&family=USB%20Cable&requirement=Charging%20power"
 proofStatus: "100W & 240W PD USB-C cable configurations confirmed per SKU datasheet and sample test"
 ---
 
-## 100W & 240W PD Fast Charging USB-C Cables for Wholesale & Private Label
+## Ordering fast charging USB-C cables in bulk
 
-Fast charging above 60W (3A) requires proper **E-Marker chip negotiation, low-resistance power conductors and durable strain relief**. This specification hub brings together YBD Global's B2B **100W PD (20V/5A), 140W and 240W PD 3.1 EPR (48V/5A)** cable platforms—covering standard braided nylon, 90-degree gaming/desk elbows, smart auto-cutoff LED designs and phone-holder braided cables.
+For a USB PD cable quote, share the charger and device models, required length and target power. Ask for the cable marking, E-Marker details and sample test record for your chosen configuration. Check the transfer rate separately if you also need data.
 
-## High-Power PD USB-C Selection Matrix
+A 100W label alone does not establish USB Power Delivery support. For USB-A charging or automatic cutoff requirements, [compare the other USB cable models](/products/usb-cables/#cable-finder) and confirm the charging protocol with your sample.
 
-| Wattage Tier | Voltage / Current | E-Marker Required? | Best Channel Fit | Typical Lengths |
-| --- | --- | --- | --- | --- |
-| **60W PD** | 20V / 3A | No | Entry retail packs, phone & tablet bundles | 0.5 m / 1 m / 2 m |
-| **100W PD** | 20V / 5A | **Yes** | Mainstream laptop & universal fast-charge wholesale lines | 0.5 m / 1 m / 2 m / 3 m |
-| **240W PD 3.1 EPR** | 48V / 5A | **Yes (EPR)** | Flagship private-label lines, gaming laptops, future-proof SKUs | 1 m / 1.5 m / 2 m |
+## Related OEM and technical resources
 
-## Related OEM & Technical Resources
-
-- Planning a full private-label cable series? Visit our [USB & USB-C Cable Manufacturer](/oem/usb-cable-manufacturer/) page.
-- Want to understand E-Marker chips, copper gauge trade-offs and MOQ breaks before quoting? Read our [B2B 60W, 100W & 240W PD Cable Sourcing Guide](/resources/usb-c-pd-100w-240w-sourcing-guide/).
-- Need 20Gbps–80Gbps data & video bandwidth too? See [USB4 & Thunderbolt 5 Cables](/products/usb-cables/usb4/) or browse all [USB & USB-C Cables](/products/usb-cables/).
+- [Compare 60W, 100W and 240W requirements before ordering samples](/resources/usb-c-pd-100w-240w-sourcing-guide/).
+- [Review custom lengths, connector options and private-label packaging](/oem/usb-cable-manufacturer/).
+- [Compare USB4 and high-speed cable models](/products/usb-cables/usb4/).

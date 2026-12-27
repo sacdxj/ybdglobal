@@ -1,5 +1,5 @@
 ---
-import type {Product} from '../data/products';
+import {isHighPowerPD, type Product} from '../data/products';
 interface Props{products:Product[];title?:string;sourceRoute?:string;compact?:boolean}
 const {products,title='Product Platforms',sourceRoute='/products/',compact=false}=Astro.props;
 const quoteHref=(product:Product)=>`/get-a-quote/?program=${encodeURIComponent('Direct product sourcing')}&family=${encodeURIComponent(product.family)}&product=${encodeURIComponent(product.model)}&source=${encodeURIComponent(sourceRoute)}`;
@@ -22,46 +22,188 @@ const cardFacts=(product:Product)=>(product.cardFacts??[
   {label:'Length',value:product.lengths},
 ]).map(f=>({label:f.label,value:compactFactValue(f.value)}));
 
-const usbTags=(product:Product)=>{
-  const blob=`${product.model} ${product.power} ${product.dataRate} ${product.interface}`.toLowerCase();
-  const tags:string[]=['all'];
-  if(/thunderbolt|usb4|80gbps|40gbps|20gbps|140w|240w/.test(blob)) tags.push('highspeed');
-  if(/100w|140w|240w/.test(blob)) tags.push('100w');
-  if(/60w|65w|66w|5a pd/.test(blob)) tags.push('60w');
-  if(/elbow|90|folding|bracket|stand|cutoff|power-off|transparent|fpc/.test(blob)) tags.push('special');
+const usbSummary = (product:Product) => {
+  const spec = product.usbSelection;
+  if (!spec || spec.pair === 'adapter') return product.cardLabel ?? product.family;
+  const pair = {ac:'USB-A to USB-C',cc:'USB-C to USB-C',varies:'Connector options'}[spec.pair];
+  const speed = spec.gbps && (spec.gbps < 1 ? `${spec.gbps * 1000} Mbps` : `${spec.gbps} Gbps`);
+  const power = spec.watts && `${spec.watts}W${spec.pd ? ' PD' : ''}`;
+  return [pair,power,speed].filter(Boolean).join(' · ');
+};
+const usbTags = (product:Product) => {
+  const spec = product.usbSelection;
+  if (!spec || spec.pair === 'adapter') return spec?.pair ?? '';
+  const tags:string[] = [spec.pair, 'charge'];
+  if (spec.gbps) tags.push('data');
+  if ((spec.gbps ?? 0) >= 20) tags.push('highspeed');
+  if (isHighPowerPD(product)) tags.push('100w');
+  if (spec.watts && spec.watts >= 60 && spec.watts <= 66) tags.push('60w');
+  if (spec.shape) tags.push('special');
   return tags.join(' ');
 };
+const groups = [
+  {id:'pair', title:'Connectors', choices:[['all','All types'],['ac','USB-A to USB-C cables'],['cc','USB-C to USB-C cables'],['adapter','Adapters']]},
+  {id:'use', title:'Application', choices:[['all','All uses'],['charge','Charging'],['data','Data transfer'],['highspeed','20 Gbps+'],['100w','100W–240W PD'],['60w','60W–66W'],['special','Elbow / Auto-cutoff / Stand']]}
+];
+const shown = isUsbCollection
+  ? [...products].sort((a,b) => Number(a.usbSelection?.pair === 'adapter') - Number(b.usbSelection?.pair === 'adapter'))
+  : products;
+
 ---
 {products.length>0&&<section class:list={['product-section',{'product-section--compact':compact,'product-section--single':products.length===1,'product-section--displayport':isDisplayPortCollection,'product-section--usb':isUsbCollection,'product-section--charger':isChargerCollection,'product-section--hdmi':isHdmiCollection,'product-section--hub':isHubCollection}]} data-product-grid-root>
+  {isUsbCollection ? (
+    <div id="cable-finder" class="cable-finder" data-usb-filters>
+      <div class="finder-head">
+        <h2>Find USB cables</h2>
+        <div><a class="results-link" href="#usb-results">View <output aria-live="polite">{products.length} models</output> ↓</a><button type="button" data-reset>Reset</button></div>
+      </div>
+      {groups.map(group => (
+        <div class="finder-row" role="group" aria-label={group.title} data-group={group.id}>
+          <span>{group.title}</span>
+          <div>{group.choices.map(([key,label]) => (
+            <button type="button" data-filter={key} aria-pressed={key==='all'?'true':'false'}>{label}</button>
+          ))}</div>
+        </div>
+      ))}
+      <div class="finder-advice">
+        <p data-tip>For USB charging cables, check the charger output and the power your device accepts.</p>
+        <a href="#usb-brief-title">Which Type-C charging cables fit?</a>
+      </div>
+      <nav class="use-guide" id="usb-applications" aria-label="USB cable selection by use">
+        <a href="/products/usb-cables/usb-c-to-usb-c-pd-cable/">
+          <strong>USB-C charging cables</strong>
+          <span>60W C-to-C charge cable in 1 m and 2 m lengths.</span>
+        </a>
+        <a href="/products/usb-cables/high-power-pd/#pd-comparison">
+          <strong>Fast charging USB-C cables</strong>
+          <span>Check PD requirements for 60W, 100W and 240W.</span>
+        </a>
+        <a href="/resources/usb4-vs-usb-3-2-cable-oem-guide/">
+          <strong>USB-C cables for data transfer</strong>
+          <span>Compare USB 3.2 and USB4 speeds. Check the length.</span>
+        </a>
+      </nav>
+      <details id="usb-direction" class="direction-check">
+        <summary>Looking for USB-C to USB-A cables?</summary>
+        <div>
+          <p><strong>USB-A port on your charger or computer?</strong> If your device has a USB-C port, select USB-A to USB-C above. Choose Data transfer if you need a listed speed.</p>
+          <p><strong>USB-C computer and a USB-A socket on the device?</strong> Check the device manual first. Send both model numbers and tell us which device supplies power. <a href="/get-a-quote/?family=USB%20Cable&connection=USB-C%20host%20and%20USB-A%20device%20socket&requirement=Verify%20port%20roles%20and%20power%20direction%20before%20cable%20selection&source=%2Fproducts%2Fusb-cables%2F">Request a cable compatibility check</a></p>
+          <p><strong>USB-C computer and a USB-A plug on the accessory?</strong> You need a USB-A socket on the adapter. The two adapters listed here have the opposite layout. Please confirm availability before ordering.</p>
+          <a href="/get-a-quote/?family=USB%20Cable&connection=USB-C%20host%20port%20to%20USB-A%20accessory%20plug&requirement=Check%20USB-C%20male%20to%20USB-A%20female%20availability%20and%20compatibility&source=%2Fproducts%2Fusb-cables%2F">Check this adapter configuration</a>
+        </div>
+      </details>
+    </div>
+  ) : (
+    <>
   <div class="section-label">B2B OEM/ODM product platforms</div>
   <h2>{title}</h2>
   <p class="product-section__note">{compact?'Compare reference B2B configurations below, then open a model to review specifications or request a custom quote.':'Representative configurations for this sourcing program. Request an RFQ for custom lengths, logo marking, packaging and destination-market compliance.'}</p>
-  {isUsbCollection&&<div class="usb-filter-bar" role="toolbar" aria-label="Filter USB cables by specification" data-usb-filters>
-    <button type="button" class="usb-filter-pill is-active" data-filter="all">All Models ({products.length})</button>
-    <button type="button" class="usb-filter-pill" data-filter="highspeed">Thunderbolt 5 / USB4 / 20Gbps+</button>
-    <button type="button" class="usb-filter-pill" data-filter="100w">100W – 240W PD</button>
-    <button type="button" class="usb-filter-pill" data-filter="60w">60W – 66W Everyday</button>
-    <button type="button" class="usb-filter-pill" data-filter="special">Elbow / Auto-Cutoff / Stand</button>
-  </div>}
-  <div class="product-grid">{products.map(product=><article class="product-card" data-tags={isUsbCollection?usbTags(product):undefined}><div class="product-card__visual">{product.images?.[0]&&<img src={product.images[0].src} alt={product.images[0].alt} loading="lazy"/>}<div class="product-card__badge"><span>{product.family}</span><small>{product.cardLabel??product.interface}</small></div></div><div class="product-card__body"><p class="product-card__kicker">{(isCondensedCollection || compact) ? (product.cardLabel ?? product.family) : `${product.interface} / ${product.power}`}</p><h3><a href={productHref(product)}>{product.model}</a></h3><p>{product.bestFor}</p><div class="mini-specs">{cardFacts(product).map(fact=><span><small>{fact.label}</small><b>{fact.value}</b></span>)}</div><div class="product-card__footer"><a href={productHref(product)}>{product.detailReady?'Review product':'Configure in RFQ'}</a></div></div></article>)}</div>
+    </>
+  )}
+  <div class="product-grid" id={isUsbCollection ? "usb-results" : undefined}>{shown.map(product=><article class="product-card" data-tags={isUsbCollection?usbTags(product):undefined}><div class="product-card__visual">{product.images?.[0]&&<img src={product.images[0].src} alt={product.images[0].alt} loading="lazy"/>}<div class="product-card__badge"><span>{product.family}</span><small>{product.cardLabel??product.interface}</small></div></div><div class="product-card__body"><p class="product-card__kicker">{isUsbCollection ? usbSummary(product) : (isCondensedCollection || compact) ? (product.cardLabel ?? product.family) : `${product.interface} / ${product.power}`}</p><h3><a href={productHref(product)}>{product.model}</a></h3><p>{isUsbCollection && product.usbSelection?.gbps ? 'Listed lengths · ' + product.lengths : product.bestFor}</p><div class="mini-specs">{cardFacts(product).map(fact=><span><small>{fact.label}</small><b>{fact.value}</b></span>)}</div><div class="product-card__footer"><a href={productHref(product)}>{product.detailReady?'Review product':'Configure in RFQ'}</a></div></div></article>)}</div>
 </section>}
-{isUsbCollection&&<script is:inline>
-  (() => {
-    const bar = document.querySelector('[data-usb-filters]');
-    if (!bar) return;
-    const root = bar.closest('[data-product-grid-root]');
-    const cards = root ? [...root.querySelectorAll('.product-card[data-tags]')] : [];
-    const btns = [...bar.querySelectorAll('[data-filter]')];
-    btns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-filter') || 'all';
-        btns.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        cards.forEach((card) => {
-          const tags = (card.getAttribute('data-tags') || '').split(/\s+/);
-          card.style.display = key === 'all' || tags.includes(key) ? '' : 'none';
-        });
-      });
-    });
-  })();
-</script>}
+<script>
+  document.querySelectorAll<HTMLElement>('[data-usb-filters]').forEach(bar => {
+    const cards = Array.from(bar.closest('[data-product-grid-root]')!.querySelectorAll<HTMLElement>('[data-tags]'));
+    const group = (id:string) => Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-group="' + id + '"] button'));
+    const pairs = group('pair');
+    const uses = group('use');
+    const matches = (card:HTMLElement, key:string) => key === 'all' || card.dataset.tags!.split(' ').includes(key);
+    const tips:Record<string,string> = {
+      data:'Speeds are supplier ratings. Ask for a test report for your chosen length and confirm both ports support the speed.',
+      highspeed:'These models list at least 20 Gbps. Request a test report for the length you need.',
+      charge:'Check the charger, device and charging protocol together. A power rating alone does not establish USB PD support.',
+      '100w':'These USB-C to USB-C models list USB Power Delivery. Confirm the power profile and E-Marker for your sample.',
+      '60w':'Compare the listed power for each base model. Optional upgrades require a separate quote.',
+      special:'Check the plug angle, cutoff behavior or stand fit on the selected sample.',
+      ac:'USB-A to USB-C cables have a plug at each end. For a socket, check the adapter options instead.',
+      cc:'USB-C to USB-C cables fit two Type-C ports. Choose a charging profile or a data rate separately.',
+      adapter:'Check the plug and socket direction. These adapters are separate from the cable ranges.',
+      all:bar.querySelector('[data-tip]')!.textContent!
+    };
+    let pair = 'all';
+    let use = 'all';
+    function refresh() {
+      const compatible = cards.filter(card => matches(card,pair));
+      for (const b of uses) {
+        b.disabled = !compatible.some(card => matches(card,b.dataset.filter!));
+        if (b.disabled && use === b.dataset.filter) use = 'all';
+      }
+      for (const b of pairs) b.setAttribute('aria-pressed',String(b.dataset.filter === pair));
+      for (const b of uses) b.setAttribute('aria-pressed',String(b.dataset.filter === use));
+      let count = 0;
+      for (const card of cards) {
+        card.hidden = !matches(card,pair) || !matches(card,use);
+        if (!card.hidden) count++;
+      }
+      bar.querySelector('output')!.textContent = count + (count === 1 ? ' model' : ' models');
+      bar.querySelector('[data-tip]')!.textContent = tips[use === 'all' ? pair : use];
+    }
+    pairs.forEach(b => b.onclick = () => { pair = b.dataset.filter!; refresh(); });
+    uses.forEach(b => b.onclick = () => { use = b.dataset.filter!; refresh(); });
+    bar.querySelector<HTMLButtonElement>('[data-reset]')!.onclick = () => { pair = use = 'all'; refresh(); };
+    refresh();
+  });
+</script>
+<style>
+  .product-section--usb .product-card .product-card__kicker { white-space:normal !important; line-height:1.45 !important; text-transform:none !important; letter-spacing:.02em !important; font-size:.82rem !important; }
+  .product-section--usb .product-card[hidden] { display:none !important }
+  .product-section--usb.product-section--compact:has(.cable-finder) { display:block !important; margin-top:0; padding-top:0; }
+  .cable-finder { margin:0 0 26px; padding:22px 26px; border:1px solid #d8e2dc; border-radius:16px; background:white; scroll-margin-top:112px; text-align:left; }
+  .finder-head,.finder-head div,.finder-row,.finder-row div { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .finder-head { justify-content:space-between; margin-bottom:14px }
+  .cable-finder .finder-head h2 { margin:0; color:#15221d; font-size:clamp(1.32rem,2.1vw,1.72rem); letter-spacing:-.035em; line-height:1.2; }
+  .finder-head output { color:#116834; font-weight:700; font-size:.92rem; font-variant-numeric:tabular-nums }
+  .finder-head button { border:0; background:none; text-decoration:underline; color:#385445; padding:8px; font-size:.86rem; cursor:pointer }
+  .finder-row { flex-wrap:nowrap; padding:10px 0; border-top:1px solid #edf1ee }
+  .finder-row span { flex:0 0 108px; font-weight:700; font-size:.86rem; color:#3f514b }
+  .finder-row button { padding:9px 14px; cursor:pointer; border-radius:8px; line-height:1.3; font-size:.87rem; font-weight:600; background:#fff; color:#233b33; border:1px solid #ccd9d2 }
+  .finder-row button:hover:not(:disabled) { border-color:#0f7d42; color:#126634 }
+  .finder-row button[aria-pressed="true"],.finder-row button[aria-pressed="true"]:hover:not(:disabled) { background:#12763d; color:white; border-color:#12763d }
+  .finder-row button:disabled { cursor:default; background:#f4f5f4; color:#839188; border-color:transparent }
+  .finder-head .results-link { display:inline-block; color:#116834; padding:7px 0; font-size:.92rem; font-weight:650; text-underline-offset:3px }
+  .finder-advice { display:flex; gap:6px 18px; flex-wrap:wrap; align-items:baseline }
+  .finder-advice a { font-weight:600; font-size:.875rem; line-height:1.5; text-underline-offset:3px; color:#096535 }
+  #usb-results,:global(#usb-brief-title) { scroll-margin-top:120px }
+  @media(max-width:900px) { #usb-results,:global(#usb-brief-title) { scroll-margin-top:225px } }
+  .use-guide { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid #dce5df; margin:16px 0 0; padding:15px 0; scroll-margin-top:125px }
+  .use-guide a { position:relative; padding:1px 38px 1px 18px; text-decoration:none; color:#0c6236; line-height:1.35 }
+  .use-guide a:first-child { padding-left:0 }
+  .use-guide a+a { border-left:1px solid #dce5df }
+  .use-guide a::after { content:'→'; position:absolute; right:13px; top:0; font-size:1.12rem; color:#11763e }
+  .use-guide strong { display:block; font-size:.97rem; letter-spacing:-.015em; font-weight:700 }
+  .use-guide span { display:block; color:#495d56; font-size:.86rem; margin-top:5px; line-height:1.4 }
+  .use-guide a:hover strong,.use-guide a:focus-visible strong { text-decoration:underline; text-underline-offset:3px }
+  .direction-check { margin-top:10px; color:#233b33; scroll-margin-top:125px }
+  .direction-check summary { display:flex; align-items:center; gap:9px; min-height:34px; cursor:pointer; list-style:none; color:#16392a; font-size:.92rem; font-weight:650; line-height:1.4 }
+  .direction-check summary::-webkit-details-marker { display:none }
+  .direction-check summary::before { content:'+'; border:1px solid #a3c9b4; border-radius:50%; width:20px; height:20px; flex:none; display:grid; place-items:center; color:#0b6f3a; font-size:1rem; line-height:1 }
+  .direction-check[open] summary::before { content:'−' }
+  .direction-check div { padding:12px 16px; margin-top:8px; border-left:3px solid #178147; background:#f3f8f5; line-height:1.55; font-size:.9rem }
+  .direction-check div p { max-width:92ch; margin:0 0 9px; line-height:1.55; color:#294237; font-size:inherit }
+  .direction-check div a { font-weight:650; color:#096535; text-underline-offset:3px; text-decoration:underline }
+  @media(max-width:900px) {
+    .use-guide { grid-template-columns:1fr; padding:0; margin-top:12px }
+    .use-guide a,.use-guide a:first-child { padding:11px 26px 11px 0 }
+    .use-guide a+a { border-left:none; border-top:1px solid #edf1ee }
+    .use-guide a::after { right:2px; top:10px }
+    .use-guide span { margin-top:2px; font-size:.82rem }
+    .use-guide strong { font-size:.92rem }
+    .direction-check summary { font-size:.875rem; min-height:44px }
+    .direction-check div { padding:10px 12px }
+    .direction-check,.use-guide { scroll-margin-top:225px }
+  }
+  .cable-finder button:focus-visible { outline:3px solid #2366c6; outline-offset:2px }
+  .cable-finder p[data-tip] { color:#485f53; font-size:.875rem; margin:4px 0 0; max-width:none; line-height:1.5 }
+  @media(max-width:760px) {
+    .cable-finder { padding:16px; margin-bottom:18px; border-radius:12px }
+    .finder-row { display:block; padding:10px 0 }
+    .finder-row span { display:block; margin-bottom:7px }
+    .finder-row div { gap:6px }
+    .finder-row button { padding:10px; font-size:.82rem; min-height:40px }
+    .finder-head { margin-bottom:8px; gap:4px }
+    .finder-head h2 { flex-basis:100% }
+    .finder-head div { justify-content:space-between; width:100% }
+    .finder-head .results-link { padding:4px 0 }
+  }
+</style>

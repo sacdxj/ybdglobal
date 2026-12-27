@@ -12,6 +12,14 @@ export interface Product {
   customization: string[];
   proofStatus: string;
   detailReady?: boolean;
+  // Listed base configuration only. Alternatives and unconfirmed options stay out of numeric filters.
+  usbSelection?: {
+    pair: 'ac' | 'cc' | 'adapter' | 'varies';
+    watts?: number;
+    pd?: boolean;
+    gbps?: number;
+    shape?: 'elbow' | 'cutoff' | 'stand';
+  };
   cardLabel?: string;
   cardFacts?: Array<{label:string;value:string}>;
   images?: Array<{src:string;alt:string;label:string}>;
@@ -90,6 +98,7 @@ export const products: Product[] = [
       ['2 m','US$2.45/piece']
     ] },
   { model:'USB-C Female to USB 3.1 Male Adapter with Keychain, Aluminum Casing, OTG Adapter', slug:'/products/usb-cables/usb-c-female-usb-3-1-male-keychain-adapter/', family:'USB Cable', interface:'USB-A male to USB-C female adapter', power:'Supplier image lists up to 3A and 60W; confirm on selected sample and connected devices', dataRate:'USB 3.1 claim in seller title and image; transfer speed requires selected-sample verification', video:'Not positioned for display output', material:'Aluminum casing as stated by seller', lengths:'Compact adapter; dimensions not supplied', bestFor:'Wholesale USB-A to USB-C adapter programs needing a portable keychain attachment; verify OTG and device compatibility on the selected sample', customization:['MOQ 50 pieces','50–499 pieces: US$0.60/piece','500–999 pieces: US$0.58/piece','1,000+ pieces: US$0.56/piece'], proofStatus:'Seller-supplied title, six images, MOQ and tier prices; electrical, data and OTG claims require selected-sample verification', detailReady:true, cardLabel:'USB-C female keychain adapter', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'50–499 pcs',value:'US$0.60/pc'},{label:'500–999 pcs',value:'US$0.58/pc'},{label:'1,000+ pcs',value:'US$0.56/pc'}],
+    usbSelection:{pair:'adapter'},
     images:[
       {src:'/images/products/usb-c-female-usb-3-1-male-keychain-adapter/01-main.webp',alt:'Four USB-A male to USB-C female keychain adapters with lanyards in black, red, gray and silver',label:'Keychain color options'},
       {src:'/images/products/usb-c-female-usb-3-1-male-keychain-adapter/02-keyrings.webp',alt:'Four USB-A male to USB-C female adapters with key rings in black, gray, red and silver',label:'Key ring options'},
@@ -113,6 +122,7 @@ export const products: Product[] = [
       ['1,000+ pieces','US$0.56/piece']
     ] },
   { model:'USB 2.0 Male to Type-C Female Adapter – Charging Converter for Apple iPhone 15', slug:'/products/usb-cables/usb-2-0-male-to-type-c-female-adapter-iphone-15/', family:'USB Cable', interface:'USB-A male to USB-C female adapter', power:'Charging support; output depends on the connected charger and cable', dataRate:'USB 2.0; image states 480 Mbps, pending selected-sample verification', video:'Not positioned for display output', material:'Metal-look housing; exact material requires confirmation', lengths:'20 × 14 × 6 mm shown in supplied dimension image', bestFor:'USB-A chargers or computer ports connecting to USB-C cables for iPhone 15 accessory programs; confirm charger, cable and device compatibility before ordering', customization:['Large stock available, quantity subject to confirmation','1–99 pieces: US$0.45/piece reference price only; orders below 100 pieces are not accepted','100–499 pieces: US$0.42/piece','500+ pieces: US$0.39/piece'], proofStatus:'Title, six images, dimensions, tier prices and stock statement supplied by seller; performance and device compatibility require sample verification', detailReady:true, cardLabel:'USB-A to USB-C adapter', cardFacts:[{label:'1–99 pcs',value:'US$0.45/pc*'},{label:'100–499 pcs',value:'US$0.42/pc'},{label:'500+ pcs',value:'US$0.39/pc'},{label:'Stock',value:'Large stock available'}],
+    usbSelection:{pair:'adapter'},
     images:[
       {src:'/images/products/usb-a-male-usb-c-female-adapter/01-silver.webp',alt:'Silver USB-A male to USB-C female adapter shown from two angles',label:'Silver product view'},
       {src:'/images/products/usb-a-male-usb-c-female-adapter/02-features.webp',alt:'USB-A to USB-C adapter supplier image with charging and data feature claims',label:'Supplied feature image'},
@@ -135,6 +145,7 @@ export const products: Product[] = [
       ['Stock','Large stock available; confirm current quantity before order']
     ] },
   { model:'USB4 40Gbps 100W PD Short FPC Cable (13cm, E-Marker)', slug:'/products/usb-cables/usb4-40gbps-fpc-short-data-cable-13cm/', family:'USB Cable', interface:'USB-C to USB-C short FPC cable for laptop, power bank and phone accessory programs', power:'100W PD and E-Marker', dataRate:'USB4 40Gbps and product images', video:'Not positioned for display output in reference specification sheet', material:'FPC short cable format', lengths:'13 cm', bestFor:'Laptop, power-bank, phone, portable-device and private-label accessory programs needing a compact short USB-C cable with 40Gbps and 100W', customization:['MOQ 100 pcs','US$2.00 / piece','Custom packaging supported','Custom logo supported','Packaging artwork, logo method and carton details by quotation'], proofStatus:'Reference title, product images, MOQ and unit price captured', detailReady:true, cardLabel:'USB4 40Gbps short cable', cardFacts:[{label:'MOQ',value:'100 pcs'},{label:'Price',value:'US$2.00 / piece'},{label:'Length',value:'13 cm'},{label:'Logo',value:'Supported'}],
+    usbSelection:{pair:'cc', watts:100, pd:true, gbps:40},
     images:[
       {src:'/images/products/usb4-40gbps-fpc-short-data-cable-13cm/01-main.webp',alt:'USB4 40Gbps Type-C short FPC cable product image with black flexible cable body and purple connector housings',label:'Product view'},
       {src:'/images/products/usb4-40gbps-fpc-short-data-cable-13cm/02-40gbps-transfer.webp',alt:'Short USB-C cable transferring data to a laptop with 40Gbps speed',label:'Data transfer'},
@@ -165,6 +176,7 @@ export const products: Product[] = [
       ['Commercial note','MOQ, price, logo and packaging terms should be reconfirmed before order approval']
     ] },
   { model:'YBD-L421D USB-A to USB-C Cable', slug:'/products/usb-cables/usb-c-fast-charging-cable/', family:'USB Cable', interface:'USB-A to USB-C', power:'Supplier lists 6A / 66W', dataRate:'Charging + data transmission; data rate not stated', video:'Not positioned for display output', material:'PVC jacket, pure copper conductor, braided shielding', lengths:'1 m / 2 m', bestFor:'Mobile-device charging cable ranges, wholesale programs and private-label evaluation', customization:['White color','1 m / 2 m','Packaging by project','Logo / shell options require confirmation'], proofStatus:'Factory reference captured; electrical, protocol, compliance and commercial claims require source documents', detailReady:true, cardFacts:[{label:'Power',value:'6A / 66W'},{label:'Build',value:'PVC · copper · braid'},{label:'Length',value:'1 m / 2 m'}],
+    usbSelection:{pair:'ac', watts:66},
     images:[
       {src:'/images/products/jl-l421d/01-main-clean.webp',alt:'White USB-A to USB-C cable YBD-L421D on a white background',label:'Product view'},
       {src:'/images/products/jl-l421d/02-feature.webp',alt:'Supplier product image showing the white USB-A to USB-C cable',label:'Cable format'},
@@ -205,6 +217,7 @@ export const products: Product[] = [
       ['Lead time: over 300 pieces','To be negotiated']
     ] },
   { model:'PD 60W USB-C to USB-C Eco-Friendly TPE Cable (1m / 2m)', slug:'/products/usb-cables/usb-c-to-usb-c-pd-cable/', family:'USB Cable', interface:'USB-C to USB-C', power:'Supplier lists PD60W charging; 100W option requires quotation confirmation', dataRate:'Supplier description lists charging + data transfer and 480 Mbps', video:'Not positioned for display output', material:'ABS / PVC connector construction, tinned-copper conductor, nylon / PVC braided jacket', lengths:'1 m / 2 m', bestFor:'iPhone 15/16, USB-C mobile-device, tablet, power-bank and private-label charging-cable programs', customization:['MOQ 100 pieces for standard order','1 m: US$0.32/piece','2 m: US$0.45/piece','Retail box packaging: add US$0.15/piece (from 1,000 pieces)','Custom logo supported'], proofStatus:'Factory reference captured; current length prices and packaging add-on supplied by seller; PD60W, data, durability, compliance and logo claims require source documents or order confirmation', detailReady:true, cardFacts:[{label:'MOQ',value:'100 pcs'},{label:'1 m',value:'US$0.32/pc'},{label:'2 m',value:'US$0.45/pc'},{label:'Retail box',value:'+$0.15/pc'}],
+    usbSelection:{pair:'cc', watts:60, pd:true, gbps:0.48},
     images:[
       {src:'/images/products/pd60w-100w-braided/01-main.webp',alt:'White braided USB-C to USB-C cable on a white background',label:'Product view'},
       {src:'/images/products/pd60w-100w-braided/02-feature.webp',alt:'Product reference image illustrating the 60W charging option',label:'Listed 60W option'},
@@ -254,6 +267,7 @@ export const products: Product[] = [
       ['Lead time: over 10,000 pieces','To be negotiated']
     ] },
   { model:'Premium Quality PD 100W Type C to Type C Fast Data Cable', slug:'/products/usb-cables/premium-100w-type-c-to-type-c-fast-data-cable/', family:'USB Cable', interface:'Type-C to Type-C / USB-C to USB-C cable for mobile phones, notebooks, laptops and USB-C device programs', power:'PD 100W and 5A fast charging', dataRate:'Fast data cable wording and USB 3.0 connector supported', video:'Not positioned for display output', material:'Nylon braided jacket, aluminum-alloy shell and pure copper conductor', lengths:'1 m / 2 m', bestFor:'Mobile-phone, notebook, laptop, MacBook and USB-C accessory programs that need low MOQ, private-label logo and custom packaging review', customization:['MOQ 100 pcs','1 m: US$0.85 / piece','2 m: US$1.20 / piece','Custom logo supported','Custom packaging supported','1 m / 2 m options by quotation'], proofStatus:'Reference title, parameter screenshot, commercial terms and product images captured', detailReady:true, cardLabel:'100W 5A Type-C cable', cardFacts:[{label:'MOQ',value:'100 pcs'},{label:'1 m',value:'US$0.85 / piece'},{label:'2 m',value:'US$1.20 / piece'},{label:'Logo',value:'Supported'}],
+    usbSelection:{pair:'cc', watts:100, pd:true},
     images:[
       {src:'/images/products/premium-100w-type-c-to-type-c-cable/05-product-view.webp',alt:'USB-C to USB-C braided cable product view on a white background',label:'Clean product view'},
       {src:'/images/products/premium-100w-type-c-to-type-c-cable/01-main.webp',alt:'Black braided USB-C to USB-C 100W data cable with blue aluminum connector housings',label:'Product view'},
@@ -301,6 +315,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'100W 5A Double 90° Elbow USB-C to USB-C Braided Cable', slug:'/products/usb-cables/100w-pd-double-elbow-usb-c-to-c-cable/', family:'USB Cable', interface:'90-degree double elbow USB-C to USB-C cable for tablet, computer and mobile-device accessory programs', power:'PD 100W and 5A fast charging', dataRate:'Fast charging data cable supported', video:'Not positioned for display output', material:'Nylon braided cable jacket; purple and black 90-degree connector housing', lengths:'0.5 m / 1 m / 2 m', bestFor:'Tablet, computer, notebook, mobile gaming and private-label USB-C cable programs that need a 90-degree double elbow cable format', customization:['MOQ 50 pcs','0.5 m: US$1.30 / piece','1 m: US$1.45 / piece','2 m: US$1.80 / piece','Custom logo supported','Length and logo details by quotation'], proofStatus:'Reference title, commercial terms and product images captured', detailReady:true, cardLabel:'90-degree 100W cable', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'0.5 m',value:'US$1.30 / piece'},{label:'1 m',value:'US$1.45 / piece'},{label:'2 m',value:'US$1.80 / piece'},{label:'Logo',value:'Supported'}],
+    usbSelection:{pair:'cc', watts:100, pd:true, shape:'elbow'},
     images:[
       {src:'/images/products/100w-pd-double-elbow-usb-c-to-c-cable/01-main.webp',alt:'Purple and black double elbow USB-C to USB-C nylon braided cable on a white background',label:'Product view'},
       {src:'/images/products/100w-pd-double-elbow-usb-c-to-c-cable/02-100w-flash-charging.webp',alt:'100W fast charging and 90-degree elbow USB-C cable feature',label:'100W feature'},
@@ -337,6 +352,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'PD 100W 5A QC4.0 USB-C to USB-C Nylon Braided Cable', slug:'/products/usb-cables/pd-100w-usb-c-to-c-braided-cable/', family:'USB Cable', interface:'USB-C to USB-C / Type-C to Type-C cable for laptop, phone and tablet accessory programs', power:'PD 100W, 5A and QC4.0', dataRate:'Type-C data cable supported', video:'Not positioned for display output', material:'Braided nylon cable jacket; purple metal-look connector housing', lengths:'0.5 m / 1 m / 2 m / 3 m', bestFor:'Laptop, tablet, phone, notebook, wholesale and private-label USB-C cable programs needing 100W charging and low-MOQ logo review', customization:['MOQ 50 pcs','0.5 m: US$1.10 / piece','1 m: US$1.35 / piece','2 m: US$1.75 / piece','3 m: US$2.10 / piece','Custom logo supported','Length and logo details by quotation'], proofStatus:'Reference title, commercial terms and product images captured', detailReady:true, cardLabel:'PD 100W braided C-to-C', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'0.5 m',value:'US$1.10 / piece'},{label:'1 m',value:'US$1.35 / piece'},{label:'2 m',value:'US$1.75 / piece'},{label:'3 m',value:'US$2.10 / piece'},{label:'Logo',value:'Supported'}],
+    usbSelection:{pair:'cc', watts:100, pd:true},
     images:[
       {src:'/images/products/pd-100w-usb-c-to-c-braided-cable/02-clean-white.webp',alt:'Clean product image of a black braided USB-C to USB-C fast charging cable with purple connector housings',label:'Clean product view'},
       {src:'/images/products/pd-100w-usb-c-to-c-braided-cable/01-main.webp',alt:'PD 100W USB-C to USB-C braided nylon cable with purple connector housings and QC4.0 feature text',label:'Product feature view'},
@@ -373,6 +389,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'Durable PD 100W USB-C to USB-C Nylon Braided Data Cable', slug:'/products/usb-cables/durable-pd-100w-nylon-braided-usb-c-cable/', family:'USB Cable', interface:'USB-C to USB-C / Type-C to Type-C cable for mobile-phone, tablet and private-label charging programs', power:'PD 100W fast charging supported', dataRate:'Data transmission supported', video:'Not positioned for display output; product video supplied as media reference for appearance and use review', material:'Nylon braided cable jacket; white connector housings', lengths:'1 m / 2 m', bestFor:'Mobile-phone, tablet, laptop accessory and private-label USB-C to USB-C cable programs needing 100W charging, braided construction and custom-logo review', customization:['MOQ 500 pcs','1 m: US$0.67 / piece','2 m: US$0.98 / piece','Custom logo supported','Packaging and artwork details by project'], proofStatus:'Reference title, commercial terms, product images and video captured', detailReady:true, cardLabel:'Durable 100W C-to-C', cardFacts:[{label:'MOQ',value:'500 pcs'},{label:'1 m',value:'US$0.67 / piece'},{label:'2 m',value:'US$0.98 / piece'},{label:'Logo',value:'Supported'}],
+    usbSelection:{pair:'cc', watts:100, pd:true},
     images:[
       {src:'/images/products/durable-pd-100w-nylon-braided-usb-c-cable/02-clean-product.webp',alt:'White nylon braided USB-C to USB-C cable with 100W label and two USB-C connectors',label:'Clean product view'},
       {src:'/images/products/durable-pd-100w-nylon-braided-usb-c-cable/01-main.webp',alt:'100W dual USB-C braided cable with white connector and blue braided cable',label:'Product feature view'},
@@ -409,6 +426,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'100W Smart Power-Off USB-C Braided Cable with LED Indicator', slug:'/products/usb-cables/smart-power-off-100w-breathing-light-usb-c-cable/', family:'USB Cable', interface:'USB-C to USB-C / Type-C to Type-C smart power-off cable for Android tablet, laptop and mobile-device accessory programs', power:'100W super-fast charging, smart power-off and breathing light supported', dataRate:'Type-C data cable wording supplied', video:'Not positioned for display output in reference specification sheet', material:'Nylon braided jacket, alloy-look connector shell, pure copper conductor and braid shielding per supplied screenshot', lengths:'1 m / 1.5 m / 2 m; customized length in parameter screenshot requires quotation confirmation', bestFor:'Tablet, laptop, Android Type-C device and private-label USB-C cable programs needing 100W charging, breathing-light appearance and smart power-off review', customization:['MOQ 50 pcs','1 m: US$1.28 / piece','1.5 m: US$1.50 / piece','2 m: US$1.60 / piece','Customized logo per supplied screenshot','OPP polybag in supplied screenshot; final packaging by project'], proofStatus:'Reference title, commercial terms, product images and parameter screenshot captured', detailReady:true, cardLabel:'Smart power-off 100W C-to-C', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'1 m',value:'US$1.28 / piece'},{label:'1.5 m',value:'US$1.50 / piece'},{label:'2 m',value:'US$1.60 / piece'}],
+    usbSelection:{pair:'cc', watts:100, shape:'cutoff'},
     images:[
       {src:'/images/products/smart-power-off-100w-breathing-light-usb-c-cable/01-main.webp',alt:'Blue connector nylon braided USB-C to USB-C 100W cable with breathing light',label:'Product view'},
       {src:'/images/products/smart-power-off-100w-breathing-light-usb-c-cable/02-triple-reinforcement.webp',alt:'triple structure reinforcement and high-density weave for the 100W cable',label:'Reinforcement'},
@@ -450,6 +468,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'100W Smart Auto-Cutoff USB-A to USB-C Fast Charging Cable', slug:'/products/usb-cables/100w-smart-auto-cutoff-usb-a-to-type-c-cable/', family:'USB Cable', interface:'USB-A to Type-C / USB-A to USB-C smart auto-cutoff cable for Huawei, Android and fast-charging accessory programs', power:'100W super fast charging, smart power-off / auto-cutoff, temperature protection and device-safe supported', dataRate:'Data cable and data transfer wording supplied', video:'Not positioned for display output in reference specification sheet', material:'Aluminum-alloy body', lengths:'1 m / 2 m', bestFor:'Huawei, Android, Type-C mobile-device, retail accessory and private-label cable programs needing 100W charging, smart auto-cutoff review and logo customization', customization:['MOQ 50 pcs','1 m: US$0.70 / piece','2 m: US$0.88 / piece','Custom logo supported','Packaging and artwork details by quotation'], proofStatus:'Reference title, commercial terms and product images captured', detailReady:true, cardLabel:'100W auto-cutoff USB-A to C', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'1 m',value:'US$0.70 / piece'},{label:'2 m',value:'US$0.88 / piece'},{label:'Logo',value:'Supported'}],
+    usbSelection:{pair:'ac', watts:100, shape:'cutoff'},
     images:[
       {src:'/images/products/100w-smart-auto-cutoff-usb-a-to-type-c-cable/01-main-white.webp',alt:'100W smart power-off USB-A to Type-C cable with fast charging and device-safe',label:'Product view'},
       {src:'/images/products/100w-smart-auto-cutoff-usb-a-to-type-c-cable/02-auto-cutoff-phone.webp',alt:'smart auto-cutoff cable charging a phone with charging stages and auto top-up',label:'Auto-cutoff'},
@@ -484,6 +503,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'6A 100W USB-A to USB-C Nylon Braided Fast Charging Cable', slug:'/products/usb-cables/6a-100w-usb-a-to-usb-c-braided-cable/', family:'USB Cable', interface:'USB-A to USB-C / Type-C cable for mobile phone, MacBook and tablet accessory programs', power:'6A, 100W and Huawei/Honor super fast charging supported', dataRate:'USB Type-C data cable supported', video:'Not positioned for display output', material:'Nylon woven / braided cable jacket; aluminum-alloy woven data cable wording appears in reference product view', lengths:'0.5 m / 1 m / 2 m / 3 m', bestFor:'Mobile-phone, tablet, MacBook, Huawei/Honor, Xiaomi and private-label USB-A to USB-C charging-cable programs needing low-MOQ logo review', customization:['MOQ 50 pcs','0.5 m: US$0.80 / piece','1 m: US$1.00 / piece','2 m: US$1.35 / piece','3 m: US$1.70 / piece','Custom logo supported','Length and logo details by quotation'], proofStatus:'Reference title, commercial terms and product images captured', detailReady:true, cardLabel:'6A 100W USB-A to USB-C', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'0.5 m',value:'US$0.80 / piece'},{label:'1 m',value:'US$1.00 / piece'},{label:'2 m',value:'US$1.35 / piece'},{label:'3 m',value:'US$1.70 / piece'},{label:'Logo',value:'Supported'}],
+    usbSelection:{pair:'ac', watts:100},
     images:[
       {src:'/images/products/6a-100w-usb-a-to-usb-c-braided-cable/03-clean.webp',alt:'USB-A to USB-C braided cable product image with 6A large-current and Huawei Xiaomi support',label:'Product view'},
       {src:'/images/products/6a-100w-usb-a-to-usb-c-braided-cable/04-super-fast-charging.webp',alt:'USB-A to USB-C cable with Huawei super fast charging and 100W feature',label:'100W super fast charging'},
@@ -521,6 +541,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'100W 5A Straight-to-Elbow USB-C Braided Fast Charging Cable', slug:'/products/usb-cables/100w-pd-straight-elbow-usb-c-cable/', family:'USB Cable', interface:'USB-C to USB-C straight + 90-degree elbow cable for computer, phone and tablet charging programs', power:'PD 100W, 5A and 20V supported', dataRate:'Fast charging cable supported; exact data-transfer rate not provided in reference specification sheet', video:'Not positioned for display output', material:'Nylon braided cable jacket; purple metal-style connector housing', lengths:'0.5 m / 1 m / 2 m / 3 m', bestFor:'Computer-charging, notebook, tablet, mobile phone and private-label USB-C cable programs that need one straight connector and one 90-degree elbow connector', customization:['MOQ 50 pcs','0.5 m: US$1.10 / piece','1 m: US$1.30 / piece','2 m: US$1.65 / piece','3 m: US$2.00 / piece','Custom logo supported'], proofStatus:'Reference title, commercial terms and product images captured', detailReady:true, cardLabel:'Straight elbow 100W cable', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'0.5 m',value:'US$1.10 / piece'},{label:'1 m',value:'US$1.30 / piece'},{label:'2 m',value:'US$1.65 / piece'},{label:'3 m',value:'US$2.00 / piece'},{label:'Logo',value:'Supported'}],
+    usbSelection:{pair:'cc', watts:100, pd:true, shape:'elbow'},
     images:[
       {src:'/images/products/100w-pd-straight-elbow-usb-c-cable/02-clean.webp',alt:'USB-C cable with one straight connector and one 90-degree elbow connector with OEM and logo',label:'Product view'},
       {src:'/images/products/100w-pd-straight-elbow-usb-c-cable/03-100w-5a-feature.webp',alt:'100W PD fast charging cable and 5A current',label:'100W 5A'},
@@ -558,6 +579,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'USB 3.2 Gen2 20Gbps 100W PD USB-C to USB-C Cable', slug:'/products/usb-cables/20gbps-pd-100w-type-c-to-type-c-usb3-2-cable/', family:'USB Cable', interface:'Type-C to Type-C / USB-C to USB-C full-feature cable for mobile phone, laptop, hub, storage and screen-projection review', power:'PD 100W, 20V and 5A fast charging', dataRate:'USB3.2 Gen2 and 20Gbps data transmission', video:'8K and screen projection; exact display mode, source, monitor and cable length require test evidence', material:'High-density braided wire and 16-core copper wire wording', lengths:'1 m / 2 m', bestFor:'Wholesale full-feature USB-C to USB-C cable programs needing 100W charging, high-speed data, possible screen projection and low-MOQ customization review', customization:['MOQ 50 pcs','1 m: US$1.70 / piece','2 m: US$2.30 / piece','Customization supported','Custom logo supported','Length, logo and packaging details by quotation'], proofStatus:'Reference title, commercial terms and product images captured', detailReady:true, cardLabel:'20Gbps 100W C-to-C', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'1 m',value:'US$1.70 / piece'},{label:'2 m',value:'US$2.30 / piece'},{label:'Logo',value:'Supported'}],
+    usbSelection:{pair:'cc', watts:100, pd:true, gbps:20},
     images:[
       {src:'/images/products/20gbps-pd-100w-type-c-to-type-c-usb3-2-cable/01-main.webp',alt:'Black braided USB-C to USB-C cable with connector labels showing USB3.2, 20Gbps and 8K',label:'Product view'},
       {src:'/images/products/20gbps-pd-100w-type-c-to-type-c-usb3-2-cable/02-full-feature.webp',alt:'100W, 8K and 20Gbps full-feature Type-C to Type-C data cable',label:'Full-feature'},
@@ -595,6 +617,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'Thunderbolt 5 USB-C Cable — 80Gbps, 240W PD 3.1, 8K 120Hz', slug:'/products/usb-cables/thunderbolt-5-usb-c-80gbps-240w-cable/', family:'USB Cable', interface:'USB-C to USB-C braided cable for laptop, monitor and PC programs; Thunderbolt 5 supported and requires selected-SKU compliance evidence', power:'240W, PD3.1, 48V and 5A supported', dataRate:'80Gbps supported', video:'8K 120Hz video transfer supported', material:'Black twisted-pair braided cord with black connector housings', lengths:'0.5 m / 1 m / 1.5 m / 2 m', bestFor:'Wholesale Thunderbolt 5 USB-C cable, laptop, monitor, PC, dock, storage and private-label high-performance cable programs', customization:['MOQ 50 pcs','0.5 m: US$3.10 / piece','1 m: US$3.40 / piece','1.5 m: US$3.85 / piece','2 m: US$5.10 / piece','Customization supported','Logo supported','Length, logo, connector marking, packaging and compliance evidence by quotation'], proofStatus:'Reference title, commercial terms and product images captured', detailReady:true, cardLabel:'Thunderbolt 5 240W cable', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'0.5 m',value:'US$3.10 / piece'},{label:'1 m',value:'US$3.40 / piece'},{label:'2 m',value:'US$5.10 / piece'},{label:'Logo',value:'Supported'}],
+    usbSelection:{pair:'cc', watts:240, pd:true, gbps:80},
     images:[
       {src:'/images/products/thunderbolt-5-usb-c-80gbps-240w-cable/01-main.webp',alt:'Black braided Thunderbolt 5 USB-C cable with 240W 8K 120Hz and 80Gbps connector markings',label:'Product view'},
       {src:'/images/products/thunderbolt-5-usb-c-80gbps-240w-cable/02-plug-test.webp',alt:'Type-C connector 10000 plug and unplug test',label:'Plug-cycle'},
@@ -634,6 +657,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'USB 3.2 10Gbps 60W PD USB-A to USB-C Braided Data Cable', slug:'/products/usb-cables/pd-60w-usb-a-to-type-c-usb3-2-10gbps-cable/', family:'USB Cable', interface:'USB-A to Type-C / USB-C cable for phone, tablet, computer and high-speed accessory programs', power:'PD 60W, 3A safe charging and 56K resistor supported', dataRate:'USB3.2 and 10Gbps high-speed data supported', video:'Not positioned for display output', material:'Nylon braided cable jacket; black molded connector housing', lengths:'0.2 m / 0.5 m / 1 m / 1.5 m / 2 m / 3 m', bestFor:'Wholesale USB-A to Type-C fast charging and high-speed data cable programs for phones, tablets, computers and private-label accessory ranges', customization:['MOQ 50 pcs','0.2 m: US$0.95 / piece','0.5 m: US$1.10 / piece','1 m: US$1.35 / piece','1.5 m: US$1.52 / piece','2 m: US$1.75 / piece','3 m: US$2.39 / piece','Logo and packaging requirements by quotation'], proofStatus:'Reference title, commercial terms and product images captured', detailReady:true, cardLabel:'60W USB-A to Type-C 10Gbps', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'0.2 m',value:'US$0.95 / piece'},{label:'1 m',value:'US$1.35 / piece'},{label:'2 m',value:'US$1.75 / piece'},{label:'3 m',value:'US$2.39 / piece'}],
+    usbSelection:{pair:'ac', watts:60, gbps:10},
     images:[
       {src:'/images/products/pd-60w-usb-a-to-type-c-usb3-2-10gbps-cable/01-main.webp',alt:'Black braided USB-A to Type-C fast charging data cable close-up with USB-A and USB-C connectors',label:'Product view'},
       {src:'/images/products/pd-60w-usb-a-to-type-c-usb3-2-10gbps-cable/03-10gbps-usb32.webp',alt:'USB3.2 to Type-C data cable with 10Gbps high-speed transmission and 60W max',label:'10Gbps data'},
@@ -673,6 +697,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'YBD Transparent 65W Fast Charge Type-C Cable', slug:'/products/usb-cables/transparent-65w-fast-charge-type-c-cable/', family:'USB Cable', interface:'Type-C to Type-C cable for iPhone and USB-C mobile devices', power:'65W and PD 3A fast charging; exact profile requires selected-sample confirmation', dataRate:'Charging cable positioning; data-transfer rate not provided in reference specification sheet', video:'Not positioned for display output', material:'PVC; title mentions TPE and pure copper conductor', lengths:'1 m', bestFor:'iPhone 16, USB-C smartphone, mobile-phone accessory, ecommerce and private-label cable programs that need a transparent braided 65W Type-C cable', customization:['Customization supported','Custom packaging supported','Color and gradient finish by quotation','Exact connector and package artwork locked before sample approval'], proofStatus:'Reference title, key-attribute screenshot, price terms and product images captured', detailReady:true, cardLabel:'Transparent 65W Type-C', cardFacts:[{label:'100-1000 pcs',value:'US$0.60 / piece'},{label:'1000+ pcs',value:'US$0.56 / piece'},{label:'Length',value:'1 m'},{label:'Packaging',value:'Custom supported'}],
+    usbSelection:{pair:'cc', watts:65},
     images:[
       {src:'/images/products/transparent-65w-type-c-cable/04-green-product.webp',alt:'Green transparent Type-C to Type-C braided cable product view on white background',label:'Green product view'},
       {src:'/images/products/transparent-65w-type-c-cable/05-pink-product.webp',alt:'Pink transparent Type-C to Type-C braided cable product view on white background',label:'Pink product view'},
@@ -711,6 +736,7 @@ export const products: Product[] = [
       ['Packaging evidence','Confirm box type, artwork, barcode, label and carton data before order']
     ] },
   { model:'YBD 1m 60W Dual Type-C PD Fast Charging Cable', slug:'/products/usb-cables/factory-direct-60w-dual-type-c-cable/', family:'USB Cable', interface:'Dual Type-C / USB-C to USB-C cable for cell phones', power:'60W PD; added product reference image states 20V 3A input, requiring exact SKU confirmation', dataRate:'USB 3.0, USB 3.1 and USB 3.2 connector supported; data behavior requires model confirmation', video:'Not positioned for display output', material:'TPE jacket, pure copper conductor and braid shielding', lengths:'1 m; image also shows 1 m / 1.5 m / 2 m options', bestFor:'Cell-phone, USB-C mobile-device, ecommerce, wholesale and private-label programs that need a factory-direct braided dual Type-C fast charging cable', customization:['MOQ 100 pcs','100-1000 pcs: US$0.30 / piece','1000+ pcs: US$0.28 / piece','Custom logo on product supported','Customization supported','Packaging by project','Length options by quotation'], proofStatus:'Reference title, parameter screenshot and product images captured', detailReady:true, cardLabel:'60W dual Type-C cable', cardFacts:[{label:'MOQ',value:'100 pcs'},{label:'100-1000 pcs',value:'US$0.30 / piece'},{label:'1000+ pcs',value:'US$0.28 / piece'},{label:'Logo',value:'Supported'}],
+    usbSelection:{pair:'cc', watts:60, pd:true},
     images:[
       {src:'/images/products/factory-direct-60w-dual-type-c-cable/01-product-pack-white.webp',alt:'White dual Type-C fast charging cable coiled in a simple retail holder on a wood surface',label:'Product and pack'},
       {src:'/images/products/factory-direct-60w-dual-type-c-cable/02-dual-type-c-spec.webp',alt:'Dual Type-C cable product reference image showing TPE, 120 strands of copper, OD3.7 and 60W fast charging',label:'Dual Type-C spec'},
@@ -753,6 +779,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'1m 5A PD Fast Charging USB-C to USB-C TPE Cable', slug:'/products/usb-cables/1m-5a-pd-type-c-to-type-c-cable/', family:'USB Cable', interface:'Type-C to Type-C cable for Samsung Galaxy, Huawei and camera charging programs', power:'5A PD fast charging', dataRate:'Charging cable positioning; data-transfer rate not provided in reference specification sheet', video:'Not positioned for display output', material:'Material not stated in supplied text; images show black and white molded Type-C cable variants with paper sleeve packaging', lengths:'1 m requested', bestFor:'Wholesale USB-C mobile-device and camera charging-cable programs that need 100-piece MOQ, low unit price, logo marking and custom packaging review', customization:['MOQ 100 pcs','100-1000 pcs: US$0.28 / piece','1000+ pcs: US$0.25 / piece','Custom logo supported','Custom packaging supported','Black and white image variants require quotation confirmation'], proofStatus:'Reference title, price terms and product images captured', detailReady:true, cardLabel:'1m 5A PD Type-C cable', cardFacts:[{label:'MOQ',value:'100 pcs'},{label:'100-1000 pcs',value:'US$0.28 / piece'},{label:'1000+ pcs',value:'US$0.25 / piece'},{label:'Logo',value:'Supported'}],
+    usbSelection:{pair:'cc'},
     images:[
       {src:'/images/products/1m-5a-pd-type-c-to-type-c-cable/01-black-packaged-white.webp',alt:'Black Type-C to Type-C charging cables coiled with black paper sleeves in a carton',label:'Black packaged cables'},
       {src:'/images/products/1m-5a-pd-type-c-to-type-c-cable/02-white-bulk-close.webp',alt:'White Type-C to Type-C charging cables packed in bulk with paper sleeves and clear bags',label:'White bulk close-up'},
@@ -789,6 +816,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'240W 5A Folding Phone-Stand USB-C Braided Fast Charging Cable', slug:'/products/usb-cables/folding-bracket-braided-fast-charging-cable/', family:'USB Cable', interface:'Type-C to Type-C; USB-A to Type-C image variant requires SKU confirmation', power:'Product reference images show 240W and 65W variants; attribute table lists 5A fast charging', dataRate:'Charging + mobile-device use; data rate not stated', video:'Built-in foldable phone stand for watching while charging; not positioned for display output', material:'Nylon / PVC jacket, pure copper conductor and braided shielding', lengths:'1.5 m in packaging artwork; other lengths require quotation confirmation', bestFor:'Retail-ready phone charging cable programs that need a foldable stand feature and optional logo branding', customization:['Stock goods available for non-custom orders from 50 pieces','Custom logo on product supported','Custom production lead time: 7-10 days after confirmation','Custom packaging MOQ: 1,000 pieces'], proofStatus:'User-supplied product images and attribute screenshot captured', detailReady:true, cardLabel:'Foldable stand cable', cardFacts:[{label:'Stock MOQ',value:'50 pcs'},{label:'Custom lead time',value:'7-10 days'},{label:'Packaging MOQ',value:'1,000 pcs'}],
+    usbSelection:{pair:'varies', shape:'stand'},
     images:[
       {src:'/images/products/folding-bracket-braided-cable/01-main-white.webp',alt:'Braided fast charging cable with foldable phone stand and retail box packaging',label:'Product and packaging'},
       {src:'/images/products/folding-bracket-braided-cable/02-stand-use.webp',alt:'Phone supported horizontally by the cable foldable bracket while charging',label:'Foldable stand use'},
@@ -1438,6 +1466,7 @@ export const products: Product[] = [
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
   { model:'100W USB 3.2 20Gbps USB-C Full-Feature Cable', slug:'/products/usb-cables/usb-3-2-20gbps-100w-cable/', family:'USB Cable', interface:'USB-C to USB-C; supplier lists USB 3.2 connector', power:'Supplier lists PD 3.0, 100W, 20V/5A and 5A fast charging', dataRate:'Supplier lists USB 3.2 / 20 Gbps and Thunderbolt 3 support', video:'Supplier lists up to 8K at 60Hz', material:'PVC jacket; conductor described as both tinned copper and pure copper; shielding details require confirmation', lengths:'0.25 m / 0.5 m / 1 m / 1.5 m / 2 m', bestFor:'Laptop, dock, external-storage, display and high-performance USB-C accessory programs', customization:['Black color','Five lengths','Polybag','Logo, construction and packaging require quotation'], proofStatus:'Factory reference captured; USB version, Thunderbolt compatibility, data rate, video, power and compliance require model-level evidence', detailReady:true, cardFacts:[{label:'Power',value:'100W'},{label:'Data',value:'20 Gbps'},{label:'Display',value:'8K / 60Hz'}],
+    usbSelection:{pair:'cc', watts:100, pd:true, gbps:20},
     images:[
       {src:'/images/products/usb32-20gbps-100w/01-main.webp',alt:'Black USB-C to USB-C PVC cable with supplier performance labels on the connector housings',label:'Product view'},
       {src:'/images/products/usb32-20gbps-100w/02-feature.webp',alt:'Product reference image listing 100W, 8K and 20Gbps functions and cable lengths',label:'Listed full-function format'},
@@ -1556,16 +1585,6 @@ const CURATED_ROUTES: Record<string, string[]> = {
     '/products/usb-cables/usb-3-2-20gbps-100w-cable/',
     '/products/usb-cables/20gbps-pd-100w-type-c-to-type-c-usb3-2-cable/',
   ],
-  '/products/usb-cables/high-power-pd/': [
-    '/products/usb-cables/thunderbolt-5-usb-c-80gbps-240w-cable/',
-    '/products/usb-cables/folding-bracket-braided-fast-charging-cable/',
-    '/products/usb-cables/pd-100w-usb-c-to-c-braided-cable/',
-    '/products/usb-cables/durable-pd-100w-nylon-braided-usb-c-cable/',
-    '/products/usb-cables/100w-pd-double-elbow-usb-c-to-c-cable/',
-    '/products/usb-cables/100w-pd-straight-elbow-usb-c-cable/',
-    '/products/usb-cables/smart-power-off-100w-breathing-light-usb-c-cable/',
-    '/products/usb-cables/100w-smart-auto-cutoff-usb-a-to-type-c-cable/',
-  ],
   '/products/hdmi-cables/hdmi-2-1/': [
     '/products/hdmi-cables/high-quality-8k-uhd-hdmi-2-1-cable/',
     '/products/hdmi-cables/ultra-clear-8k-hdmi-2-1-cable/',
@@ -1583,8 +1602,14 @@ const CURATED_ROUTES: Record<string, string[]> = {
 };
 
 export const findProductByRoute = (route:string) => products.find((p)=>p.slug===route);
+export function isHighPowerPD(p:Product) {
+  const spec = p.usbSelection;
+  return spec?.pair === 'cc' && spec.pd === true && spec.watts !== undefined && spec.watts >= 100 && spec.watts <= 240;
+}
+
 export function productsForRoute(route:string) {
   if (route==='/' || route==='/products/') return products;
+  if (route === '/products/usb-cables/high-power-pd/') return products.filter(isHighPowerPD);
   if (CURATED_ROUTES[route]) {
     const allowed = new Set(CURATED_ROUTES[route]);
     return products.filter(p => allowed.has(p.slug));

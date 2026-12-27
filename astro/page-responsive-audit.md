@@ -1,6 +1,21 @@
 # Page Responsive Audit
 
-Last checked: 2026-10-20 (local built output)
+Last checked 2026-12-27 on local Chrome, limited to the USB pilot
+
+## 2026-12-27 — USB pilot, second preview
+
+- The second preview keeps the original 21 category models, 9 PD models and 5 OEM references. Browser checks confirmed matching selection and order at both test sizes, including all 28 connector and application combinations.
+- Three application links and the USB-C to USB-A question now precede the product list. Checked the filtered result jump, connector guide anchor, power comparison, model and data guide links, and both inquiry prefills at 1440 and 390 px. No forms submitted.
+- Checked all three pages at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 px in local Chrome. No horizontal overflow or broken images recorded. See the second preview output folder for browser and interaction evidence.
+- Private only. No public or hardware validation. The earlier audit below refers to the first preview.
+
+## 2026-12-27 — USB pilot
+
+- Reviewed the USB cable category, high-power PD collection and OEM USB cable page on a private Astro build. No publication or public acceptance.
+- Chrome layout checks at 320, 360, 390, 414, 768, 834, 1024, 1280, 1366, 1440 and 1920 CSS pixels. One main H1 per page. No document overflow, detected clipping of checked controls or failed images in the final run.
+- On the category page, 21 original items remain. Tested 28 connector and application combinations including unavailable choices, count changes and reset. All 9 high-power filter results matched the PD page in order.
+- Checked the power comparison anchor, packaging case and quote destinations. All three quote forms preselect USB Cable. No form was submitted.
+- The homepage, chargers, HDMI, USB4 and a cable detail page passed local checks for the absence of pilot-only controls. See viewport.json, mobile-check.json, filter-results.json and browser-test.log in the parent output folder for scope and results.
 
 ## 2026-10-20 — WhatsApp CTAs: product-panel button + floating corner entry
 
