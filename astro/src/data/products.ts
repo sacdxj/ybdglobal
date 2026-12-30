@@ -425,6 +425,33 @@ export const products: Product[] = [
       ['Packaging','Neutral polybag / kraft box or custom OEM retail color box with barcode'],
       ['Lead time','Samples 3–5 business days; mass production 12–18 business days after approval']
     ] },
+  { model:'100W Smart Power-Off USB-C Braided Cable with LED Indicator', slug:'/products/usb-cables/burgundy-smart-power-off-100w-usbc-cable/', family:'USB Cable', interface:'USB-C to USB-C', power:'100W rating shown on supplied product image; verify with selected sample and compatible charger/device', dataRate:'Not specified', video:'Not applicable', material:'Burgundy braided cable and metal-look connector housings shown in supplied images', lengths:'1 m / 2 m', bestFor:'Burgundy USB-C to USB-C cable programs seeking an LED indicator and smart power-off function, subject to selected-sample confirmation', customization:['Burgundy finish','MOQ 50 pieces','1 m: US$1.15 / piece','2 m: US$1.45 / piece'], proofStatus:'User-supplied images, title, MOQ, lengths and prices; 100W output, LED behavior and power-off logic require selected-sample verification', detailReady:true, cardLabel:'Burgundy 100W smart power-off C-to-C', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'1 m',value:'US$1.15/pc'},{label:'2 m',value:'US$1.45/pc'},{label:'Color',value:'Burgundy'}],
+    usbSelection:{pair:'cc',watts:100,shape:'cutoff'},
+    images:[
+      {src:'/images/products/burgundy-smart-power-off-100w-usbc-cable/01-burgundy-cable.webp',alt:'Burgundy braided USB-C to USB-C cable with LED indicator on a white background',label:'Product view'},
+      {src:'/images/products/burgundy-smart-power-off-100w-usbc-cable/02-power-off-feature.webp',alt:'Supplier graphic showing burgundy USB-C cable and auto power-off claim',label:'Feature graphic'},
+      {src:'/images/products/burgundy-smart-power-off-100w-usbc-cable/03-overnight-charging.webp',alt:'Supplier graphic showing burgundy USB-C cable connected to a phone',label:'Usage graphic'},
+      {src:'/images/products/burgundy-smart-power-off-100w-usbc-cable/04-promotional-graphic.webp',alt:'Supplier promotional graphic showing burgundy USB-C connector',label:'Promotional graphic'}
+    ],
+    featureHighlights:[
+      {title:'Color and construction',value:'Burgundy braid',note:'The supplied product images show the burgundy finish; internal construction requires sample confirmation.',image:'/images/products/burgundy-smart-power-off-100w-usbc-cable/01-burgundy-cable.webp',alt:'Burgundy braided USB-C cable on white background'},
+      {title:'Charging function',value:'LED indicator and smart power-off',note:'100W, indicator and automatic power-off are supplier image claims; confirm charging behavior on the selected sample.',image:'/images/products/burgundy-smart-power-off-100w-usbc-cable/02-power-off-feature.webp',alt:'Supplier feature graphic for the burgundy USB-C cable'}
+    ],
+    sourceSnapshot:'User-provided four product graphics and commercial terms for a burgundy USB-C cable; no formal datasheet or independent function test supplied.',
+    supplierClaims:[
+      ['Connector format','USB-C male to USB-C male'],
+      ['Color','Burgundy'],
+      ['Cable jacket','Braided appearance shown in supplied images'],
+      ['Rated power','100W shown on product image; verify with selected sample and compatible equipment'],
+      ['LED and power-off','Shown or stated in supplied promotional images; operating conditions require selected-sample confirmation'],
+      ['Data transfer','Not specified in supplied material']
+    ],
+    packagingClaims:[
+      ['MOQ','50 pieces'],
+      ['1 m price','US$1.15 / piece'],
+      ['2 m price','US$1.45 / piece'],
+      ['Packaging','Confirm packaging configuration in quotation']
+    ] },
   { model:'100W Smart Power-Off USB-C Braided Cable with LED Indicator', slug:'/products/usb-cables/smart-power-off-100w-breathing-light-usb-c-cable/', family:'USB Cable', interface:'USB-C to USB-C / Type-C to Type-C smart power-off cable for Android tablet, laptop and mobile-device accessory programs', power:'100W super-fast charging, smart power-off and breathing light supported', dataRate:'Type-C data cable wording supplied', video:'Not positioned for display output in reference specification sheet', material:'Nylon braided jacket, alloy-look connector shell, pure copper conductor and braid shielding per supplied screenshot', lengths:'1 m / 1.5 m / 2 m; customized length in parameter screenshot requires quotation confirmation', bestFor:'Tablet, laptop, Android Type-C device and private-label USB-C cable programs needing 100W charging, breathing-light appearance and smart power-off review', customization:['MOQ 50 pcs','1 m: US$1.28 / piece','1.5 m: US$1.50 / piece','2 m: US$1.60 / piece','Customized logo per supplied screenshot','OPP polybag in supplied screenshot; final packaging by project'], proofStatus:'Reference title, commercial terms, product images and parameter screenshot captured', detailReady:true, cardLabel:'Smart power-off 100W C-to-C', cardFacts:[{label:'MOQ',value:'50 pcs'},{label:'1 m',value:'US$1.28 / piece'},{label:'1.5 m',value:'US$1.50 / piece'},{label:'2 m',value:'US$1.60 / piece'}],
     usbSelection:{pair:'cc', watts:100, shape:'cutoff'},
     images:[
